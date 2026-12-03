@@ -3,8 +3,8 @@
    ========================================================================== */
 
 :root {
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Bengali", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "Noto Sans Bengali", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
   --radius-sm: 6px;
   --radius-md: 10px;
@@ -2335,4 +2335,147 @@ input[type="range"] {
 .habit-day-pip.is-today:not(.is-done) {
   border-color: var(--accent);
   color: var(--accent);
+}
+
+/* ==========================================================================
+   Daily Ledger (Date-wise Points), Monthly Summary & Bilingual Modals
+   ========================================================================== */
+.lang-toggle-btn {
+  font-weight: 600;
+  min-width: 54px;
+}
+
+.modal-dialog-lg {
+  max-width: 600px;
+}
+
+.language-modal-actions {
+  justify-content: stretch;
+}
+
+.language-modal-actions .btn {
+  flex: 1;
+}
+
+.daily-ledger-card {
+  padding: 14px;
+  border-radius: var(--radius-md);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+}
+
+.daily-ledger-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 10px;
+}
+
+.daily-ledger-totals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.daily-ledger-cols {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 12px;
+}
+
+@media (min-width: 720px) {
+  .daily-ledger-cols {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+.ledger-col {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+}
+
+.ledger-col-title {
+  font-size: 12px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.ledger-points-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ledger-point {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 13px;
+}
+
+.ledger-point-main {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 0;
+  flex-wrap: wrap;
+}
+
+.ledger-bullet {
+  font-weight: 800;
+  font-size: 15px;
+  line-height: 1;
+}
+
+.ledger-bullet.is-income { color: var(--success); }
+.ledger-bullet.is-expense { color: var(--danger); }
+
+.ledger-point-title {
+  font-weight: 500;
+  word-break: break-word;
+}
+
+.ledger-point-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.ledger-empty-pt {
+  font-size: 12px;
+  font-style: italic;
+}
+
+.summary-heading-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.summary-metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 10px;
+}
+
+.summary-bullets {
+  padding: 12px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 13px;
+  color: var(--text-secondary);
 }

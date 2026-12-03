@@ -11,13 +11,14 @@
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236366f1'/%3E%3Cpath d='M9 10h6v12H9zm8 0h6v5h-6zm0 7h6v5h-6z' fill='%23fff'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
   <link rel="stylesheet" href="css/style.css" />
   <!-- Lightweight client-side QR Code library -->
   <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous"
     referrerpolicy="no-referrer"></script>
   <!-- Modular Vanilla JS -->
   <script defer src="js/storage.js"></script>
+  <script defer src="js/i18n.js"></script>
   <script defer src="js/tasks.js"></script>
   <script defer src="js/notes.js"></script>
   <script defer src="js/expense.js"></script>
@@ -63,7 +64,7 @@
 
       <nav class="sidebar-nav">
         <div class="nav-group">
-          <div class="nav-group-label">Workspace</div>
+          <div class="nav-group-label" data-i18n="nav_group_workspace">Workspace</div>
           <button type="button" class="nav-item is-active" data-nav="dashboard" title="Dashboard">
             <span class="nav-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -72,7 +73,7 @@
                 <polyline points="9 22 9 12 15 12 15 22" />
               </svg>
             </span>
-            <span class="nav-label">Dashboard</span>
+            <span class="nav-label" data-i18n="nav_dashboard">Dashboard</span>
           </button>
 
           <button type="button" class="nav-item" data-nav="tasks" title="Task Manager">
@@ -83,7 +84,7 @@
                 <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
               </svg>
             </span>
-            <span class="nav-label">Tasks</span>
+            <span class="nav-label" data-i18n="nav_tasks">Tasks</span>
             <span class="nav-badge" id="nav-badge-tasks">0</span>
           </button>
 
@@ -97,11 +98,11 @@
                 <line x1="16" y1="17" x2="8" y2="17" />
               </svg>
             </span>
-            <span class="nav-label">Notes</span>
+            <span class="nav-label" data-i18n="nav_notes">Notes</span>
             <span class="nav-badge" id="nav-badge-notes">0</span>
           </button>
 
-          <button type="button" class="nav-item" data-nav="expense" title="Expense Tracker">
+          <button type="button" class="nav-item" data-nav="expense" title="Expenses & Daily Ledger">
             <span class="nav-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
                 stroke-linecap="round" stroke-linejoin="round">
@@ -109,12 +110,12 @@
                 <line x1="2" y1="10" x2="22" y2="10" />
               </svg>
             </span>
-            <span class="nav-label">Expenses</span>
+            <span class="nav-label" data-i18n="nav_expense">Expenses &amp; Ledger</span>
           </button>
         </div>
 
         <div class="nav-group">
-          <div class="nav-group-label">Life &amp; Planning</div>
+          <div class="nav-group-label" data-i18n="nav_group_life">Life &amp; Planning</div>
           <button type="button" class="nav-item" data-nav="calculators" title="Smart Calculators">
             <span class="nav-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -131,7 +132,7 @@
                 <line x1="16" y1="18" x2="16" y2="18.01" />
               </svg>
             </span>
-            <span class="nav-label">Calculators</span>
+            <span class="nav-label" data-i18n="nav_calculators">Calculators</span>
           </button>
 
           <button type="button" class="nav-item" data-nav="shopping" title="Shopping List">
@@ -143,7 +144,7 @@
                 <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
               </svg>
             </span>
-            <span class="nav-label">Shopping List</span>
+            <span class="nav-label" data-i18n="nav_shopping">Shopping List</span>
             <span class="nav-badge" id="nav-badge-shopping">0</span>
           </button>
 
@@ -155,7 +156,7 @@
                 <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
               </svg>
             </span>
-            <span class="nav-label">Daily Journal</span>
+            <span class="nav-label" data-i18n="nav_journal">Daily Journal</span>
           </button>
 
           <button type="button" class="nav-item" data-nav="focus" title="Focus & Habits">
@@ -166,13 +167,13 @@
                 <polyline points="12 6 12 12 16 14" />
               </svg>
             </span>
-            <span class="nav-label">Focus &amp; Habits</span>
+            <span class="nav-label" data-i18n="nav_focus">Focus &amp; Habits</span>
             <span class="nav-badge" id="nav-badge-focus">0/0</span>
           </button>
         </div>
 
         <div class="nav-group">
-          <div class="nav-group-label">Daily Utilities</div>
+          <div class="nav-group-label" data-i18n="nav_group_utils">Daily Utilities</div>
           <button type="button" class="nav-item" data-nav="text-security" title="Text & Security Tools">
             <span class="nav-icon" aria-hidden="true">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -181,7 +182,7 @@
                 <path d="M7 11V7a5 5 0 0 1 10 0v4" />
               </svg>
             </span>
-            <span class="nav-label">Text &amp; Security</span>
+            <span class="nav-label" data-i18n="nav_text_security">Text &amp; Security</span>
           </button>
 
           <button type="button" class="nav-item" data-nav="image-tools" title="Image Tools">
@@ -193,7 +194,7 @@
                 <polyline points="21 15 16 10 5 21" />
               </svg>
             </span>
-            <span class="nav-label">Image Tools</span>
+            <span class="nav-label" data-i18n="nav_image_tools">Image Tools</span>
           </button>
         </div>
       </nav>
@@ -208,7 +209,7 @@
                 d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
             </svg>
           </span>
-          <span class="nav-label">Settings &amp; Backup</span>
+          <span class="nav-label" data-i18n="nav_settings">Settings &amp; Backup</span>
         </button>
       </div>
     </aside>
@@ -241,7 +242,7 @@
               <line x1="21" y1="21" x2="16.65" y2="16.65" />
             </svg>
             <input type="search" id="global-search-input" placeholder="Quick search tasks, notes, tools... (Ctrl+K)"
-              autocomplete="off" aria-label="Quick search across LifeDesk" />
+              data-i18n-placeholder="search_placeholder" autocomplete="off" aria-label="Quick search across LifeDesk" />
             <kbd class="kbd-hint">Ctrl+K</kbd>
           </div>
           <div class="search-results-dropdown" id="global-search-results" hidden role="listbox"
@@ -253,6 +254,8 @@
             <span class="clock-date" id="topbar-date">--</span>
             <span class="clock-time" id="topbar-time">--:--</span>
           </div>
+          <button type="button" class="btn btn-secondary btn-sm lang-toggle-btn" id="lang-toggle-btn"
+            aria-label="Switch language between English and Bangla" title="বাংলায় পরিবর্তন করুন">বাংলা</button>
           <button type="button" class="icon-btn theme-toggle-btn" id="theme-toggle-btn"
             aria-label="Toggle Dark or Light mode" title="Switch Dark / Light mode">
             <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
@@ -282,9 +285,9 @@
         <section class="workspace-view is-active" id="view-dashboard" data-view="dashboard">
           <div class="dashboard-hero card">
             <div class="hero-copy">
-              <span class="hero-pill">Personal Command Center</span>
+              <span class="hero-pill" data-i18n="dash_pill">Personal Command Center</span>
               <h1 id="dashboard-greeting">Welcome back to LifeDesk</h1>
-              <p id="dashboard-subline">Organize your day, track expenses, journal reflections, and run everyday
+              <p id="dashboard-subline" data-i18n="dash_subline">Organize your day, track daily income &amp; expenses, journal reflections, and run everyday
                 utilities — all privately stored in your browser.</p>
             </div>
             <div class="hero-clock-card">
@@ -310,7 +313,7 @@
           <div class="kpi-grid">
             <article class="card kpi-card" data-nav="tasks" tabindex="0" role="button" aria-label="Open Task Manager">
               <div class="kpi-header">
-                <span class="kpi-label">Pending Tasks</span>
+                <span class="kpi-label" data-i18n="dash_kpi_tasks">Pending Tasks</span>
                 <span class="kpi-icon kpi-accent-indigo">✓</span>
               </div>
               <div class="kpi-value" id="dash-pending-tasks">0</div>
@@ -320,7 +323,7 @@
             <article class="card kpi-card" data-nav="expense" tabindex="0" role="button"
               aria-label="Open Expense Tracker">
               <div class="kpi-header">
-                <span class="kpi-label">Monthly Income vs Expense</span>
+                <span class="kpi-label" data-i18n="dash_kpi_finance">Monthly Income vs Expense</span>
                 <span class="kpi-icon kpi-accent-emerald">⇄</span>
               </div>
               <div class="kpi-value kpi-value-sm" id="dash-finance-summary">0 / 0</div>
@@ -329,7 +332,7 @@
 
             <article class="card kpi-card" data-nav="notes" tabindex="0" role="button" aria-label="Open Notes Manager">
               <div class="kpi-header">
-                <span class="kpi-label">Total Notes</span>
+                <span class="kpi-label" data-i18n="dash_kpi_notes">Total Notes</span>
                 <span class="kpi-icon kpi-accent-amber">✎</span>
               </div>
               <div class="kpi-value" id="dash-total-notes">0</div>
@@ -339,7 +342,7 @@
             <article class="card kpi-card" data-nav="shopping" tabindex="0" role="button"
               aria-label="Open Shopping List">
               <div class="kpi-header">
-                <span class="kpi-label">Shopping &amp; Journal</span>
+                <span class="kpi-label" data-i18n="dash_kpi_life">Shopping &amp; Journal</span>
                 <span class="kpi-icon kpi-accent-cyan">◈</span>
               </div>
               <div class="kpi-value kpi-value-sm" id="dash-life-summary">0 to buy</div>
@@ -369,10 +372,10 @@
               aria-label="Open Focus and Habits">
               <div class="section-head">
                 <div>
-                  <span class="qt-badge">Daily Rhythm</span>
-                  <h2>Focus, Habits &amp; Countdowns</h2>
+                  <span class="qt-badge" data-i18n="dash_daily_rhythm">Daily Rhythm</span>
+                  <h2 data-i18n="dash_focus_title">Focus, Habits &amp; Countdowns</h2>
                 </div>
-                <span class="btn btn-secondary btn-sm">Open Focus →</span>
+                <span class="btn btn-secondary btn-sm" data-i18n="dash_open_focus">Open Focus →</span>
               </div>
               <div class="overview-mini-grid">
                 <div class="overview-mini-tile">
@@ -396,8 +399,8 @@
             <section class="card">
               <div class="section-head">
                 <div>
-                  <h2>Quick-Access Modules</h2>
-                  <p class="muted">Jump straight into any workspace tool</p>
+                  <h2 data-i18n="dash_quick_title">Quick-Access Modules</h2>
+                  <p class="muted" data-i18n="dash_quick_sub">Jump straight into any workspace tool</p>
                 </div>
               </div>
               <div class="quick-tools-grid">
@@ -453,8 +456,8 @@
             <section class="card">
               <div class="section-head">
                 <div>
-                  <h2>Recent Activity</h2>
-                  <p class="muted">Latest updates across your workspace</p>
+                  <h2 data-i18n="dash_activity_title">Recent Activity</h2>
+                  <p class="muted" data-i18n="dash_activity_sub">Latest updates across your workspace</p>
                 </div>
               </div>
               <ul class="activity-list" id="dashboard-activity-list"></ul>
@@ -615,15 +618,15 @@
           </div>
         </section>
 
-        <!-- ==================== 4. EXPENSE TRACKER ==================== -->
+        <!-- ==================== 4. EXPENSE TRACKER & DAILY LEDGER ==================== -->
         <section class="workspace-view" id="view-expense" data-view="expense" hidden>
           <div class="view-header">
             <div>
-              <h1>Expense Tracker</h1>
-              <p class="muted">Track monthly income, expenses, budgets, and transaction history.</p>
+              <h1 data-i18n="view_expense_title">Expenses &amp; Daily Ledger</h1>
+              <p class="muted" data-i18n="view_expense_sub">Track date-wise income &amp; expense points, monthly budget, and past month summaries.</p>
             </div>
             <div class="view-actions expense-controls">
-              <label class="inline-label" for="expense-currency-select">Currency</label>
+              <label class="inline-label" for="expense-currency-select" data-i18n="exp_currency">Currency</label>
               <select id="expense-currency-select" class="compact-select">
                 <option value="BDT">BDT (৳)</option>
                 <option value="USD">USD ($)</option>
@@ -635,15 +638,15 @@
           <!-- Finance KPIs & Budget Bar -->
           <div class="kpi-grid kpi-grid-3">
             <div class="card kpi-card">
-              <span class="kpi-label">This Month Income</span>
+              <span class="kpi-label" data-i18n="exp_month_income">This Month Income</span>
               <div class="kpi-value text-success" id="exp-month-income">0</div>
             </div>
             <div class="card kpi-card">
-              <span class="kpi-label">This Month Expense</span>
+              <span class="kpi-label" data-i18n="exp_month_expense">This Month Expense</span>
               <div class="kpi-value text-danger" id="exp-month-expense">0</div>
             </div>
             <div class="card kpi-card">
-              <span class="kpi-label">Net Balance (This Month)</span>
+              <span class="kpi-label" data-i18n="exp_month_balance">Net Balance (Selected Month)</span>
               <div class="kpi-value" id="exp-month-balance">0</div>
             </div>
           </div>
@@ -651,13 +654,13 @@
           <div class="card budget-card">
             <div class="budget-header">
               <div>
-                <strong>Monthly Budget</strong>
+                <strong data-i18n="exp_monthly_budget">Monthly Budget</strong>
                 <span class="muted" id="exp-budget-status-text">0 / 0 used</span>
               </div>
               <form class="budget-inline-form" id="expense-budget-form">
                 <label for="expense-budget-input" class="sr-only">Monthly Budget</label>
                 <input type="number" id="expense-budget-input" min="0" step="any" placeholder="Monthly budget" />
-                <button type="submit" class="btn btn-secondary btn-sm">Set Budget</button>
+                <button type="submit" class="btn btn-secondary btn-sm" data-i18n="exp_set_budget">Set Budget</button>
               </form>
             </div>
             <div class="progress-track">
@@ -669,30 +672,30 @@
             <!-- Add Transaction Form -->
             <form class="card form-card" id="expense-form">
               <div class="section-head">
-                <h2>Add Transaction</h2>
+                <h2 data-i18n="exp_add_tx">Add Transaction</h2>
               </div>
               <div class="segmented-control" role="radiogroup" aria-label="Transaction type">
                 <label class="seg-option">
                   <input type="radio" name="exp-type" value="expense" checked />
-                  <span>Expense</span>
+                  <span data-i18n="exp_type_expense">Expense</span>
                 </label>
                 <label class="seg-option">
                   <input type="radio" name="exp-type" value="income" />
-                  <span>Income</span>
+                  <span data-i18n="exp_type_income">Income</span>
                 </label>
               </div>
               <div class="field">
-                <label for="exp-title">Description <span class="req">*</span></label>
-                <input type="text" id="exp-title" placeholder="e.g., Groceries or Monthly Salary" required
-                  maxlength="120" />
+                <label for="exp-title"><span data-i18n="exp_desc_label">Description</span> <span class="req">*</span></label>
+                <input type="text" id="exp-title" placeholder="e.g., Groceries or Monthly Salary"
+                  data-i18n-placeholder="exp_desc_placeholder" required maxlength="120" />
               </div>
               <div class="form-row-2">
                 <div class="field">
-                  <label for="exp-amount">Amount <span class="req">*</span></label>
+                  <label for="exp-amount"><span data-i18n="exp_amount_label">Amount</span> <span class="req">*</span></label>
                   <input type="number" id="exp-amount" min="0.01" step="0.01" placeholder="0.00" required />
                 </div>
                 <div class="field">
-                  <label for="exp-category">Category</label>
+                  <label for="exp-category" data-i18n="exp_category_label">Category</label>
                   <select id="exp-category">
                     <option value="Food">Food</option>
                     <option value="Transport">Transport</option>
@@ -707,27 +710,48 @@
                 </div>
               </div>
               <div class="field">
-                <label for="exp-date">Date</label>
+                <label for="exp-date" data-i18n="exp_date_label">Date</label>
                 <input type="date" id="exp-date" required />
               </div>
-              <button type="submit" class="btn btn-primary btn-block">Add Transaction</button>
+              <button type="submit" class="btn btn-primary btn-block" data-i18n="exp_add_btn">Add Entry</button>
             </form>
 
-            <!-- Transaction History -->
+            <!-- Date-wise Daily Ledger & Transaction History -->
             <div class="card list-panel">
+              <div class="tab-bar mb-sm" role="group" aria-label="Ledger display mode">
+                <button type="button" class="tab-btn is-active" data-ledger-mode="daily" data-i18n="exp_view_daily">Daily Ledger (Date-wise)</button>
+                <button type="button" class="tab-btn" data-ledger-mode="flat" data-i18n="exp_view_flat">All Transactions</button>
+              </div>
               <div class="toolbar">
-                <input type="search" id="exp-filter-search" class="toolbar-search" placeholder="Search transactions..."
-                  aria-label="Search transactions" />
+                <input type="search" id="exp-filter-search" class="toolbar-search" placeholder="Search entries..."
+                  data-i18n-placeholder="exp_search_placeholder" aria-label="Search transactions" />
                 <select id="exp-filter-type" aria-label="Filter transaction type">
-                  <option value="all">All Types</option>
-                  <option value="expense">Expenses</option>
-                  <option value="income">Income</option>
+                  <option value="all" data-i18n="exp_filter_all">All Types</option>
+                  <option value="expense" data-i18n="exp_filter_expense">Expenses</option>
+                  <option value="income" data-i18n="exp_filter_income">Income</option>
                 </select>
                 <input type="month" id="exp-filter-month" aria-label="Filter by month" />
               </div>
               <ul class="item-list" id="expense-list"></ul>
             </div>
           </div>
+
+          <!-- Past / Previous Month Summary Inspector -->
+          <section class="card mt-md" id="exp-past-summary-section">
+            <div class="section-head">
+              <div>
+                <h2 data-i18n="summary_section_title">Monthly Summary Inspector</h2>
+                <p class="muted" data-i18n="summary_section_sub">Review any past or current month breakdown and copy a clean report.</p>
+              </div>
+              <div class="form-actions">
+                <label for="exp-summary-month-picker" class="sr-only" data-i18n="summary_pick_month">Select Month</label>
+                <input type="month" id="exp-summary-month-picker" style="width: auto;" />
+                <button type="button" class="btn btn-secondary btn-sm" id="exp-summary-copy-btn" data-i18n="summary_copy_btn">Copy Summary</button>
+                <button type="button" class="btn btn-primary btn-sm" id="exp-summary-open-modal-btn" data-i18n="summary_open_modal">Open Full Summary</button>
+              </div>
+            </div>
+            <div id="exp-past-summary-box"></div>
+          </section>
         </section>
 
         <!-- ==================== 5. SMART CALCULATORS ==================== -->
@@ -1643,11 +1667,22 @@
 
           <div class="settings-grid">
             <section class="card">
-              <h2>Appearance &amp; Preferences</h2>
+              <h2 data-i18n="set_appearance">Appearance &amp; Preferences</h2>
               <div class="setting-row mt-md">
                 <div>
-                  <strong>Color Mode</strong>
-                  <p class="muted">Switch between crisp IDE Dark and clean Light mode.</p>
+                  <strong data-i18n="set_language">App Language</strong>
+                  <p class="muted" data-i18n="set_language_sub">Switch interface between English and Bangla (বাংলা).</p>
+                </div>
+                <select id="settings-lang-select" class="compact-select" aria-label="Select application language">
+                  <option value="en">English</option>
+                  <option value="bn">বাংলা (Bangla)</option>
+                </select>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <strong data-i18n="set_color_mode">Color Mode</strong>
+                  <p class="muted" data-i18n="set_color_mode_sub">Switch between crisp IDE Dark and clean Light mode.</p>
                 </div>
                 <button type="button" class="btn btn-secondary" id="settings-theme-btn">Toggle Dark / Light</button>
               </div>
@@ -1746,6 +1781,38 @@
       </footer>
     </div>
   </div>
+
+  <!-- Startup Language Selection Modal -->
+  <dialog class="modal-dialog" id="language-dialog" aria-labelledby="language-dialog-title">
+    <div class="modal-card">
+      <span class="hero-pill">Welcome · স্বাগতম</span>
+      <h3 id="language-dialog-title">Choose Your Language / আপনার ভাষা বেছে নিন</h3>
+      <p class="muted mt-sm">
+        Would you like to use LifeDesk in <strong>English</strong> or <strong>Bangla (বাংলা)</strong>? You can switch anytime from the top bar or Settings.
+      </p>
+      <p class="muted mt-sm">
+        আপনি কি LifeDesk <strong>বাংলা</strong> নাকি <strong>ইংরেজিতে</strong> ব্যবহার করতে চান? যেকোনো সময় পরিবর্তন করতে পারবেন।
+      </p>
+      <div class="modal-actions language-modal-actions">
+        <button type="button" class="btn btn-secondary" id="lang-choose-en">English</button>
+        <button type="button" class="btn btn-primary" id="lang-choose-bn">বাংলা (Bangla)</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- 1st-of-Month Previous Month Summary Modal -->
+  <dialog class="modal-dialog modal-dialog-lg" id="monthly-summary-dialog" aria-labelledby="monthly-summary-title">
+    <div class="modal-card">
+      <span class="hero-pill" id="monthly-summary-badge">1st of Month · Previous Month Recap</span>
+      <h3 id="monthly-summary-title">Monthly Summary</h3>
+      <div class="mt-sm" id="monthly-summary-body"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-secondary btn-sm" id="monthly-summary-copy-btn" data-i18n="summary_copy_btn">Copy Summary</button>
+        <button type="button" class="btn btn-ghost btn-sm" id="monthly-summary-dismiss-btn" data-i18n="summary_dismiss_btn">Dismiss for this month</button>
+        <button type="button" class="btn btn-primary btn-sm" id="monthly-summary-close-btn" data-i18n="summary_got_it">Got it</button>
+      </div>
+    </div>
+  </dialog>
 
   <!-- Confirmation Modal -->
   <dialog class="modal-dialog" id="confirm-dialog" aria-labelledby="confirm-dialog-title">

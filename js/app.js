@@ -10,18 +10,25 @@
   const { Storage } = LifeDesk;
 
   const VIEW_TITLES = {
-    dashboard: 'Dashboard',
-    tasks: 'Task Manager',
-    notes: 'Notes Manager',
-    expense: 'Expense Tracker',
-    calculators: 'Smart Calculators',
-    shopping: 'Shopping List',
-    journal: 'Daily Journal',
-    focus: 'Focus & Habits',
-    'text-security': 'Text & Security Tools',
-    'image-tools': 'Image Tools',
-    settings: 'Settings & Backup'
+    dashboard: { en: 'Dashboard', bn: 'ড্যাশবোর্ড' },
+    tasks: { en: 'Task Manager', bn: 'টাস্ক ম্যানেজার' },
+    notes: { en: 'Notes Manager', bn: 'নোটস ম্যানেজার' },
+    expense: { en: 'Expenses & Daily Ledger', bn: 'আয়-ব্যয় ও দৈনিক খাতা' },
+    calculators: { en: 'Smart Calculators', bn: 'স্মার্ট ক্যালকুলেটর' },
+    shopping: { en: 'Shopping List', bn: 'বাজার তালিকা' },
+    journal: { en: 'Daily Journal', bn: 'দৈনিক জার্নাল' },
+    focus: { en: 'Focus & Habits', bn: 'ফোকাস ও অভ্যাস' },
+    'text-security': { en: 'Text & Security Tools', bn: 'টেক্সট ও সিকিউরিটি' },
+    'image-tools': { en: 'Image Tools', bn: 'ইমেজ টুলস' },
+    settings: { en: 'Settings & Backup', bn: 'সেটিংস ও ব্যাকআপ' }
   };
+
+  function getViewTitle(viewName) {
+    const entry = VIEW_TITLES[viewName];
+    if (!entry) return 'Dashboard';
+    const lang = LifeDesk.I18n ? LifeDesk.I18n.getLang() : 'en';
+    return entry[lang] || entry.en;
+  }
 
   const MODULE_SEARCH_INDEX = [
     { title: 'Task Manager', tag: 'Module', view: 'tasks' },
@@ -147,7 +154,7 @@
     });
 
     if (dom.topbarTitle) {
-      dom.topbarTitle.textContent = VIEW_TITLES[viewName];
+      dom.topbarTitle.textContent = getViewTitle(viewName);
     }
 
     if (options.subtab) {
@@ -169,6 +176,9 @@
 
     if (viewName === 'dashboard') renderDashboard();
     if (viewName === 'settings') renderSettings();
+    if ((viewName === 'dashboard' || viewName === 'expense') && LifeDesk.Expense) {
+      LifeDesk.Expense.checkFirstOfMonthSummary();
+    }
   }
 
   function openMobileSidebar() {
@@ -211,9 +221,15 @@
 
     if (dom.dashGreeting) {
       const hour = now.getHours();
-      const greet =
-        hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
-      dom.dashGreeting.textContent = `${greet} — Welcome to LifeDesk`;
+      const lang = LifeDesk.I18n ? LifeDesk.I18n.getLang() : 'en';
+      if (lang === 'bn') {
+        const greetBn = hour < 12 ? 'শুভ সকাল' : hour < 17 ? 'শুভ অপরাহ্ণ' : 'শুভ সন্ধ্যা';
+        dom.dashGreeting.textContent = `${greetBn} — LifeDesk-এ স্বাগতম`;
+      } else {
+        const greet =
+          hour < 12 ? 'Good morning' : hour < 17 ? 'Good afternoon' : 'Good evening';
+        dom.dashGreeting.textContent = `${greet} — Welcome to LifeDesk`;
+      }
     }
   }
 
@@ -421,6 +437,7 @@
 
   function initSettingsControls() {
     const settingsThemeBtn = document.getElementById('settings-theme-btn');
+    const settingsLangSel = document.getElementById('settings-lang-select');
     const exportBtn = document.getElementById('settings-export-btn');
     const importInput = document.getElementById('settings-import-input');
     const resetBtn = document.getElementById('settings-reset-btn');
@@ -428,6 +445,9 @@
     dom.settingsStorageSummary = document.getElementById('settings-storage-summary');
 
     if (settingsThemeBtn) settingsThemeBtn.addEventListener('click', toggleTheme);
+    if (settingsLangSel) {
+      settingsLangSel.addEventListener('change', () => setLanguage(settingsLangSel.value));
+    }
 
     document.querySelectorAll('[data-accent-pick]').forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -483,7 +503,55 @@
     }
   }
 
+  function setLanguage(langCode, silent) {
+    const state = Storage.getState();
+    state.settings.language = langCode === 'bn' ? 'bn' : 'en';
+    state.settings.languageChosen = true;
+    Storage.save();
+    if (LifeDesk.I18n) LifeDesk.I18n.applyTranslations();
+    if (dom.topbarTitle) dom.topbarTitle.textContent = getViewTitle(activeView);
+    updateClock();
+    renderAllModules();
+    if (!silent) {
+      toast(
+        state.settings.language === 'bn'
+          ? 'ভাষা বাংলায় পরিবর্তন করা হয়েছে।'
+          : 'Language switched to English.',
+        'info'
+      );
+    }
+  }
+
+  function initStartupLanguagePrompt() {
+    const state = Storage.getState();
+    const dialog = document.getElementById('language-dialog');
+    const btnEn = document.getElementById('lang-choose-en');
+    const btnBn = document.getElementById('lang-choose-bn');
+    if (!dialog || state.settings.languageChosen) return false;
+
+    const pick = (code) => {
+      if (typeof dialog.close === 'function' && dialog.open) {
+        dialog.close();
+      } else {
+        dialog.removeAttribute('open');
+      }
+      setLanguage(code, false);
+      if (LifeDesk.Expense) LifeDesk.Expense.checkFirstOfMonthSummary();
+    };
+
+    if (btnEn) btnEn.addEventListener('click', () => pick('en'), { once: true });
+    if (btnBn) btnBn.addEventListener('click', () => pick('bn'), { once: true });
+
+    if (typeof dialog.showModal === 'function') {
+      dialog.showModal();
+    } else {
+      dialog.setAttribute('open', '');
+    }
+    return true;
+  }
+
   function renderAllModules() {
+    if (LifeDesk.I18n) LifeDesk.I18n.applyTranslations();
     if (LifeDesk.Tasks) LifeDesk.Tasks.render();
     if (LifeDesk.Notes) LifeDesk.Notes.render();
     if (LifeDesk.Expense) LifeDesk.Expense.render();
@@ -538,6 +606,7 @@
     const collapseBtn = document.getElementById('sidebar-collapse-btn');
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const themeToggleBtn = document.getElementById('theme-toggle-btn');
+    const langToggleBtn = document.getElementById('lang-toggle-btn');
 
     if (collapseBtn) {
       collapseBtn.addEventListener('click', () => {
@@ -551,6 +620,14 @@
     if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMobileSidebar);
     if (dom.backdrop) dom.backdrop.addEventListener('click', closeMobileSidebar);
     if (themeToggleBtn) themeToggleBtn.addEventListener('click', toggleTheme);
+    if (langToggleBtn) {
+      langToggleBtn.addEventListener('click', () => {
+        const curr = Storage.getState().settings.language;
+        setLanguage(curr === 'bn' ? 'en' : 'bn');
+      });
+    }
+
+    if (LifeDesk.I18n) LifeDesk.I18n.applyTranslations();
 
     // Initialize all feature modules
     if (LifeDesk.Tasks) LifeDesk.Tasks.init();
@@ -577,6 +654,11 @@
 
     const initialHash = window.location.hash.replace('#', '');
     navigateTo(VIEW_TITLES[initialHash] ? initialHash : 'dashboard');
+
+    const showingLangPrompt = initStartupLanguagePrompt();
+    if (!showingLangPrompt && LifeDesk.Expense) {
+      LifeDesk.Expense.checkFirstOfMonthSummary();
+    }
   }
 
   document.addEventListener('DOMContentLoaded', bootstrap);

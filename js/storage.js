@@ -24,12 +24,15 @@
         accent: 'indigo',
         currency: 'BDT',
         monthlyBudget: 25000,
-        sidebarCollapsed: false
+        sidebarCollapsed: false,
+        language: 'en',
+        languageChosen: false
       },
       tasks: [],
       notes: [],
       expenses: {
-        transactions: []
+        transactions: [],
+        dismissedMonthSummary: ''
       },
       shopping: {
         items: [],
@@ -75,12 +78,18 @@
         ? settings.monthlyBudget
         : 25000;
     base.settings.sidebarCollapsed = Boolean(settings.sidebarCollapsed);
+    base.settings.language = settings.language === 'bn' ? 'bn' : 'en';
+    base.settings.languageChosen = Boolean(settings.languageChosen);
 
     base.tasks = Array.isArray(raw.tasks) ? raw.tasks : [];
     base.notes = Array.isArray(raw.notes) ? raw.notes : [];
 
     if (raw.expenses && Array.isArray(raw.expenses.transactions)) {
       base.expenses.transactions = raw.expenses.transactions;
+      base.expenses.dismissedMonthSummary =
+        typeof raw.expenses.dismissedMonthSummary === 'string'
+          ? raw.expenses.dismissedMonthSummary
+          : '';
     } else if (Array.isArray(raw.expenses)) {
       base.expenses.transactions = raw.expenses;
     }
@@ -274,9 +283,13 @@
   function resetAllData() {
     const preservedTheme = state.settings.theme;
     const preservedAccent = state.settings.accent;
+    const preservedLang = state.settings.language;
+    const preservedLangChosen = state.settings.languageChosen;
     state = createDefaultState();
     state.settings.theme = preservedTheme;
     state.settings.accent = preservedAccent;
+    state.settings.language = preservedLang;
+    state.settings.languageChosen = preservedLangChosen;
     persistState();
     return state;
   }
