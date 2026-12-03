@@ -1,0 +1,1381 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="indigo">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LifeDesk — Personal Productivity Workspace</title>
+  <meta name="description" content="LifeDesk is an all-in-one personal productivity workspace with tasks, notes, expense tracker, smart calculators, shopping list, daily journal, text & security tools, and client-side image tools." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236366f1'/%3E%3Cpath d='M9 10h6v12H9zm8 0h6v5h-6zm0 7h6v5h-6z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="css/style.css" />
+  <!-- Lightweight client-side QR Code library -->
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <!-- Modular Vanilla JS -->
+  <script defer src="js/storage.js"></script>
+  <script defer src="js/tasks.js"></script>
+  <script defer src="js/notes.js"></script>
+  <script defer src="js/expense.js"></script>
+  <script defer src="js/calculators.js"></script>
+  <script defer src="js/shopping.js"></script>
+  <script defer src="js/journal.js"></script>
+  <script defer src="js/text-security.js"></script>
+  <script defer src="js/image-tools.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <!-- Mobile Sidebar Backdrop -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
+
+    <!-- Collapsible Left Sidebar -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary Navigation">
+      <div class="sidebar-header">
+        <button type="button" class="brand-btn" data-nav="dashboard" title="Go to Dashboard">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="3" width="7" height="18" rx="1.5" />
+              <rect x="14" y="3" width="7" height="8" rx="1.5" />
+              <rect x="14" y="15" width="7" height="6" rx="1.5" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong>LifeDesk</strong>
+            <small>workspace</small>
+          </span>
+        </button>
+        <button type="button" class="icon-btn sidebar-collapse-btn" id="sidebar-collapse-btn" aria-label="Toggle sidebar" title="Collapse sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-group">
+          <div class="nav-group-label">Workspace</div>
+          <button type="button" class="nav-item is-active" data-nav="dashboard" title="Dashboard">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                <polyline points="9 22 9 12 15 12 15 22" />
+              </svg>
+            </span>
+            <span class="nav-label">Dashboard</span>
+          </button>
+
+          <button type="button" class="nav-item" data-nav="tasks" title="Task Manager">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="9 11 12 14 22 4" />
+                <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
+              </svg>
+            </span>
+            <span class="nav-label">Tasks</span>
+            <span class="nav-badge" id="nav-badge-tasks">0</span>
+          </button>
+
+          <button type="button" class="nav-item" data-nav="notes" title="Notes Manager">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" />
+                <line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+            </span>
+            <span class="nav-label">Notes</span>
+            <span class="nav-badge" id="nav-badge-notes">0</span>
+          </button>
+
+          <button type="button" class="nav-item" data-nav="expense" title="Expense Tracker">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2" y="5" width="20" height="14" rx="2" />
+                <line x1="2" y1="10" x2="22" y2="10" />
+              </svg>
+            </span>
+            <span class="nav-label">Expenses</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Life &amp; Planning</div>
+          <button type="button" class="nav-item" data-nav="calculators" title="Smart Calculators">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="2" width="16" height="20" rx="2" />
+                <line x1="8" y1="6" x2="16" y2="6" />
+                <line x1="8" y1="10" x2="8" y2="10.01" />
+                <line x1="12" y1="10" x2="12" y2="10.01" />
+                <line x1="16" y1="10" x2="16" y2="10.01" />
+                <line x1="8" y1="14" x2="8" y2="14.01" />
+                <line x1="12" y1="14" x2="12" y2="14.01" />
+                <line x1="16" y1="14" x2="16" y2="14.01" />
+                <line x1="8" y1="18" x2="12" y2="18" />
+                <line x1="16" y1="18" x2="16" y2="18.01" />
+              </svg>
+            </span>
+            <span class="nav-label">Calculators</span>
+          </button>
+
+          <button type="button" class="nav-item" data-nav="shopping" title="Shopping List">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="21" r="1" />
+                <circle cx="20" cy="21" r="1" />
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+              </svg>
+            </span>
+            <span class="nav-label">Shopping List</span>
+            <span class="nav-badge" id="nav-badge-shopping">0</span>
+          </button>
+
+          <button type="button" class="nav-item" data-nav="journal" title="Daily Journal">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+              </svg>
+            </span>
+            <span class="nav-label">Daily Journal</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <div class="nav-group-label">Daily Utilities</div>
+          <button type="button" class="nav-item" data-nav="text-security" title="Text & Security Tools">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+                <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+              </svg>
+            </span>
+            <span class="nav-label">Text &amp; Security</span>
+          </button>
+
+          <button type="button" class="nav-item" data-nav="image-tools" title="Image Tools">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
+                <circle cx="8.5" cy="8.5" r="1.5" />
+                <polyline points="21 15 16 10 5 21" />
+              </svg>
+            </span>
+            <span class="nav-label">Image Tools</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sidebar-footer">
+        <button type="button" class="nav-item" data-nav="settings" title="Settings & Backup">
+          <span class="nav-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="3" />
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+            </svg>
+          </span>
+          <span class="nav-label">Settings &amp; Backup</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Container -->
+    <div class="main-area">
+      <!-- Top Bar -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+          <div class="breadcrumb" aria-label="Current module">
+            <span class="breadcrumb-root">LifeDesk</span>
+            <span class="breadcrumb-sep">/</span>
+            <span class="breadcrumb-current" id="topbar-module-title">Dashboard</span>
+          </div>
+        </div>
+
+        <div class="topbar-search">
+          <div class="search-box">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8" />
+              <line x1="21" y1="21" x2="16.65" y2="16.65" />
+            </svg>
+            <input type="search" id="global-search-input" placeholder="Quick search tasks, notes, tools... (Ctrl+K)" autocomplete="off" aria-label="Quick search across LifeDesk" />
+            <kbd class="kbd-hint">Ctrl+K</kbd>
+          </div>
+          <div class="search-results-dropdown" id="global-search-results" hidden role="listbox" aria-label="Search results"></div>
+        </div>
+
+        <div class="topbar-right">
+          <div class="live-clock" id="topbar-clock" title="Current date and time">
+            <span class="clock-date" id="topbar-date">--</span>
+            <span class="clock-time" id="topbar-time">--:--</span>
+          </div>
+          <button type="button" class="icon-btn theme-toggle-btn" id="theme-toggle-btn" aria-label="Toggle Dark or Light mode" title="Switch Dark / Light mode">
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="5" />
+              <line x1="12" y1="1" x2="12" y2="3" />
+              <line x1="12" y1="21" x2="12" y2="23" />
+              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+              <line x1="1" y1="12" x2="3" y2="12" />
+              <line x1="21" y1="12" x2="23" y2="12" />
+              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+            </svg>
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace -->
+      <main class="workspace" id="workspace">
+
+        <!-- ==================== 1. DASHBOARD ==================== -->
+        <section class="workspace-view is-active" id="view-dashboard" data-view="dashboard">
+          <div class="dashboard-hero card">
+            <div class="hero-copy">
+              <span class="hero-pill">Personal Command Center</span>
+              <h1 id="dashboard-greeting">Welcome back to LifeDesk</h1>
+              <p id="dashboard-subline">Organize your day, track expenses, journal reflections, and run everyday utilities — all privately stored in your browser.</p>
+            </div>
+            <div class="hero-clock-card">
+              <div class="hero-time" id="dashboard-time">--:--:--</div>
+              <div class="hero-date" id="dashboard-date">--</div>
+            </div>
+          </div>
+
+          <!-- Summary KPI Cards -->
+          <div class="kpi-grid">
+            <article class="card kpi-card" data-nav="tasks" tabindex="0" role="button" aria-label="Open Task Manager">
+              <div class="kpi-header">
+                <span class="kpi-label">Pending Tasks</span>
+                <span class="kpi-icon kpi-accent-indigo">✓</span>
+              </div>
+              <div class="kpi-value" id="dash-pending-tasks">0</div>
+              <div class="kpi-meta" id="dash-tasks-meta">0 completed · 0 high priority</div>
+            </article>
+
+            <article class="card kpi-card" data-nav="expense" tabindex="0" role="button" aria-label="Open Expense Tracker">
+              <div class="kpi-header">
+                <span class="kpi-label">Monthly Income vs Expense</span>
+                <span class="kpi-icon kpi-accent-emerald">⇄</span>
+              </div>
+              <div class="kpi-value kpi-value-sm" id="dash-finance-summary">0 / 0</div>
+              <div class="kpi-meta" id="dash-finance-meta">Net balance: 0</div>
+            </article>
+
+            <article class="card kpi-card" data-nav="notes" tabindex="0" role="button" aria-label="Open Notes Manager">
+              <div class="kpi-header">
+                <span class="kpi-label">Total Notes</span>
+                <span class="kpi-icon kpi-accent-amber">✎</span>
+              </div>
+              <div class="kpi-value" id="dash-total-notes">0</div>
+              <div class="kpi-meta" id="dash-notes-meta">0 pinned notes</div>
+            </article>
+
+            <article class="card kpi-card" data-nav="shopping" tabindex="0" role="button" aria-label="Open Shopping List">
+              <div class="kpi-header">
+                <span class="kpi-label">Shopping &amp; Journal</span>
+                <span class="kpi-icon kpi-accent-cyan">◈</span>
+              </div>
+              <div class="kpi-value kpi-value-sm" id="dash-life-summary">0 to buy</div>
+              <div class="kpi-meta" id="dash-life-meta">0 journal entries</div>
+            </article>
+          </div>
+
+          <div class="dashboard-columns">
+            <!-- Quick Access Tools -->
+            <section class="card">
+              <div class="section-head">
+                <div>
+                  <h2>Quick-Access Modules</h2>
+                  <p class="muted">Jump straight into any workspace tool</p>
+                </div>
+              </div>
+              <div class="quick-tools-grid">
+                <button type="button" class="quick-tool-btn" data-nav="tasks">
+                  <span class="qt-badge">Tasks</span>
+                  <strong>Task Manager</strong>
+                  <small>Priorities &amp; deadlines</small>
+                </button>
+                <button type="button" class="quick-tool-btn" data-nav="notes">
+                  <span class="qt-badge">Notes</span>
+                  <strong>Notes Manager</strong>
+                  <small>Color tags &amp; auto-save</small>
+                </button>
+                <button type="button" class="quick-tool-btn" data-nav="expense">
+                  <span class="qt-badge">Money</span>
+                  <strong>Expense Tracker</strong>
+                  <small>Budget &amp; cashflow</small>
+                </button>
+                <button type="button" class="quick-tool-btn" data-nav="calculators">
+                  <span class="qt-badge">Math</span>
+                  <strong>Smart Calculators</strong>
+                  <small>Age, BMI, EMI, Dates</small>
+                </button>
+                <button type="button" class="quick-tool-btn" data-nav="shopping">
+                  <span class="qt-badge">Shop</span>
+                  <strong>Shopping List</strong>
+                  <small>Est. vs purchased cost</small>
+                </button>
+                <button type="button" class="quick-tool-btn" data-nav="journal">
+                  <span class="qt-badge">Mood</span>
+                  <strong>Daily Journal</strong>
+                  <small>Reflections &amp; moods</small>
+                </button>
+                <button type="button" class="quick-tool-btn" data-nav="text-security">
+                  <span class="qt-badge">Utils</span>
+                  <strong>Text &amp; Security</strong>
+                  <small>Password, QR, Units</small>
+                </button>
+                <button type="button" class="quick-tool-btn" data-nav="image-tools">
+                  <span class="qt-badge">Media</span>
+                  <strong>Image Tools</strong>
+                  <small>Compress, Convert, Base64</small>
+                </button>
+              </div>
+            </section>
+
+            <!-- Recent Activity -->
+            <section class="card">
+              <div class="section-head">
+                <div>
+                  <h2>Recent Activity</h2>
+                  <p class="muted">Latest updates across your workspace</p>
+                </div>
+              </div>
+              <ul class="activity-list" id="dashboard-activity-list"></ul>
+            </section>
+          </div>
+        </section>
+
+        <!-- ==================== 2. TASK MANAGER ==================== -->
+        <section class="workspace-view" id="view-tasks" data-view="tasks" hidden>
+          <div class="view-header">
+            <div>
+              <h1>Task Manager</h1>
+              <p class="muted">Organize tasks with priorities, categories, deadlines, and progress tracking.</p>
+            </div>
+            <div class="view-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="tasks-clear-completed-btn">Clear Completed</button>
+            </div>
+          </div>
+
+          <div class="card progress-card">
+            <div class="progress-top">
+              <span class="progress-label">Completion Progress</span>
+              <span class="progress-stats mono" id="tasks-progress-text">0% (0 / 0 completed)</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="tasks-progress-track">
+              <div class="progress-fill" id="tasks-progress-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="split-layout tasks-layout">
+            <!-- Task Form -->
+            <form class="card form-card" id="task-form">
+              <div class="section-head">
+                <h2 id="task-form-title">Add New Task</h2>
+              </div>
+              <input type="hidden" id="task-edit-id" />
+              <div class="field">
+                <label for="task-title">Task Title <span class="req">*</span></label>
+                <input type="text" id="task-title" placeholder="e.g., Finish quarterly report" required maxlength="140" />
+              </div>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="task-priority">Priority</label>
+                  <select id="task-priority">
+                    <option value="High">High</option>
+                    <option value="Medium" selected>Medium</option>
+                    <option value="Low">Low</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label for="task-category">Category</label>
+                  <input type="text" id="task-category" list="task-category-presets" placeholder="Work, Personal..." value="General" maxlength="40" />
+                  <datalist id="task-category-presets">
+                    <option value="General"></option>
+                    <option value="Work"></option>
+                    <option value="Personal"></option>
+                    <option value="Study"></option>
+                    <option value="Health"></option>
+                    <option value="Finance"></option>
+                  </datalist>
+                </div>
+              </div>
+              <div class="field">
+                <label for="task-deadline">Deadline</label>
+                <input type="date" id="task-deadline" />
+              </div>
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="task-submit-btn">Add Task</button>
+                <button type="button" class="btn btn-ghost" id="task-cancel-edit-btn" hidden>Cancel Edit</button>
+              </div>
+            </form>
+
+            <!-- Task List Panel -->
+            <div class="card list-panel">
+              <div class="toolbar">
+                <input type="search" id="task-filter-search" class="toolbar-search" placeholder="Filter tasks..." aria-label="Filter tasks" />
+                <select id="task-filter-status" aria-label="Filter by status">
+                  <option value="all">All Status</option>
+                  <option value="pending">Pending</option>
+                  <option value="completed">Completed</option>
+                </select>
+                <select id="task-filter-priority" aria-label="Filter by priority">
+                  <option value="all">All Priorities</option>
+                  <option value="High">High</option>
+                  <option value="Medium">Medium</option>
+                  <option value="Low">Low</option>
+                </select>
+              </div>
+              <ul class="item-list" id="tasks-list"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 3. NOTES MANAGER ==================== -->
+        <section class="workspace-view" id="view-notes" data-view="notes" hidden>
+          <div class="view-header">
+            <div>
+              <h1>Notes Manager</h1>
+              <p class="muted">Create, pin, color-tag, and search notes with instant auto-save.</p>
+            </div>
+            <div class="view-actions">
+              <button type="button" class="btn btn-primary" id="notes-new-btn">+ New Note</button>
+            </div>
+          </div>
+
+          <div class="notes-workspace">
+            <!-- Left Note List -->
+            <div class="card notes-sidebar">
+              <div class="toolbar">
+                <input type="search" id="notes-search-input" class="toolbar-search" placeholder="Search notes..." aria-label="Search notes" />
+              </div>
+              <div class="notes-list" id="notes-list"></div>
+            </div>
+
+            <!-- Right Note Editor -->
+            <div class="card notes-editor-card" id="notes-editor-card">
+              <div class="notes-editor-bar">
+                <div class="color-tag-picker" role="group" aria-label="Note color tag">
+                  <button type="button" class="color-dot is-selected" data-note-color="default" title="Default" aria-label="Default color"></button>
+                  <button type="button" class="color-dot" data-note-color="blue" title="Blue" aria-label="Blue tag"></button>
+                  <button type="button" class="color-dot" data-note-color="green" title="Green" aria-label="Green tag"></button>
+                  <button type="button" class="color-dot" data-note-color="amber" title="Amber" aria-label="Amber tag"></button>
+                  <button type="button" class="color-dot" data-note-color="rose" title="Rose" aria-label="Rose tag"></button>
+                  <button type="button" class="color-dot" data-note-color="purple" title="Purple" aria-label="Purple tag"></button>
+                </div>
+                <div class="notes-editor-actions">
+                  <span class="autosave-status" id="notes-autosave-status">Ready</span>
+                  <button type="button" class="btn btn-secondary btn-sm" id="note-pin-btn" title="Pin or unpin note">Pin</button>
+                  <button type="button" class="btn btn-danger-ghost btn-sm" id="note-delete-btn" title="Delete note">Delete</button>
+                </div>
+              </div>
+
+              <div class="notes-editor-body" id="notes-editor-body">
+                <input type="text" id="note-title-input" class="note-title-input" placeholder="Note title..." maxlength="140" />
+                <textarea id="note-content-input" class="note-content-input" placeholder="Start writing your note... Changes auto-save automatically."></textarea>
+              </div>
+              <div class="notes-empty-editor" id="notes-empty-editor" hidden>
+                <p>Select a note from the list or create a new one.</p>
+                <button type="button" class="btn btn-primary" id="notes-empty-create-btn">Create First Note</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 4. EXPENSE TRACKER ==================== -->
+        <section class="workspace-view" id="view-expense" data-view="expense" hidden>
+          <div class="view-header">
+            <div>
+              <h1>Expense Tracker</h1>
+              <p class="muted">Track monthly income, expenses, budgets, and transaction history.</p>
+            </div>
+            <div class="view-actions expense-controls">
+              <label class="inline-label" for="expense-currency-select">Currency</label>
+              <select id="expense-currency-select" class="compact-select">
+                <option value="BDT">BDT (৳)</option>
+                <option value="USD">USD ($)</option>
+                <option value="EUR">EUR (€)</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Finance KPIs & Budget Bar -->
+          <div class="kpi-grid kpi-grid-3">
+            <div class="card kpi-card">
+              <span class="kpi-label">This Month Income</span>
+              <div class="kpi-value text-success" id="exp-month-income">0</div>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">This Month Expense</span>
+              <div class="kpi-value text-danger" id="exp-month-expense">0</div>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Net Balance (This Month)</span>
+              <div class="kpi-value" id="exp-month-balance">0</div>
+            </div>
+          </div>
+
+          <div class="card budget-card">
+            <div class="budget-header">
+              <div>
+                <strong>Monthly Budget</strong>
+                <span class="muted" id="exp-budget-status-text">0 / 0 used</span>
+              </div>
+              <form class="budget-inline-form" id="expense-budget-form">
+                <label for="expense-budget-input" class="sr-only">Monthly Budget</label>
+                <input type="number" id="expense-budget-input" min="0" step="any" placeholder="Monthly budget" />
+                <button type="submit" class="btn btn-secondary btn-sm">Set Budget</button>
+              </form>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill" id="exp-budget-fill" style="width: 0%"></div>
+            </div>
+          </div>
+
+          <div class="split-layout">
+            <!-- Add Transaction Form -->
+            <form class="card form-card" id="expense-form">
+              <div class="section-head">
+                <h2>Add Transaction</h2>
+              </div>
+              <div class="segmented-control" role="radiogroup" aria-label="Transaction type">
+                <label class="seg-option">
+                  <input type="radio" name="exp-type" value="expense" checked />
+                  <span>Expense</span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="exp-type" value="income" />
+                  <span>Income</span>
+                </label>
+              </div>
+              <div class="field">
+                <label for="exp-title">Description <span class="req">*</span></label>
+                <input type="text" id="exp-title" placeholder="e.g., Groceries or Monthly Salary" required maxlength="120" />
+              </div>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="exp-amount">Amount <span class="req">*</span></label>
+                  <input type="number" id="exp-amount" min="0.01" step="0.01" placeholder="0.00" required />
+                </div>
+                <div class="field">
+                  <label for="exp-category">Category</label>
+                  <select id="exp-category">
+                    <option value="Food">Food</option>
+                    <option value="Transport">Transport</option>
+                    <option value="Bills">Bills &amp; Utilities</option>
+                    <option value="Shopping">Shopping</option>
+                    <option value="Health">Health</option>
+                    <option value="Entertainment">Entertainment</option>
+                    <option value="Salary">Salary</option>
+                    <option value="Freelance">Freelance</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+              <div class="field">
+                <label for="exp-date">Date</label>
+                <input type="date" id="exp-date" required />
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Add Transaction</button>
+            </form>
+
+            <!-- Transaction History -->
+            <div class="card list-panel">
+              <div class="toolbar">
+                <input type="search" id="exp-filter-search" class="toolbar-search" placeholder="Search transactions..." aria-label="Search transactions" />
+                <select id="exp-filter-type" aria-label="Filter transaction type">
+                  <option value="all">All Types</option>
+                  <option value="expense">Expenses</option>
+                  <option value="income">Income</option>
+                </select>
+                <input type="month" id="exp-filter-month" aria-label="Filter by month" />
+              </div>
+              <ul class="item-list" id="expense-list"></ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 5. SMART CALCULATORS ==================== -->
+        <section class="workspace-view" id="view-calculators" data-view="calculators" hidden>
+          <div class="view-header">
+            <div>
+              <h1>Smart Calculators</h1>
+              <p class="muted">Everyday precision calculators for age, percentages, BMI, date differences, and loan EMIs.</p>
+            </div>
+          </div>
+
+          <div class="tab-bar" role="tablist" aria-label="Calculator tools">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-calc-tab="age">Age Calculator</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-calc-tab="percentage">Percentage &amp; Discount</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-calc-tab="bmi">BMI Calculator</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-calc-tab="datediff">Date Difference</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-calc-tab="emi">Loan EMI</button>
+          </div>
+
+          <!-- Age Calculator -->
+          <div class="calc-panel card is-active" data-calc-panel="age">
+            <h2>Age Calculator</h2>
+            <p class="muted">Find your exact age in years, months, and days, plus upcoming birthday countdown.</p>
+            <div class="form-row-2 mt-md">
+              <div class="field">
+                <label for="calc-age-dob">Date of Birth</label>
+                <input type="date" id="calc-age-dob" />
+              </div>
+              <div class="field">
+                <label for="calc-age-target">Calculate Age As Of</label>
+                <input type="date" id="calc-age-target" />
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary" id="calc-age-btn">Calculate Age</button>
+            <div class="result-box mt-md" id="calc-age-result">
+              <p class="muted">Enter your date of birth above to see your exact age breakdown.</p>
+            </div>
+          </div>
+
+          <!-- Percentage & Discount Calculator -->
+          <div class="calc-panel card" data-calc-panel="percentage" hidden>
+            <h2>Percentage &amp; Discount Calculator</h2>
+            <div class="calc-subgrid mt-md">
+              <div class="subcard">
+                <h3>Quick Percentage</h3>
+                <div class="form-row-2">
+                  <div class="field">
+                    <label for="calc-pct-rate">Percentage (%)</label>
+                    <input type="number" id="calc-pct-rate" step="any" placeholder="e.g., 15" value="15" />
+                  </div>
+                  <div class="field">
+                    <label for="calc-pct-base">Of Value</label>
+                    <input type="number" id="calc-pct-base" step="any" placeholder="e.g., 2000" value="2000" />
+                  </div>
+                </div>
+                <div class="result-mini" id="calc-pct-result">Result: <strong>300</strong></div>
+              </div>
+
+              <div class="subcard">
+                <h3>Percentage Change (A → B)</h3>
+                <div class="form-row-2">
+                  <div class="field">
+                    <label for="calc-pct-from">From Value (A)</label>
+                    <input type="number" id="calc-pct-from" step="any" placeholder="100" value="100" />
+                  </div>
+                  <div class="field">
+                    <label for="calc-pct-to">To Value (B)</label>
+                    <input type="number" id="calc-pct-to" step="any" placeholder="125" value="125" />
+                  </div>
+                </div>
+                <div class="result-mini" id="calc-pct-change-result">Change: <strong>+25.00%</strong></div>
+              </div>
+
+              <div class="subcard span-2-on-wide">
+                <h3>Shopping Discount &amp; Tax Calculator</h3>
+                <div class="form-row-3">
+                  <div class="field">
+                    <label for="calc-disc-price">Original Price</label>
+                    <input type="number" id="calc-disc-price" min="0" step="any" value="1500" />
+                  </div>
+                  <div class="field">
+                    <label for="calc-disc-pct">Discount (%)</label>
+                    <input type="number" id="calc-disc-pct" min="0" max="100" step="any" value="20" />
+                  </div>
+                  <div class="field">
+                    <label for="calc-disc-tax">Tax / VAT (%) optional</label>
+                    <input type="number" id="calc-disc-tax" min="0" step="any" value="0" />
+                  </div>
+                </div>
+                <div class="result-box" id="calc-disc-result"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- BMI Calculator -->
+          <div class="calc-panel card" data-calc-panel="bmi" hidden>
+            <div class="section-head">
+              <div>
+                <h2>BMI Calculator</h2>
+                <p class="muted">Body Mass Index with health category scale.</p>
+              </div>
+              <div class="segmented-control compact" role="radiogroup" aria-label="BMI units">
+                <label class="seg-option">
+                  <input type="radio" name="bmi-unit" value="metric" checked />
+                  <span>Metric (cm / kg)</span>
+                </label>
+                <label class="seg-option">
+                  <input type="radio" name="bmi-unit" value="imperial" />
+                  <span>Imperial (ft,in / lbs)</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-row-2 mt-md" id="bmi-metric-inputs">
+              <div class="field">
+                <label for="bmi-height-cm">Height (cm)</label>
+                <input type="number" id="bmi-height-cm" min="50" max="260" step="0.1" value="170" />
+              </div>
+              <div class="field">
+                <label for="bmi-weight-kg">Weight (kg)</label>
+                <input type="number" id="bmi-weight-kg" min="10" max="400" step="0.1" value="68" />
+              </div>
+            </div>
+
+            <div class="form-row-3 mt-md" id="bmi-imperial-inputs" hidden>
+              <div class="field">
+                <label for="bmi-height-ft">Height (ft)</label>
+                <input type="number" id="bmi-height-ft" min="1" max="8" value="5" />
+              </div>
+              <div class="field">
+                <label for="bmi-height-in">Height (in)</label>
+                <input type="number" id="bmi-height-in" min="0" max="11" step="0.1" value="7" />
+              </div>
+              <div class="field">
+                <label for="bmi-weight-lbs">Weight (lbs)</label>
+                <input type="number" id="bmi-weight-lbs" min="20" max="800" step="0.1" value="150" />
+              </div>
+            </div>
+
+            <button type="button" class="btn btn-primary" id="calc-bmi-btn">Calculate BMI</button>
+            <div class="result-box mt-md" id="calc-bmi-result"></div>
+          </div>
+
+          <!-- Date Difference Calculator -->
+          <div class="calc-panel card" data-calc-panel="datediff" hidden>
+            <h2>Date Difference Calculator</h2>
+            <p class="muted">Measure the exact span between two calendar dates.</p>
+            <div class="form-row-2 mt-md">
+              <div class="field">
+                <label for="calc-dd-start">Start Date</label>
+                <input type="date" id="calc-dd-start" />
+              </div>
+              <div class="field">
+                <label for="calc-dd-end">End Date</label>
+                <input type="date" id="calc-dd-end" />
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary" id="calc-dd-btn">Calculate Difference</button>
+            <div class="result-box mt-md" id="calc-dd-result"></div>
+          </div>
+
+          <!-- Loan EMI Calculator -->
+          <div class="calc-panel card" data-calc-panel="emi" hidden>
+            <h2>Loan EMI Calculator</h2>
+            <p class="muted">Compute monthly installments, total interest, and principal-to-interest ratio.</p>
+            <div class="form-row-3 mt-md">
+              <div class="field">
+                <label for="calc-emi-principal">Loan Amount</label>
+                <input type="number" id="calc-emi-principal" min="1" step="any" value="500000" />
+              </div>
+              <div class="field">
+                <label for="calc-emi-rate">Annual Interest Rate (%)</label>
+                <input type="number" id="calc-emi-rate" min="0" max="100" step="0.01" value="9.5" />
+              </div>
+              <div class="field">
+                <label for="calc-emi-tenure">Tenure</label>
+                <div class="input-with-select">
+                  <input type="number" id="calc-emi-tenure" min="1" step="1" value="5" />
+                  <select id="calc-emi-unit" aria-label="Tenure unit">
+                    <option value="years" selected>Years</option>
+                    <option value="months">Months</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary" id="calc-emi-btn">Calculate EMI</button>
+            <div class="result-box mt-md" id="calc-emi-result"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 6. SHOPPING LIST ==================== -->
+        <section class="workspace-view" id="view-shopping" data-view="shopping" hidden>
+          <div class="view-header">
+            <div>
+              <h1>Shopping List</h1>
+              <p class="muted">Plan purchases, compare estimated vs purchased costs, and archive shopping trips.</p>
+            </div>
+            <div class="view-actions">
+              <button type="button" class="btn btn-secondary btn-sm" id="shopping-archive-btn">Archive Purchased</button>
+            </div>
+          </div>
+
+          <div class="kpi-grid kpi-grid-3">
+            <div class="card kpi-card">
+              <span class="kpi-label">Total Estimated Cost</span>
+              <div class="kpi-value" id="shop-total-estimated">0</div>
+              <div class="kpi-meta" id="shop-items-count">0 items in list</div>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Purchased Cost</span>
+              <div class="kpi-value text-success" id="shop-purchased-cost">0</div>
+              <div class="kpi-meta" id="shop-purchased-count">0 purchased</div>
+            </div>
+            <div class="card kpi-card">
+              <span class="kpi-label">Remaining Cost</span>
+              <div class="kpi-value text-warning" id="shop-remaining-cost">0</div>
+              <div class="kpi-meta" id="shop-remaining-count">0 left to buy</div>
+            </div>
+          </div>
+
+          <div class="split-layout">
+            <form class="card form-card" id="shopping-form">
+              <div class="section-head">
+                <h2>Add Shopping Item</h2>
+              </div>
+              <div class="field">
+                <label for="shop-item-name">Item Name <span class="req">*</span></label>
+                <input type="text" id="shop-item-name" placeholder="e.g., Olive Oil 1L" required maxlength="100" />
+              </div>
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="shop-item-qty">Quantity</label>
+                  <input type="number" id="shop-item-qty" min="0.01" step="any" value="1" required />
+                </div>
+                <div class="field">
+                  <label for="shop-item-price">Est. Unit Price</label>
+                  <input type="number" id="shop-item-price" min="0" step="0.01" value="0" />
+                </div>
+              </div>
+              <div class="field">
+                <label for="shop-item-category">Category</label>
+                <select id="shop-item-category">
+                  <option value="Groceries">Groceries</option>
+                  <option value="Household">Household</option>
+                  <option value="Personal Care">Personal Care</option>
+                  <option value="Electronics">Electronics</option>
+                  <option value="Clothing">Clothing</option>
+                  <option value="Other">Other</option>
+                </select>
+              </div>
+              <button type="submit" class="btn btn-primary btn-block">Add to List</button>
+            </form>
+
+            <div class="card list-panel">
+              <div class="toolbar">
+                <input type="search" id="shop-filter-search" class="toolbar-search" placeholder="Filter shopping list..." aria-label="Filter shopping items" />
+                <select id="shop-filter-status" aria-label="Filter by purchased status">
+                  <option value="all">All Items</option>
+                  <option value="pending">To Buy</option>
+                  <option value="purchased">Purchased</option>
+                </select>
+              </div>
+              <ul class="item-list" id="shopping-list"></ul>
+
+              <div class="history-section">
+                <div class="section-head">
+                  <h3>Saved Shopping History</h3>
+                  <button type="button" class="btn btn-ghost btn-sm" id="shop-clear-history-btn">Clear History</button>
+                </div>
+                <ul class="history-list" id="shopping-history-list"></ul>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 7. DAILY JOURNAL ==================== -->
+        <section class="workspace-view" id="view-journal" data-view="journal" hidden>
+          <div class="view-header">
+            <div>
+              <h1>Daily Journal</h1>
+              <p class="muted">Capture daily reflections, track moods, and search past entries.</p>
+            </div>
+          </div>
+
+          <div class="split-layout">
+            <form class="card form-card" id="journal-form">
+              <div class="section-head">
+                <h2 id="journal-form-title">New Journal Entry</h2>
+              </div>
+              <input type="hidden" id="journal-edit-id" />
+              <div class="form-row-2">
+                <div class="field">
+                  <label for="journal-date">Date</label>
+                  <input type="date" id="journal-date" required />
+                </div>
+                <div class="field">
+                  <label for="journal-title">Title (optional)</label>
+                  <input type="text" id="journal-title" placeholder="Today's highlight..." maxlength="120" />
+                </div>
+              </div>
+
+              <div class="field">
+                <label>How are you feeling?</label>
+                <div class="mood-selector" role="radiogroup" aria-label="Mood selector">
+                  <label class="mood-pill"><input type="radio" name="journal-mood" value="Happy" /><span>😊 Happy</span></label>
+                  <label class="mood-pill"><input type="radio" name="journal-mood" value="Productive" checked /><span>⚡ Productive</span></label>
+                  <label class="mood-pill"><input type="radio" name="journal-mood" value="Neutral" /><span>😐 Neutral</span></label>
+                  <label class="mood-pill"><input type="radio" name="journal-mood" value="Tired" /><span>😴 Tired</span></label>
+                  <label class="mood-pill"><input type="radio" name="journal-mood" value="Stressed" /><span>😓 Stressed</span></label>
+                </div>
+              </div>
+
+              <div class="field">
+                <label for="journal-content">Reflection <span class="req">*</span></label>
+                <textarea id="journal-content" rows="7" placeholder="What went well today? What's on your mind?" required></textarea>
+              </div>
+
+              <div class="form-actions">
+                <button type="submit" class="btn btn-primary" id="journal-submit-btn">Save Entry</button>
+                <button type="button" class="btn btn-ghost" id="journal-cancel-btn" hidden>Cancel Edit</button>
+              </div>
+            </form>
+
+            <div class="card list-panel">
+              <div class="toolbar">
+                <input type="search" id="journal-search-input" class="toolbar-search" placeholder="Search reflections..." aria-label="Search journal entries" />
+                <select id="journal-mood-filter" aria-label="Filter by mood">
+                  <option value="all">All Moods</option>
+                  <option value="Happy">Happy</option>
+                  <option value="Productive">Productive</option>
+                  <option value="Neutral">Neutral</option>
+                  <option value="Tired">Tired</option>
+                  <option value="Stressed">Stressed</option>
+                </select>
+              </div>
+              <div class="journal-entries" id="journal-entries-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 8. TEXT & SECURITY TOOLS ==================== -->
+        <section class="workspace-view" id="view-text-security" data-view="text-security" hidden>
+          <div class="view-header">
+            <div>
+              <h1>Text &amp; Security Tools</h1>
+              <p class="muted">100% client-side text analysis, formatting, password generation, QR codes, and unit conversion.</p>
+            </div>
+          </div>
+
+          <div class="tab-bar" role="tablist" aria-label="Text and Security tools">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-ts-tab="text">Text Analyzer &amp; Case</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-ts-tab="password">Password Generator</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-ts-tab="qr">QR Code Generator</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-ts-tab="units">Unit Converter</button>
+          </div>
+
+          <!-- Text Counter & Case Converter -->
+          <div class="ts-panel card is-active" data-ts-panel="text">
+            <div class="stats-strip" id="ts-text-stats">
+              <div class="stat-pill"><strong id="ts-stat-words">0</strong><span>Words</span></div>
+              <div class="stat-pill"><strong id="ts-stat-chars">0</strong><span>Characters</span></div>
+              <div class="stat-pill"><strong id="ts-stat-chars-no-space">0</strong><span>No Spaces</span></div>
+              <div class="stat-pill"><strong id="ts-stat-sentences">0</strong><span>Sentences</span></div>
+              <div class="stat-pill"><strong id="ts-stat-paragraphs">0</strong><span>Paragraphs</span></div>
+              <div class="stat-pill"><strong id="ts-stat-readtime">0s</strong><span>Read Time</span></div>
+            </div>
+
+            <div class="field mt-md">
+              <label for="ts-text-input">Input Text</label>
+              <textarea id="ts-text-input" rows="8" placeholder="Paste or type text here for live counts and formatting..."></textarea>
+            </div>
+
+            <div class="btn-wrap-row">
+              <button type="button" class="btn btn-secondary btn-sm" data-text-action="upper">UPPERCASE</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-text-action="lower">lowercase</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-text-action="title">Title Case</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-text-action="sentence">Sentence case</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-text-action="spaces">Remove Extra Spaces</button>
+              <button type="button" class="btn btn-primary btn-sm" id="ts-text-copy-btn">Copy Text</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="ts-text-clear-btn">Clear</button>
+            </div>
+          </div>
+
+          <!-- Password Generator -->
+          <div class="ts-panel card" data-ts-panel="password" hidden>
+            <h2>Strong Password Generator</h2>
+            <p class="muted">Generated locally using Web Crypto API (`crypto.getRandomValues`).</p>
+
+            <div class="password-output-row mt-md">
+              <input type="text" id="pw-output" class="mono password-display" readonly aria-label="Generated password" />
+              <button type="button" class="btn btn-secondary" id="pw-regen-btn">Regenerate</button>
+              <button type="button" class="btn btn-primary" id="pw-copy-btn">Copy</button>
+            </div>
+
+            <div class="strength-meter-wrap mt-sm">
+              <div class="strength-bar-track">
+                <div class="strength-bar-fill" id="pw-strength-fill"></div>
+              </div>
+              <span class="strength-label mono" id="pw-strength-label">Strong</span>
+            </div>
+
+            <div class="pw-controls mt-md">
+              <div class="field">
+                <div class="range-label-row">
+                  <label for="pw-length-slider">Password Length</label>
+                  <strong class="mono" id="pw-length-value">16</strong>
+                </div>
+                <input type="range" id="pw-length-slider" min="8" max="64" value="16" />
+              </div>
+
+              <div class="checkbox-grid">
+                <label class="check-tile"><input type="checkbox" id="pw-opt-upper" checked /><span>Uppercase (A–Z)</span></label>
+                <label class="check-tile"><input type="checkbox" id="pw-opt-lower" checked /><span>Lowercase (a–z)</span></label>
+                <label class="check-tile"><input type="checkbox" id="pw-opt-numbers" checked /><span>Numbers (0–9)</span></label>
+                <label class="check-tile"><input type="checkbox" id="pw-opt-symbols" checked /><span>Symbols (!@#$...)</span></label>
+                <label class="check-tile"><input type="checkbox" id="pw-opt-ambiguous" /><span>Exclude Ambiguous (0O1lI)</span></label>
+              </div>
+            </div>
+          </div>
+
+          <!-- QR Code Generator -->
+          <div class="ts-panel card" data-ts-panel="qr" hidden>
+            <h2>QR Code Generator</h2>
+            <p class="muted">Create scannable QR codes for URLs, text, contacts, or Wi-Fi credentials.</p>
+
+            <div class="split-layout mt-md">
+              <div>
+                <div class="field">
+                  <label for="qr-text-input">Text or URL</label>
+                  <textarea id="qr-text-input" rows="4" placeholder="https://example.com or any text...">https://lifedesk.local</textarea>
+                </div>
+                <div class="form-row-2">
+                  <div class="field">
+                    <label for="qr-size-select">Size</label>
+                    <select id="qr-size-select">
+                      <option value="180">180 × 180 px</option>
+                      <option value="240" selected>240 × 240 px</option>
+                      <option value="320">320 × 320 px</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="qr-ecc-select">Error Correction</label>
+                    <select id="qr-ecc-select">
+                      <option value="L">Low (7%)</option>
+                      <option value="M" selected>Medium (15%)</option>
+                      <option value="Q">Quartile (25%)</option>
+                      <option value="H">High (30%)</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="button" class="btn btn-primary" id="qr-generate-btn">Generate QR</button>
+                  <button type="button" class="btn btn-secondary" id="qr-download-btn">Download PNG</button>
+                </div>
+              </div>
+
+              <div class="qr-preview-stage">
+                <div class="qr-canvas-frame" id="qr-output-box" aria-label="Generated QR Code"></div>
+                <small class="muted" id="qr-status-note">High-contrast quiet zone ready for scanning</small>
+              </div>
+            </div>
+          </div>
+
+          <!-- Unit Converter -->
+          <div class="ts-panel card" data-ts-panel="units" hidden>
+            <h2>Unit Converter</h2>
+            <p class="muted">Instant conversion for Length, Weight, Temperature, and Data Storage.</p>
+
+            <div class="field mt-md">
+              <label for="unit-category-select">Category</label>
+              <select id="unit-category-select">
+                <option value="length">Length</option>
+                <option value="weight">Weight / Mass</option>
+                <option value="temperature">Temperature</option>
+                <option value="storage">Data Storage</option>
+              </select>
+            </div>
+
+            <div class="unit-converter-grid mt-md">
+              <div class="subcard">
+                <div class="field">
+                  <label for="unit-from-value">From</label>
+                  <input type="number" id="unit-from-value" step="any" value="1" />
+                </div>
+                <div class="field">
+                  <label for="unit-from-unit" class="sr-only">From Unit</label>
+                  <select id="unit-from-unit"></select>
+                </div>
+              </div>
+
+              <button type="button" class="icon-btn unit-swap-btn" id="unit-swap-btn" title="Swap units" aria-label="Swap units">⇄</button>
+
+              <div class="subcard">
+                <div class="field">
+                  <label for="unit-to-value">To</label>
+                  <input type="number" id="unit-to-value" step="any" />
+                </div>
+                <div class="field">
+                  <label for="unit-to-unit" class="sr-only">To Unit</label>
+                  <select id="unit-to-unit"></select>
+                </div>
+              </div>
+            </div>
+
+            <div class="result-mini mt-md mono" id="unit-formula-summary"></div>
+          </div>
+        </section>
+
+        <!-- ==================== 9. IMAGE TOOLS ==================== -->
+        <section class="workspace-view" id="view-image-tools" data-view="image-tools" hidden>
+          <div class="view-header">
+            <div>
+              <h1>Image Tools</h1>
+              <p class="muted">Process images 100% locally in your browser using the HTML5 Canvas API — nothing is uploaded.</p>
+            </div>
+          </div>
+
+          <div class="tab-bar" role="tablist" aria-label="Image processing tools">
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-img-tab="compress">Compressor &amp; Resizer</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-img-tab="convert">Format Converter</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-img-tab="base64">Image to Base64</button>
+          </div>
+
+          <!-- Compressor & Resizer -->
+          <div class="img-panel card is-active" data-img-panel="compress">
+            <div class="dropzone" id="img-comp-dropzone" tabindex="0" role="button" aria-label="Choose or drop an image to compress or resize">
+              <input type="file" id="img-comp-input" accept="image/*" hidden />
+              <strong>Drop an image here or click to browse</strong>
+              <span class="muted">Supports PNG, JPG, WEBP, GIF, BMP</span>
+            </div>
+
+            <div class="img-workspace mt-md" id="img-comp-workspace" hidden>
+              <div class="split-layout">
+                <div class="subcard">
+                  <h3>Resize &amp; Quality Settings</h3>
+                  <div class="form-row-2 mt-sm">
+                    <div class="field">
+                      <label for="img-comp-width">Width (px)</label>
+                      <input type="number" id="img-comp-width" min="1" max="10000" />
+                    </div>
+                    <div class="field">
+                      <label for="img-comp-height">Height (px)</label>
+                      <input type="number" id="img-comp-height" min="1" max="10000" />
+                    </div>
+                  </div>
+                  <label class="check-tile mb-sm">
+                    <input type="checkbox" id="img-comp-aspect" checked />
+                    <span>Lock Aspect Ratio</span>
+                  </label>
+
+                  <div class="form-row-2">
+                    <div class="field">
+                      <label for="img-comp-format">Output Format</label>
+                      <select id="img-comp-format">
+                        <option value="image/webp">WEBP (Best compression)</option>
+                        <option value="image/jpeg">JPEG</option>
+                        <option value="image/png">PNG (Lossless)</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <div class="range-label-row">
+                        <label for="img-comp-quality">Quality</label>
+                        <strong class="mono" id="img-comp-quality-val">80%</strong>
+                      </div>
+                      <input type="range" id="img-comp-quality" min="10" max="100" value="80" />
+                    </div>
+                  </div>
+
+                  <div class="size-compare-box" id="img-comp-stats">
+                    <div><small>Original</small><strong class="mono" id="img-comp-orig-info">--</strong></div>
+                    <div><small>Compressed</small><strong class="mono" id="img-comp-new-info">--</strong></div>
+                    <div><small>Savings</small><strong class="mono text-success" id="img-comp-savings">--</strong></div>
+                  </div>
+
+                  <div class="form-actions mt-md">
+                    <button type="button" class="btn btn-primary" id="img-comp-download-btn">Download Compressed</button>
+                  </div>
+                </div>
+
+                <div class="subcard img-preview-box">
+                  <h3>Output Preview</h3>
+                  <div class="preview-frame">
+                    <img id="img-comp-preview" alt="Compressed image preview" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Format Converter -->
+          <div class="img-panel card" data-img-panel="convert" hidden>
+            <div class="dropzone" id="img-conv-dropzone" tabindex="0" role="button" aria-label="Choose or drop an image to convert format">
+              <input type="file" id="img-conv-input" accept="image/*" hidden />
+              <strong>Drop an image here or click to convert format</strong>
+              <span class="muted">Convert cleanly between JPG, PNG, and WEBP</span>
+            </div>
+
+            <div class="img-workspace mt-md" id="img-conv-workspace" hidden>
+              <div class="split-layout">
+                <div class="subcard">
+                  <h3>Conversion Options</h3>
+                  <div class="form-row-2 mt-sm">
+                    <div class="field">
+                      <label for="img-conv-format">Target Format</label>
+                      <select id="img-conv-format">
+                        <option value="image/png">PNG</option>
+                        <option value="image/jpeg">JPG / JPEG</option>
+                        <option value="image/webp">WEBP</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <div class="range-label-row">
+                        <label for="img-conv-quality">Quality (JPG/WEBP)</label>
+                        <strong class="mono" id="img-conv-quality-val">92%</strong>
+                      </div>
+                      <input type="range" id="img-conv-quality" min="10" max="100" value="92" />
+                    </div>
+                  </div>
+                  <div class="field" id="img-conv-bg-wrap">
+                    <label for="img-conv-bg">JPG Background Fill (for transparent images)</label>
+                    <input type="color" id="img-conv-bg" value="#ffffff" />
+                  </div>
+                  <div class="result-mini mono" id="img-conv-info">--</div>
+                  <div class="form-actions mt-md">
+                    <button type="button" class="btn btn-primary" id="img-conv-download-btn">Download Converted Image</button>
+                  </div>
+                </div>
+
+                <div class="subcard img-preview-box">
+                  <h3>Converted Preview</h3>
+                  <div class="preview-frame">
+                    <img id="img-conv-preview" alt="Converted image preview" />
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Image to Base64 -->
+          <div class="img-panel card" data-img-panel="base64" hidden>
+            <div class="dropzone" id="img-b64-dropzone" tabindex="0" role="button" aria-label="Choose or drop an image to encode as Base64">
+              <input type="file" id="img-b64-input" accept="image/*" hidden />
+              <strong>Drop an image here or click to encode as Base64</strong>
+              <span class="muted">Generates Data URI or raw Base64 string locally</span>
+            </div>
+
+            <div class="img-workspace mt-md" id="img-b64-workspace" hidden>
+              <div class="split-layout">
+                <div class="subcard img-preview-box">
+                  <h3>Source Thumbnail</h3>
+                  <div class="preview-frame">
+                    <img id="img-b64-preview" alt="Base64 source preview" />
+                  </div>
+                  <div class="muted mono mt-sm" id="img-b64-meta">--</div>
+                </div>
+                <div class="subcard">
+                  <div class="section-head">
+                    <h3>Base64 Output</h3>
+                    <label class="check-tile compact-check">
+                      <input type="checkbox" id="img-b64-strip-prefix" />
+                      <span>Raw Base64 only</span>
+                    </label>
+                  </div>
+                  <textarea id="img-b64-output" class="mono b64-textarea" rows="8" readonly aria-label="Base64 output string"></textarea>
+                  <div class="form-actions mt-sm">
+                    <button type="button" class="btn btn-primary" id="img-b64-copy-btn">Copy Base64</button>
+                    <button type="button" class="btn btn-secondary" id="img-b64-download-btn">Download .txt</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 10. SETTINGS & BACKUP ==================== -->
+        <section class="workspace-view" id="view-settings" data-view="settings" hidden>
+          <div class="view-header">
+            <div>
+              <h1>Settings &amp; Backup</h1>
+              <p class="muted">Customize appearance, manage local storage backups, or reset your workspace.</p>
+            </div>
+          </div>
+
+          <div class="settings-grid">
+            <section class="card">
+              <h2>Appearance &amp; Preferences</h2>
+              <div class="setting-row mt-md">
+                <div>
+                  <strong>Color Mode</strong>
+                  <p class="muted">Switch between crisp IDE Dark and clean Light mode.</p>
+                </div>
+                <button type="button" class="btn btn-secondary" id="settings-theme-btn">Toggle Dark / Light</button>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <strong>Accent Theme Color</strong>
+                  <p class="muted">Personalize highlight and button accents across LifeDesk.</p>
+                </div>
+                <div class="accent-swatches" role="group" aria-label="Accent color selector">
+                  <button type="button" class="accent-swatch is-selected" data-accent-pick="indigo" title="Indigo" aria-label="Indigo accent"></button>
+                  <button type="button" class="accent-swatch" data-accent-pick="emerald" title="Emerald" aria-label="Emerald accent"></button>
+                  <button type="button" class="accent-swatch" data-accent-pick="cyan" title="Cyan" aria-label="Cyan accent"></button>
+                  <button type="button" class="accent-swatch" data-accent-pick="amber" title="Amber" aria-label="Amber accent"></button>
+                  <button type="button" class="accent-swatch" data-accent-pick="rose" title="Rose" aria-label="Rose accent"></button>
+                </div>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <strong>Default Currency</strong>
+                  <p class="muted">Used across Expense Tracker, Shopping List, and Dashboard.</p>
+                </div>
+                <select id="settings-currency-select" class="compact-select">
+                  <option value="BDT">BDT (৳)</option>
+                  <option value="USD">USD ($)</option>
+                  <option value="EUR">EUR (€)</option>
+                </select>
+              </div>
+            </section>
+
+            <section class="card">
+              <h2>Backup &amp; Data Management</h2>
+              <p class="muted mt-sm" id="settings-storage-summary">Inspecting local storage...</p>
+
+              <div class="backup-actions mt-md">
+                <button type="button" class="btn btn-primary" id="settings-export-btn">Export All Data (JSON)</button>
+                <label class="btn btn-secondary file-btn">
+                  Import JSON Backup
+                  <input type="file" id="settings-import-input" accept="application/json,.json" hidden />
+                </label>
+                <button type="button" class="btn btn-danger" id="settings-reset-btn">Reset All Data</button>
+              </div>
+            </section>
+
+            <section class="card settings-span-2">
+              <h2>Meet the Developer</h2>
+              <div class="developer-info-row mt-sm">
+                <div>
+                  <div class="developer-name">Mohammad Tamim</div>
+                  <p class="muted">Creator &amp; Developer of LifeDesk</p>
+                </div>
+                <a class="btn btn-secondary btn-sm developer-mail-link" href="mailto:abuyousuftamim0@gmail.com">
+                  abuyousuftamim0@gmail.com
+                </a>
+              </div>
+            </section>
+          </div>
+        </section>
+
+      </main>
+
+      <footer class="workspace-footer">
+        <span>LifeDesk Workspace · Built by <strong>Mohammad Tamim</strong></span>
+        <span class="footer-sep" aria-hidden="true">·</span>
+        <span>Meet the developer: <a class="footer-mail-link" href="mailto:abuyousuftamim0@gmail.com">abuyousuftamim0@gmail.com</a></span>
+      </footer>
+    </div>
+  </div>
+
+  <!-- Confirmation Modal -->
+  <dialog class="modal-dialog" id="confirm-dialog" aria-labelledby="confirm-dialog-title">
+    <div class="modal-card">
+      <h3 id="confirm-dialog-title">Confirm Action</h3>
+      <p class="muted" id="confirm-dialog-message">Are you sure?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" id="confirm-dialog-cancel">Cancel</button>
+        <button type="button" class="btn btn-danger" id="confirm-dialog-ok">Confirm</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+</body>
+</html>
