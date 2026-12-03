@@ -17,6 +17,7 @@
     calculators: 'Smart Calculators',
     shopping: 'Shopping List',
     journal: 'Daily Journal',
+    focus: 'Focus & Habits',
     'text-security': 'Text & Security Tools',
     'image-tools': 'Image Tools',
     settings: 'Settings & Backup'
@@ -33,6 +34,11 @@
     { title: 'Loan EMI Calculator', tag: 'Calculator', view: 'calculators', subtab: 'emi' },
     { title: 'Shopping List', tag: 'Module', view: 'shopping' },
     { title: 'Daily Journal', tag: 'Module', view: 'journal' },
+    { title: 'Focus & Habits (Pomodoro, Streaks, Prayer, Countdowns)', tag: 'Module', view: 'focus' },
+    { title: 'Pomodoro Focus Timer', tag: 'Focus', view: 'focus' },
+    { title: 'Daily Habit & Streak Tracker', tag: 'Focus', view: 'focus' },
+    { title: 'Important Dates & Countdowns', tag: 'Focus', view: 'focus' },
+    { title: 'Prayer (Namaz) Time Countdown', tag: 'Focus', view: 'focus' },
     { title: 'Word & Character Counter / Case Converter', tag: 'Utility', view: 'text-security', subtab: 'text' },
     { title: 'Strong Password Generator', tag: 'Utility', view: 'text-security', subtab: 'password' },
     { title: 'QR Code Generator', tag: 'Utility', view: 'text-security', subtab: 'qr' },
@@ -241,6 +247,10 @@
     dom.dashLifeSummary.textContent = `${toBuy} item(s) to buy`;
     dom.dashLifeMeta.textContent = `${state.journal.length} journal entry(s)`;
 
+    if (LifeDesk.Focus) {
+      LifeDesk.Focus.render();
+    }
+
     // Recent Activity
     if (!state.activity.length) {
       dom.dashActivityList.innerHTML =
@@ -281,7 +291,7 @@
     if (dom.settingsStorageSummary) {
       const c = summary.counts;
       dom.settingsStorageSummary.textContent =
-        `LocalStorage usage: ${summary.formattedSize} · ${c.tasks} tasks, ${c.notes} notes, ${c.transactions} transactions, ${c.shoppingItems} shopping items (${c.shoppingHistory} archived trips), ${c.journalEntries} journal entries.`;
+        `LocalStorage usage: ${summary.formattedSize} · ${c.tasks} tasks, ${c.notes} notes, ${c.transactions} transactions, ${c.shoppingItems} shopping items (${c.shoppingHistory} archived trips), ${c.journalEntries} journal entries, ${c.habits} habits, ${c.countdowns} countdowns.`;
     }
   }
 
@@ -345,6 +355,19 @@
           });
         }
       });
+
+      if (state.focus) {
+        state.focus.habits.forEach((h) => {
+          if (h.name.toLowerCase().includes(q)) {
+            results.push({ title: `${h.icon || ''} ${h.name}`.trim(), tag: 'Habit', view: 'focus' });
+          }
+        });
+        state.focus.countdowns.forEach((c) => {
+          if (`${c.title} ${c.category}`.toLowerCase().includes(q)) {
+            results.push({ title: `${c.title} (${c.targetDate})`, tag: 'Countdown', view: 'focus' });
+          }
+        });
+      }
 
       const capped = results.slice(0, 10);
       if (!capped.length) {
@@ -466,6 +489,7 @@
     if (LifeDesk.Expense) LifeDesk.Expense.render();
     if (LifeDesk.Shopping) LifeDesk.Shopping.render();
     if (LifeDesk.Journal) LifeDesk.Journal.render();
+    if (LifeDesk.Focus) LifeDesk.Focus.render();
     renderDashboard();
     renderSettings();
   }
@@ -535,6 +559,7 @@
     if (LifeDesk.Calculators) LifeDesk.Calculators.init();
     if (LifeDesk.Shopping) LifeDesk.Shopping.init();
     if (LifeDesk.Journal) LifeDesk.Journal.init();
+    if (LifeDesk.Focus) LifeDesk.Focus.init();
     if (LifeDesk.TextSecurity) LifeDesk.TextSecurity.init();
     if (LifeDesk.ImageTools) LifeDesk.ImageTools.init();
 

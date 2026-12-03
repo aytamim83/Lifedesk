@@ -1,14 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="dark" data-accent="indigo">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LifeDesk — Personal Productivity Workspace</title>
-  <meta name="description" content="LifeDesk is an all-in-one personal productivity workspace with tasks, notes, expense tracker, smart calculators, shopping list, daily journal, text & security tools, and client-side image tools." />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236366f1'/%3E%3Cpath d='M9 10h6v12H9zm8 0h6v5h-6zm0 7h6v5h-6z' fill='%23fff'/%3E%3C/svg%3E" />
+  <meta name="description"
+    content="LifeDesk is an all-in-one personal productivity workspace with tasks, notes, expense tracker, smart calculators, shopping list, daily journal, text & security tools, and client-side image tools." />
+  <link rel="icon" type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236366f1'/%3E%3Cpath d='M9 10h6v12H9zm8 0h6v5h-6zm0 7h6v5h-6z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
   <link rel="stylesheet" href="css/style.css" />
   <!-- Lightweight client-side QR Code library -->
-  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" crossorigin="anonymous"
+    referrerpolicy="no-referrer"></script>
   <!-- Modular Vanilla JS -->
   <script defer src="js/storage.js"></script>
   <script defer src="js/tasks.js"></script>
@@ -17,10 +24,12 @@
   <script defer src="js/calculators.js"></script>
   <script defer src="js/shopping.js"></script>
   <script defer src="js/journal.js"></script>
+  <script defer src="js/focus.js"></script>
   <script defer src="js/text-security.js"></script>
   <script defer src="js/image-tools.js"></script>
   <script defer src="js/app.js"></script>
 </head>
+
 <body>
   <div class="app-shell" id="app-shell">
     <!-- Mobile Sidebar Backdrop -->
@@ -31,7 +40,8 @@
       <div class="sidebar-header">
         <button type="button" class="brand-btn" data-nav="dashboard" title="Go to Dashboard">
           <span class="brand-mark" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+              stroke-linecap="round" stroke-linejoin="round">
               <rect x="3" y="3" width="7" height="18" rx="1.5" />
               <rect x="14" y="3" width="7" height="8" rx="1.5" />
               <rect x="14" y="15" width="7" height="6" rx="1.5" />
@@ -42,8 +52,10 @@
             <small>workspace</small>
           </span>
         </button>
-        <button type="button" class="icon-btn sidebar-collapse-btn" id="sidebar-collapse-btn" aria-label="Toggle sidebar" title="Collapse sidebar">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <button type="button" class="icon-btn sidebar-collapse-btn" id="sidebar-collapse-btn"
+          aria-label="Toggle sidebar" title="Collapse sidebar">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
             <polyline points="15 18 9 12 15 6" />
           </svg>
         </button>
@@ -54,7 +66,8 @@
           <div class="nav-group-label">Workspace</div>
           <button type="button" class="nav-item is-active" data-nav="dashboard" title="Dashboard">
             <span class="nav-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
                 <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
                 <polyline points="9 22 9 12 15 12 15 22" />
               </svg>
@@ -64,7 +77,8 @@
 
           <button type="button" class="nav-item" data-nav="tasks" title="Task Manager">
             <span class="nav-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
                 <polyline points="9 11 12 14 22 4" />
                 <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" />
               </svg>
@@ -75,7 +89,8 @@
 
           <button type="button" class="nav-item" data-nav="notes" title="Notes Manager">
             <span class="nav-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
                 <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
                 <polyline points="14 2 14 8 20 8" />
                 <line x1="16" y1="13" x2="8" y2="13" />
@@ -88,7 +103,8 @@
 
           <button type="button" class="nav-item" data-nav="expense" title="Expense Tracker">
             <span class="nav-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
                 <rect x="2" y="5" width="20" height="14" rx="2" />
                 <line x1="2" y1="10" x2="22" y2="10" />
               </svg>
@@ -101,7 +117,8 @@
           <div class="nav-group-label">Life &amp; Planning</div>
           <button type="button" class="nav-item" data-nav="calculators" title="Smart Calculators">
             <span class="nav-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
                 <rect x="4" y="2" width="16" height="20" rx="2" />
                 <line x1="8" y1="6" x2="16" y2="6" />
                 <line x1="8" y1="10" x2="8" y2="10.01" />
@@ -119,7 +136,8 @@
 
           <button type="button" class="nav-item" data-nav="shopping" title="Shopping List">
             <span class="nav-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
                 <circle cx="9" cy="21" r="1" />
                 <circle cx="20" cy="21" r="1" />
                 <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
@@ -131,12 +149,25 @@
 
           <button type="button" class="nav-item" data-nav="journal" title="Daily Journal">
             <span class="nav-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
                 <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
                 <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
               </svg>
             </span>
             <span class="nav-label">Daily Journal</span>
+          </button>
+
+          <button type="button" class="nav-item" data-nav="focus" title="Focus & Habits">
+            <span class="nav-icon" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10" />
+                <polyline points="12 6 12 12 16 14" />
+              </svg>
+            </span>
+            <span class="nav-label">Focus &amp; Habits</span>
+            <span class="nav-badge" id="nav-badge-focus">0/0</span>
           </button>
         </div>
 
@@ -144,7 +175,8 @@
           <div class="nav-group-label">Daily Utilities</div>
           <button type="button" class="nav-item" data-nav="text-security" title="Text & Security Tools">
             <span class="nav-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
                 <path d="M7 11V7a5 5 0 0 1 10 0v4" />
               </svg>
@@ -154,7 +186,8 @@
 
           <button type="button" class="nav-item" data-nav="image-tools" title="Image Tools">
             <span class="nav-icon" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
                 <rect x="3" y="3" width="18" height="18" rx="2" ry="2" />
                 <circle cx="8.5" cy="8.5" r="1.5" />
                 <polyline points="21 15 16 10 5 21" />
@@ -168,9 +201,11 @@
       <div class="sidebar-footer">
         <button type="button" class="nav-item" data-nav="settings" title="Settings & Backup">
           <span class="nav-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="3" />
-              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
             </svg>
           </span>
           <span class="nav-label">Settings &amp; Backup</span>
@@ -184,7 +219,8 @@
       <header class="topbar">
         <div class="topbar-left">
           <button type="button" class="icon-btn mobile-menu-btn" id="mobile-menu-btn" aria-label="Open navigation menu">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+              stroke-linecap="round" stroke-linejoin="round">
               <line x1="3" y1="12" x2="21" y2="12" />
               <line x1="3" y1="6" x2="21" y2="6" />
               <line x1="3" y1="18" x2="21" y2="18" />
@@ -199,14 +235,17 @@
 
         <div class="topbar-search">
           <div class="search-box">
-            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <svg class="search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
               <circle cx="11" cy="11" r="8" />
               <line x1="21" y1="21" x2="16.65" y2="16.65" />
             </svg>
-            <input type="search" id="global-search-input" placeholder="Quick search tasks, notes, tools... (Ctrl+K)" autocomplete="off" aria-label="Quick search across LifeDesk" />
+            <input type="search" id="global-search-input" placeholder="Quick search tasks, notes, tools... (Ctrl+K)"
+              autocomplete="off" aria-label="Quick search across LifeDesk" />
             <kbd class="kbd-hint">Ctrl+K</kbd>
           </div>
-          <div class="search-results-dropdown" id="global-search-results" hidden role="listbox" aria-label="Search results"></div>
+          <div class="search-results-dropdown" id="global-search-results" hidden role="listbox"
+            aria-label="Search results"></div>
         </div>
 
         <div class="topbar-right">
@@ -214,8 +253,10 @@
             <span class="clock-date" id="topbar-date">--</span>
             <span class="clock-time" id="topbar-time">--:--</span>
           </div>
-          <button type="button" class="icon-btn theme-toggle-btn" id="theme-toggle-btn" aria-label="Toggle Dark or Light mode" title="Switch Dark / Light mode">
-            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <button type="button" class="icon-btn theme-toggle-btn" id="theme-toggle-btn"
+            aria-label="Toggle Dark or Light mode" title="Switch Dark / Light mode">
+            <svg class="icon-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <circle cx="12" cy="12" r="5" />
               <line x1="12" y1="1" x2="12" y2="3" />
               <line x1="12" y1="21" x2="12" y2="23" />
@@ -226,7 +267,8 @@
               <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
               <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
             </svg>
-            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
             </svg>
           </button>
@@ -242,11 +284,25 @@
             <div class="hero-copy">
               <span class="hero-pill">Personal Command Center</span>
               <h1 id="dashboard-greeting">Welcome back to LifeDesk</h1>
-              <p id="dashboard-subline">Organize your day, track expenses, journal reflections, and run everyday utilities — all privately stored in your browser.</p>
+              <p id="dashboard-subline">Organize your day, track expenses, journal reflections, and run everyday
+                utilities — all privately stored in your browser.</p>
             </div>
             <div class="hero-clock-card">
               <div class="hero-time" id="dashboard-time">--:--:--</div>
               <div class="hero-date" id="dashboard-date">--</div>
+            </div>
+          </div>
+
+          <!-- First-Time Welcome Prompt for Optional Prayer Countdown -->
+          <div class="card welcome-prompt-card" id="dash-prayer-welcome" hidden>
+            <div class="welcome-prompt-copy">
+              <span class="hero-pill">Optional Personalization</span>
+              <h2>Are you Muslim? Would you like to enable live Prayer (Namaz) time countdowns?</h2>
+              <p class="muted">Visual-only live countdowns for Fajr, Dhuhr, Asr, Maghrib, and Isha — you can toggle this anytime in Settings &amp; Backup.</p>
+            </div>
+            <div class="welcome-prompt-actions">
+              <button type="button" class="btn btn-primary" id="dash-prayer-yes">Yes, Enable</button>
+              <button type="button" class="btn btn-secondary" id="dash-prayer-no">No, Skip</button>
             </div>
           </div>
 
@@ -261,7 +317,8 @@
               <div class="kpi-meta" id="dash-tasks-meta">0 completed · 0 high priority</div>
             </article>
 
-            <article class="card kpi-card" data-nav="expense" tabindex="0" role="button" aria-label="Open Expense Tracker">
+            <article class="card kpi-card" data-nav="expense" tabindex="0" role="button"
+              aria-label="Open Expense Tracker">
               <div class="kpi-header">
                 <span class="kpi-label">Monthly Income vs Expense</span>
                 <span class="kpi-icon kpi-accent-emerald">⇄</span>
@@ -279,13 +336,58 @@
               <div class="kpi-meta" id="dash-notes-meta">0 pinned notes</div>
             </article>
 
-            <article class="card kpi-card" data-nav="shopping" tabindex="0" role="button" aria-label="Open Shopping List">
+            <article class="card kpi-card" data-nav="shopping" tabindex="0" role="button"
+              aria-label="Open Shopping List">
               <div class="kpi-header">
                 <span class="kpi-label">Shopping &amp; Journal</span>
                 <span class="kpi-icon kpi-accent-cyan">◈</span>
               </div>
               <div class="kpi-value kpi-value-sm" id="dash-life-summary">0 to buy</div>
               <div class="kpi-meta" id="dash-life-meta">0 journal entries</div>
+            </article>
+          </div>
+
+          <!-- Focus, Habits, Nearest Countdown & Optional Prayer Overview Strip -->
+          <div class="overview-strip">
+            <article class="card prayer-overview-card" id="dash-prayer-card" hidden>
+              <div class="section-head">
+                <div>
+                  <span class="qt-badge">Prayer Countdown</span>
+                  <h2 id="dash-prayer-next-name">Fajr</h2>
+                </div>
+                <span class="badge mono" id="dash-prayer-location">Dhaka, BD</span>
+              </div>
+              <div class="prayer-arrival-banner" id="dash-prayer-banner" hidden>Time for Prayer</div>
+              <div class="prayer-timer-row">
+                <div class="prayer-hms mono" id="dash-prayer-countdown">00:00:00</div>
+                <div class="muted">Starts at <strong class="mono" id="dash-prayer-next-time">--:--</strong></div>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm mt-sm" data-nav="focus">View Full Schedule →</button>
+            </article>
+
+            <article class="card focus-overview-card" data-nav="focus" tabindex="0" role="button"
+              aria-label="Open Focus and Habits">
+              <div class="section-head">
+                <div>
+                  <span class="qt-badge">Daily Rhythm</span>
+                  <h2>Focus, Habits &amp; Countdowns</h2>
+                </div>
+                <span class="btn btn-secondary btn-sm">Open Focus →</span>
+              </div>
+              <div class="overview-mini-grid">
+                <div class="overview-mini-tile">
+                  <small>Pomodoro Today</small>
+                  <strong id="dash-focus-sessions">0 Pomodoro session(s) today</strong>
+                </div>
+                <div class="overview-mini-tile">
+                  <small>Habit Check-ins</small>
+                  <strong id="dash-focus-habits">No habits added yet</strong>
+                </div>
+                <div class="overview-mini-tile">
+                  <small>Nearest Upcoming Date</small>
+                  <strong id="dash-nearest-countdown">No upcoming dates</strong>
+                </div>
+              </div>
             </article>
           </div>
 
@@ -313,6 +415,11 @@
                   <span class="qt-badge">Money</span>
                   <strong>Expense Tracker</strong>
                   <small>Budget &amp; cashflow</small>
+                </button>
+                <button type="button" class="quick-tool-btn" data-nav="focus">
+                  <span class="qt-badge">Focus</span>
+                  <strong>Focus &amp; Habits</strong>
+                  <small>Pomodoro, streaks, dates</small>
                 </button>
                 <button type="button" class="quick-tool-btn" data-nav="calculators">
                   <span class="qt-badge">Math</span>
@@ -363,7 +470,8 @@
               <p class="muted">Organize tasks with priorities, categories, deadlines, and progress tracking.</p>
             </div>
             <div class="view-actions">
-              <button type="button" class="btn btn-secondary btn-sm" id="tasks-clear-completed-btn">Clear Completed</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="tasks-clear-completed-btn">Clear
+                Completed</button>
             </div>
           </div>
 
@@ -372,7 +480,8 @@
               <span class="progress-label">Completion Progress</span>
               <span class="progress-stats mono" id="tasks-progress-text">0% (0 / 0 completed)</span>
             </div>
-            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="tasks-progress-track">
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"
+              id="tasks-progress-track">
               <div class="progress-fill" id="tasks-progress-fill" style="width: 0%"></div>
             </div>
           </div>
@@ -386,7 +495,8 @@
               <input type="hidden" id="task-edit-id" />
               <div class="field">
                 <label for="task-title">Task Title <span class="req">*</span></label>
-                <input type="text" id="task-title" placeholder="e.g., Finish quarterly report" required maxlength="140" />
+                <input type="text" id="task-title" placeholder="e.g., Finish quarterly report" required
+                  maxlength="140" />
               </div>
               <div class="form-row-2">
                 <div class="field">
@@ -399,7 +509,8 @@
                 </div>
                 <div class="field">
                   <label for="task-category">Category</label>
-                  <input type="text" id="task-category" list="task-category-presets" placeholder="Work, Personal..." value="General" maxlength="40" />
+                  <input type="text" id="task-category" list="task-category-presets" placeholder="Work, Personal..."
+                    value="General" maxlength="40" />
                   <datalist id="task-category-presets">
                     <option value="General"></option>
                     <option value="Work"></option>
@@ -423,7 +534,8 @@
             <!-- Task List Panel -->
             <div class="card list-panel">
               <div class="toolbar">
-                <input type="search" id="task-filter-search" class="toolbar-search" placeholder="Filter tasks..." aria-label="Filter tasks" />
+                <input type="search" id="task-filter-search" class="toolbar-search" placeholder="Filter tasks..."
+                  aria-label="Filter tasks" />
                 <select id="task-filter-status" aria-label="Filter by status">
                   <option value="all">All Status</option>
                   <option value="pending">Pending</option>
@@ -457,7 +569,8 @@
             <!-- Left Note List -->
             <div class="card notes-sidebar">
               <div class="toolbar">
-                <input type="search" id="notes-search-input" class="toolbar-search" placeholder="Search notes..." aria-label="Search notes" />
+                <input type="search" id="notes-search-input" class="toolbar-search" placeholder="Search notes..."
+                  aria-label="Search notes" />
               </div>
               <div class="notes-list" id="notes-list"></div>
             </div>
@@ -466,23 +579,33 @@
             <div class="card notes-editor-card" id="notes-editor-card">
               <div class="notes-editor-bar">
                 <div class="color-tag-picker" role="group" aria-label="Note color tag">
-                  <button type="button" class="color-dot is-selected" data-note-color="default" title="Default" aria-label="Default color"></button>
-                  <button type="button" class="color-dot" data-note-color="blue" title="Blue" aria-label="Blue tag"></button>
-                  <button type="button" class="color-dot" data-note-color="green" title="Green" aria-label="Green tag"></button>
-                  <button type="button" class="color-dot" data-note-color="amber" title="Amber" aria-label="Amber tag"></button>
-                  <button type="button" class="color-dot" data-note-color="rose" title="Rose" aria-label="Rose tag"></button>
-                  <button type="button" class="color-dot" data-note-color="purple" title="Purple" aria-label="Purple tag"></button>
+                  <button type="button" class="color-dot is-selected" data-note-color="default" title="Default"
+                    aria-label="Default color"></button>
+                  <button type="button" class="color-dot" data-note-color="blue" title="Blue"
+                    aria-label="Blue tag"></button>
+                  <button type="button" class="color-dot" data-note-color="green" title="Green"
+                    aria-label="Green tag"></button>
+                  <button type="button" class="color-dot" data-note-color="amber" title="Amber"
+                    aria-label="Amber tag"></button>
+                  <button type="button" class="color-dot" data-note-color="rose" title="Rose"
+                    aria-label="Rose tag"></button>
+                  <button type="button" class="color-dot" data-note-color="purple" title="Purple"
+                    aria-label="Purple tag"></button>
                 </div>
                 <div class="notes-editor-actions">
                   <span class="autosave-status" id="notes-autosave-status">Ready</span>
-                  <button type="button" class="btn btn-secondary btn-sm" id="note-pin-btn" title="Pin or unpin note">Pin</button>
-                  <button type="button" class="btn btn-danger-ghost btn-sm" id="note-delete-btn" title="Delete note">Delete</button>
+                  <button type="button" class="btn btn-secondary btn-sm" id="note-pin-btn"
+                    title="Pin or unpin note">Pin</button>
+                  <button type="button" class="btn btn-danger-ghost btn-sm" id="note-delete-btn"
+                    title="Delete note">Delete</button>
                 </div>
               </div>
 
               <div class="notes-editor-body" id="notes-editor-body">
-                <input type="text" id="note-title-input" class="note-title-input" placeholder="Note title..." maxlength="140" />
-                <textarea id="note-content-input" class="note-content-input" placeholder="Start writing your note... Changes auto-save automatically."></textarea>
+                <input type="text" id="note-title-input" class="note-title-input" placeholder="Note title..."
+                  maxlength="140" />
+                <textarea id="note-content-input" class="note-content-input"
+                  placeholder="Start writing your note... Changes auto-save automatically."></textarea>
               </div>
               <div class="notes-empty-editor" id="notes-empty-editor" hidden>
                 <p>Select a note from the list or create a new one.</p>
@@ -560,7 +683,8 @@
               </div>
               <div class="field">
                 <label for="exp-title">Description <span class="req">*</span></label>
-                <input type="text" id="exp-title" placeholder="e.g., Groceries or Monthly Salary" required maxlength="120" />
+                <input type="text" id="exp-title" placeholder="e.g., Groceries or Monthly Salary" required
+                  maxlength="120" />
               </div>
               <div class="form-row-2">
                 <div class="field">
@@ -592,7 +716,8 @@
             <!-- Transaction History -->
             <div class="card list-panel">
               <div class="toolbar">
-                <input type="search" id="exp-filter-search" class="toolbar-search" placeholder="Search transactions..." aria-label="Search transactions" />
+                <input type="search" id="exp-filter-search" class="toolbar-search" placeholder="Search transactions..."
+                  aria-label="Search transactions" />
                 <select id="exp-filter-type" aria-label="Filter transaction type">
                   <option value="all">All Types</option>
                   <option value="expense">Expenses</option>
@@ -610,15 +735,20 @@
           <div class="view-header">
             <div>
               <h1>Smart Calculators</h1>
-              <p class="muted">Everyday precision calculators for age, percentages, BMI, date differences, and loan EMIs.</p>
+              <p class="muted">Everyday precision calculators for age, percentages, BMI, date differences, and loan
+                EMIs.</p>
             </div>
           </div>
 
           <div class="tab-bar" role="tablist" aria-label="Calculator tools">
-            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-calc-tab="age">Age Calculator</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-calc-tab="percentage">Percentage &amp; Discount</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-calc-tab="bmi">BMI Calculator</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-calc-tab="datediff">Date Difference</button>
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-calc-tab="age">Age
+              Calculator</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-calc-tab="percentage">Percentage
+              &amp; Discount</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-calc-tab="bmi">BMI
+              Calculator</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-calc-tab="datediff">Date
+              Difference</button>
             <button type="button" class="tab-btn" role="tab" aria-selected="false" data-calc-tab="emi">Loan EMI</button>
           </div>
 
@@ -801,7 +931,8 @@
               <p class="muted">Plan purchases, compare estimated vs purchased costs, and archive shopping trips.</p>
             </div>
             <div class="view-actions">
-              <button type="button" class="btn btn-secondary btn-sm" id="shopping-archive-btn">Archive Purchased</button>
+              <button type="button" class="btn btn-secondary btn-sm" id="shopping-archive-btn">Archive
+                Purchased</button>
             </div>
           </div>
 
@@ -858,7 +989,8 @@
 
             <div class="card list-panel">
               <div class="toolbar">
-                <input type="search" id="shop-filter-search" class="toolbar-search" placeholder="Filter shopping list..." aria-label="Filter shopping items" />
+                <input type="search" id="shop-filter-search" class="toolbar-search"
+                  placeholder="Filter shopping list..." aria-label="Filter shopping items" />
                 <select id="shop-filter-status" aria-label="Filter by purchased status">
                   <option value="all">All Items</option>
                   <option value="pending">To Buy</option>
@@ -907,17 +1039,23 @@
               <div class="field">
                 <label>How are you feeling?</label>
                 <div class="mood-selector" role="radiogroup" aria-label="Mood selector">
-                  <label class="mood-pill"><input type="radio" name="journal-mood" value="Happy" /><span>😊 Happy</span></label>
-                  <label class="mood-pill"><input type="radio" name="journal-mood" value="Productive" checked /><span>⚡ Productive</span></label>
-                  <label class="mood-pill"><input type="radio" name="journal-mood" value="Neutral" /><span>😐 Neutral</span></label>
-                  <label class="mood-pill"><input type="radio" name="journal-mood" value="Tired" /><span>😴 Tired</span></label>
-                  <label class="mood-pill"><input type="radio" name="journal-mood" value="Stressed" /><span>😓 Stressed</span></label>
+                  <label class="mood-pill"><input type="radio" name="journal-mood" value="Happy" /><span>😊
+                      Happy</span></label>
+                  <label class="mood-pill"><input type="radio" name="journal-mood" value="Productive" checked /><span>⚡
+                      Productive</span></label>
+                  <label class="mood-pill"><input type="radio" name="journal-mood" value="Neutral" /><span>😐
+                      Neutral</span></label>
+                  <label class="mood-pill"><input type="radio" name="journal-mood" value="Tired" /><span>😴
+                      Tired</span></label>
+                  <label class="mood-pill"><input type="radio" name="journal-mood" value="Stressed" /><span>😓
+                      Stressed</span></label>
                 </div>
               </div>
 
               <div class="field">
                 <label for="journal-content">Reflection <span class="req">*</span></label>
-                <textarea id="journal-content" rows="7" placeholder="What went well today? What's on your mind?" required></textarea>
+                <textarea id="journal-content" rows="7" placeholder="What went well today? What's on your mind?"
+                  required></textarea>
               </div>
 
               <div class="form-actions">
@@ -928,7 +1066,8 @@
 
             <div class="card list-panel">
               <div class="toolbar">
-                <input type="search" id="journal-search-input" class="toolbar-search" placeholder="Search reflections..." aria-label="Search journal entries" />
+                <input type="search" id="journal-search-input" class="toolbar-search"
+                  placeholder="Search reflections..." aria-label="Search journal entries" />
                 <select id="journal-mood-filter" aria-label="Filter by mood">
                   <option value="all">All Moods</option>
                   <option value="Happy">Happy</option>
@@ -943,20 +1082,216 @@
           </div>
         </section>
 
+        <!-- ==================== 7B. FOCUS & HABITS ==================== -->
+        <section class="workspace-view" id="view-focus" data-view="focus" hidden>
+          <div class="view-header">
+            <div>
+              <h1>Focus &amp; Habits</h1>
+              <p class="muted">Stay consistent with Pomodoro focus sessions, daily habit streaks, important countdowns, and optional prayer times.</p>
+            </div>
+          </div>
+
+          <!-- Optional Prayer (Namaz) Countdown Section -->
+          <div class="card prayer-focus-card mb-md" id="focus-prayer-card" hidden>
+            <div class="prayer-focus-top">
+              <div>
+                <span class="qt-badge">Prayer (Namaz) Schedule</span>
+                <div class="prayer-arrival-banner mt-sm" id="focus-prayer-banner" hidden>Time for Prayer</div>
+                <div class="prayer-hero-row mt-sm">
+                  <div>
+                    <div class="muted">Next Prayer</div>
+                    <h2 id="focus-prayer-next-name">Fajr</h2>
+                    <div class="muted">Starts at <strong class="mono" id="focus-prayer-next-time">--:--</strong></div>
+                  </div>
+                  <div class="prayer-hms-lg mono" id="focus-prayer-countdown">00:00:00</div>
+                </div>
+              </div>
+
+              <div class="prayer-controls-box">
+                <div class="field">
+                  <label for="focus-prayer-city">City / Fallback</label>
+                  <select id="focus-prayer-city">
+                    <option value="dhaka">Dhaka, BD</option>
+                    <option value="chittagong">Chattogram, BD</option>
+                    <option value="sylhet">Sylhet, BD</option>
+                    <option value="makkah">Makkah, SA</option>
+                    <option value="madinah">Madinah, SA</option>
+                    <option value="istanbul">Istanbul, TR</option>
+                    <option value="dubai">Dubai, AE</option>
+                    <option value="kuala_lumpur">Kuala Lumpur, MY</option>
+                    <option value="jakarta">Jakarta, ID</option>
+                    <option value="london">London, UK</option>
+                    <option value="new_york">New York, US</option>
+                    <option value="geo">Browser GPS Location</option>
+                  </select>
+                </div>
+                <div class="form-row-2">
+                  <div class="field">
+                    <label for="focus-prayer-asr">Asr Method</label>
+                    <select id="focus-prayer-asr">
+                      <option value="standard">Standard</option>
+                      <option value="hanafi">Hanafi</option>
+                    </select>
+                  </div>
+                  <div class="field" style="justify-content: flex-end;">
+                    <button type="button" class="btn btn-secondary btn-sm" id="focus-prayer-geo-btn">Use My Location</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="prayer-schedule-grid mt-md" id="focus-prayer-schedule"></div>
+          </div>
+
+          <div class="card prayer-disabled-bar mb-md" id="focus-prayer-disabled-note" hidden>
+            <div>
+              <strong>Prayer (Namaz) Time Countdown is currently off</strong>
+              <p class="muted">Visual-only daily countdowns using your location or city fallback.</p>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm" id="focus-prayer-enable-btn">Enable Prayer Countdown</button>
+          </div>
+
+          <!-- Pomodoro + Important Dates Row -->
+          <div class="focus-top-grid">
+            <!-- Pomodoro Focus Timer -->
+            <section class="card pomodoro-card">
+              <div class="section-head">
+                <div>
+                  <h2>Pomodoro Focus Timer</h2>
+                  <p class="muted" id="pom-mode-label">Focus Session</p>
+                </div>
+                <span class="badge mono">Today: <strong id="pom-today-count">0</strong> done</span>
+              </div>
+
+              <div class="tab-bar mt-sm" role="group" aria-label="Pomodoro timer modes">
+                <button type="button" class="tab-btn is-active" data-pom-mode="focus">Focus (25m)</button>
+                <button type="button" class="tab-btn" data-pom-mode="short">Short Break (5m)</button>
+                <button type="button" class="tab-btn" data-pom-mode="long">Long Break (15m)</button>
+                <button type="button" class="tab-btn" data-pom-mode="custom">Custom</button>
+              </div>
+
+              <div class="pom-custom-row" id="pom-custom-wrap" hidden>
+                <label for="pom-custom-minutes" class="inline-label">Minutes:</label>
+                <input type="number" id="pom-custom-minutes" min="1" max="180" value="45" style="width:90px" />
+                <button type="button" class="btn btn-secondary btn-sm" id="pom-custom-apply">Set</button>
+              </div>
+
+              <div class="pom-clock-stage">
+                <div class="pom-time mono" id="pom-time-display">25:00</div>
+                <div class="progress-track mt-sm">
+                  <div class="progress-fill" id="pom-progress-fill" style="width: 0%"></div>
+                </div>
+              </div>
+
+              <div class="form-actions pom-actions">
+                <button type="button" class="btn btn-primary" id="pom-start-btn">Start</button>
+                <button type="button" class="btn btn-secondary" id="pom-pause-btn" disabled>Pause</button>
+                <button type="button" class="btn btn-ghost" id="pom-reset-btn">Reset</button>
+              </div>
+            </section>
+
+            <!-- Important Dates & Countdown Tracker -->
+            <section class="card">
+              <div class="section-head">
+                <div>
+                  <h2>Important Dates &amp; Countdowns</h2>
+                  <p class="muted">Track exams, bills, milestones, and upcoming events.</p>
+                </div>
+              </div>
+
+              <form id="countdown-form" class="countdown-inline-form">
+                <div class="field">
+                  <label for="countdown-title">Event / Milestone <span class="req">*</span></label>
+                  <input type="text" id="countdown-title" placeholder="e.g., Final Exam or Rent Due" required maxlength="100" />
+                </div>
+                <div class="form-row-2">
+                  <div class="field">
+                    <label for="countdown-category">Category</label>
+                    <select id="countdown-category">
+                      <option value="Event">Event</option>
+                      <option value="Exam">Exam</option>
+                      <option value="Bill Due">Bill Due</option>
+                      <option value="Milestone">Milestone</option>
+                      <option value="Travel">Travel</option>
+                      <option value="Personal">Personal</option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="countdown-date">Target Date <span class="req">*</span></label>
+                    <input type="date" id="countdown-date" required />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary btn-sm">Add Countdown</button>
+              </form>
+
+              <div class="item-list mt-md" id="countdown-list"></div>
+            </section>
+          </div>
+
+          <!-- Daily Habit & Streak Tracker -->
+          <section class="card mt-md">
+            <div class="section-head">
+              <div>
+                <h2>Daily Habit &amp; Streak Tracker</h2>
+                <p class="muted">One-click daily check-ins, active streaks, best streaks, and 7-day history.</p>
+              </div>
+            </div>
+
+            <form id="habit-form" class="habit-form-grid">
+              <div class="field">
+                <label for="habit-icon">Icon</label>
+                <input type="text" id="habit-icon" list="habit-icon-presets" value="💧" maxlength="6" />
+                <datalist id="habit-icon-presets">
+                  <option value="💧"></option>
+                  <option value="📖"></option>
+                  <option value="🏃"></option>
+                  <option value="🧘"></option>
+                  <option value="💻"></option>
+                  <option value="🥗"></option>
+                  <option value="🛌"></option>
+                  <option value="🕌"></option>
+                </datalist>
+              </div>
+              <div class="field">
+                <label for="habit-name">Habit Name <span class="req">*</span></label>
+                <input type="text" id="habit-name" placeholder="e.g., Drink 2L Water, Read 20 mins" required maxlength="80" />
+              </div>
+              <div class="field">
+                <label for="habit-frequency">Target Frequency</label>
+                <select id="habit-frequency">
+                  <option value="Daily">Daily</option>
+                  <option value="Weekdays">Weekdays</option>
+                  <option value="5x / week">5x / week</option>
+                </select>
+              </div>
+              <div class="field habit-submit-cell">
+                <button type="submit" class="btn btn-primary">Add Habit</button>
+              </div>
+            </form>
+
+            <div class="habits-grid mt-md" id="habit-list"></div>
+          </section>
+        </section>
+
         <!-- ==================== 8. TEXT & SECURITY TOOLS ==================== -->
         <section class="workspace-view" id="view-text-security" data-view="text-security" hidden>
           <div class="view-header">
             <div>
               <h1>Text &amp; Security Tools</h1>
-              <p class="muted">100% client-side text analysis, formatting, password generation, QR codes, and unit conversion.</p>
+              <p class="muted">100% client-side text analysis, formatting, password generation, QR codes, and unit
+                conversion.</p>
             </div>
           </div>
 
           <div class="tab-bar" role="tablist" aria-label="Text and Security tools">
-            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-ts-tab="text">Text Analyzer &amp; Case</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-ts-tab="password">Password Generator</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-ts-tab="qr">QR Code Generator</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-ts-tab="units">Unit Converter</button>
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-ts-tab="text">Text
+              Analyzer &amp; Case</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-ts-tab="password">Password
+              Generator</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-ts-tab="qr">QR Code
+              Generator</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-ts-tab="units">Unit
+              Converter</button>
           </div>
 
           <!-- Text Counter & Case Converter -->
@@ -972,7 +1307,8 @@
 
             <div class="field mt-md">
               <label for="ts-text-input">Input Text</label>
-              <textarea id="ts-text-input" rows="8" placeholder="Paste or type text here for live counts and formatting..."></textarea>
+              <textarea id="ts-text-input" rows="8"
+                placeholder="Paste or type text here for live counts and formatting..."></textarea>
             </div>
 
             <div class="btn-wrap-row">
@@ -980,7 +1316,8 @@
               <button type="button" class="btn btn-secondary btn-sm" data-text-action="lower">lowercase</button>
               <button type="button" class="btn btn-secondary btn-sm" data-text-action="title">Title Case</button>
               <button type="button" class="btn btn-secondary btn-sm" data-text-action="sentence">Sentence case</button>
-              <button type="button" class="btn btn-secondary btn-sm" data-text-action="spaces">Remove Extra Spaces</button>
+              <button type="button" class="btn btn-secondary btn-sm" data-text-action="spaces">Remove Extra
+                Spaces</button>
               <button type="button" class="btn btn-primary btn-sm" id="ts-text-copy-btn">Copy Text</button>
               <button type="button" class="btn btn-ghost btn-sm" id="ts-text-clear-btn">Clear</button>
             </div>
@@ -992,7 +1329,8 @@
             <p class="muted">Generated locally using Web Crypto API (`crypto.getRandomValues`).</p>
 
             <div class="password-output-row mt-md">
-              <input type="text" id="pw-output" class="mono password-display" readonly aria-label="Generated password" />
+              <input type="text" id="pw-output" class="mono password-display" readonly
+                aria-label="Generated password" />
               <button type="button" class="btn btn-secondary" id="pw-regen-btn">Regenerate</button>
               <button type="button" class="btn btn-primary" id="pw-copy-btn">Copy</button>
             </div>
@@ -1014,11 +1352,16 @@
               </div>
 
               <div class="checkbox-grid">
-                <label class="check-tile"><input type="checkbox" id="pw-opt-upper" checked /><span>Uppercase (A–Z)</span></label>
-                <label class="check-tile"><input type="checkbox" id="pw-opt-lower" checked /><span>Lowercase (a–z)</span></label>
-                <label class="check-tile"><input type="checkbox" id="pw-opt-numbers" checked /><span>Numbers (0–9)</span></label>
-                <label class="check-tile"><input type="checkbox" id="pw-opt-symbols" checked /><span>Symbols (!@#$...)</span></label>
-                <label class="check-tile"><input type="checkbox" id="pw-opt-ambiguous" /><span>Exclude Ambiguous (0O1lI)</span></label>
+                <label class="check-tile"><input type="checkbox" id="pw-opt-upper" checked /><span>Uppercase
+                    (A–Z)</span></label>
+                <label class="check-tile"><input type="checkbox" id="pw-opt-lower" checked /><span>Lowercase
+                    (a–z)</span></label>
+                <label class="check-tile"><input type="checkbox" id="pw-opt-numbers" checked /><span>Numbers
+                    (0–9)</span></label>
+                <label class="check-tile"><input type="checkbox" id="pw-opt-symbols" checked /><span>Symbols
+                    (!@#$...)</span></label>
+                <label class="check-tile"><input type="checkbox" id="pw-opt-ambiguous" /><span>Exclude Ambiguous
+                    (0O1lI)</span></label>
               </div>
             </div>
           </div>
@@ -1032,7 +1375,8 @@
               <div>
                 <div class="field">
                   <label for="qr-text-input">Text or URL</label>
-                  <textarea id="qr-text-input" rows="4" placeholder="https://example.com or any text...">https://lifedesk.local</textarea>
+                  <textarea id="qr-text-input" rows="4"
+                    placeholder="https://example.com or any text...">https://lifedesk.local</textarea>
                 </div>
                 <div class="form-row-2">
                   <div class="field">
@@ -1093,7 +1437,8 @@
                 </div>
               </div>
 
-              <button type="button" class="icon-btn unit-swap-btn" id="unit-swap-btn" title="Swap units" aria-label="Swap units">⇄</button>
+              <button type="button" class="icon-btn unit-swap-btn" id="unit-swap-btn" title="Swap units"
+                aria-label="Swap units">⇄</button>
 
               <div class="subcard">
                 <div class="field">
@@ -1116,19 +1461,24 @@
           <div class="view-header">
             <div>
               <h1>Image Tools</h1>
-              <p class="muted">Process images 100% locally in your browser using the HTML5 Canvas API — nothing is uploaded.</p>
+              <p class="muted">Process images 100% locally in your browser using the HTML5 Canvas API — nothing is
+                uploaded.</p>
             </div>
           </div>
 
           <div class="tab-bar" role="tablist" aria-label="Image processing tools">
-            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" data-img-tab="compress">Compressor &amp; Resizer</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-img-tab="convert">Format Converter</button>
-            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-img-tab="base64">Image to Base64</button>
+            <button type="button" class="tab-btn is-active" role="tab" aria-selected="true"
+              data-img-tab="compress">Compressor &amp; Resizer</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-img-tab="convert">Format
+              Converter</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" data-img-tab="base64">Image to
+              Base64</button>
           </div>
 
           <!-- Compressor & Resizer -->
           <div class="img-panel card is-active" data-img-panel="compress">
-            <div class="dropzone" id="img-comp-dropzone" tabindex="0" role="button" aria-label="Choose or drop an image to compress or resize">
+            <div class="dropzone" id="img-comp-dropzone" tabindex="0" role="button"
+              aria-label="Choose or drop an image to compress or resize">
               <input type="file" id="img-comp-input" accept="image/*" hidden />
               <strong>Drop an image here or click to browse</strong>
               <span class="muted">Supports PNG, JPG, WEBP, GIF, BMP</span>
@@ -1178,7 +1528,8 @@
                   </div>
 
                   <div class="form-actions mt-md">
-                    <button type="button" class="btn btn-primary" id="img-comp-download-btn">Download Compressed</button>
+                    <button type="button" class="btn btn-primary" id="img-comp-download-btn">Download
+                      Compressed</button>
                   </div>
                 </div>
 
@@ -1194,7 +1545,8 @@
 
           <!-- Format Converter -->
           <div class="img-panel card" data-img-panel="convert" hidden>
-            <div class="dropzone" id="img-conv-dropzone" tabindex="0" role="button" aria-label="Choose or drop an image to convert format">
+            <div class="dropzone" id="img-conv-dropzone" tabindex="0" role="button"
+              aria-label="Choose or drop an image to convert format">
               <input type="file" id="img-conv-input" accept="image/*" hidden />
               <strong>Drop an image here or click to convert format</strong>
               <span class="muted">Convert cleanly between JPG, PNG, and WEBP</span>
@@ -1227,7 +1579,8 @@
                   </div>
                   <div class="result-mini mono" id="img-conv-info">--</div>
                   <div class="form-actions mt-md">
-                    <button type="button" class="btn btn-primary" id="img-conv-download-btn">Download Converted Image</button>
+                    <button type="button" class="btn btn-primary" id="img-conv-download-btn">Download Converted
+                      Image</button>
                   </div>
                 </div>
 
@@ -1243,7 +1596,8 @@
 
           <!-- Image to Base64 -->
           <div class="img-panel card" data-img-panel="base64" hidden>
-            <div class="dropzone" id="img-b64-dropzone" tabindex="0" role="button" aria-label="Choose or drop an image to encode as Base64">
+            <div class="dropzone" id="img-b64-dropzone" tabindex="0" role="button"
+              aria-label="Choose or drop an image to encode as Base64">
               <input type="file" id="img-b64-input" accept="image/*" hidden />
               <strong>Drop an image here or click to encode as Base64</strong>
               <span class="muted">Generates Data URI or raw Base64 string locally</span>
@@ -1266,7 +1620,8 @@
                       <span>Raw Base64 only</span>
                     </label>
                   </div>
-                  <textarea id="img-b64-output" class="mono b64-textarea" rows="8" readonly aria-label="Base64 output string"></textarea>
+                  <textarea id="img-b64-output" class="mono b64-textarea" rows="8" readonly
+                    aria-label="Base64 output string"></textarea>
                   <div class="form-actions mt-sm">
                     <button type="button" class="btn btn-primary" id="img-b64-copy-btn">Copy Base64</button>
                     <button type="button" class="btn btn-secondary" id="img-b64-download-btn">Download .txt</button>
@@ -1303,11 +1658,16 @@
                   <p class="muted">Personalize highlight and button accents across LifeDesk.</p>
                 </div>
                 <div class="accent-swatches" role="group" aria-label="Accent color selector">
-                  <button type="button" class="accent-swatch is-selected" data-accent-pick="indigo" title="Indigo" aria-label="Indigo accent"></button>
-                  <button type="button" class="accent-swatch" data-accent-pick="emerald" title="Emerald" aria-label="Emerald accent"></button>
-                  <button type="button" class="accent-swatch" data-accent-pick="cyan" title="Cyan" aria-label="Cyan accent"></button>
-                  <button type="button" class="accent-swatch" data-accent-pick="amber" title="Amber" aria-label="Amber accent"></button>
-                  <button type="button" class="accent-swatch" data-accent-pick="rose" title="Rose" aria-label="Rose accent"></button>
+                  <button type="button" class="accent-swatch is-selected" data-accent-pick="indigo" title="Indigo"
+                    aria-label="Indigo accent"></button>
+                  <button type="button" class="accent-swatch" data-accent-pick="emerald" title="Emerald"
+                    aria-label="Emerald accent"></button>
+                  <button type="button" class="accent-swatch" data-accent-pick="cyan" title="Cyan"
+                    aria-label="Cyan accent"></button>
+                  <button type="button" class="accent-swatch" data-accent-pick="amber" title="Amber"
+                    aria-label="Amber accent"></button>
+                  <button type="button" class="accent-swatch" data-accent-pick="rose" title="Rose"
+                    aria-label="Rose accent"></button>
                 </div>
               </div>
 
@@ -1321,6 +1681,29 @@
                   <option value="USD">USD ($)</option>
                   <option value="EUR">EUR (€)</option>
                 </select>
+              </div>
+
+              <div class="setting-row">
+                <div>
+                  <strong>Prayer (Namaz) Time Countdown</strong>
+                  <p class="muted" id="settings-prayer-status">Disabled (Visual only — enable anytime)</p>
+                </div>
+                <div class="form-actions">
+                  <select id="settings-prayer-city" class="compact-select" aria-label="Prayer city fallback">
+                    <option value="dhaka">Dhaka, BD</option>
+                    <option value="chittagong">Chattogram, BD</option>
+                    <option value="sylhet">Sylhet, BD</option>
+                    <option value="makkah">Makkah, SA</option>
+                    <option value="madinah">Madinah, SA</option>
+                    <option value="istanbul">Istanbul, TR</option>
+                    <option value="dubai">Dubai, AE</option>
+                    <option value="kuala_lumpur">Kuala Lumpur, MY</option>
+                    <option value="jakarta">Jakarta, ID</option>
+                    <option value="london">London, UK</option>
+                    <option value="new_york">New York, US</option>
+                  </select>
+                  <button type="button" class="btn btn-secondary" id="settings-prayer-toggle">Enable Prayer Countdown</button>
+                </div>
               </div>
             </section>
 
@@ -1358,7 +1741,8 @@
       <footer class="workspace-footer">
         <span>LifeDesk Workspace · Built by <strong>Mohammad Tamim</strong></span>
         <span class="footer-sep" aria-hidden="true">·</span>
-        <span>Meet the developer: <a class="footer-mail-link" href="mailto:abuyousuftamim0@gmail.com">abuyousuftamim0@gmail.com</a></span>
+        <span>Meet the developer: <a class="footer-mail-link"
+            href="mailto:abuyousuftamim0@gmail.com">abuyousuftamim0@gmail.com</a></span>
       </footer>
     </div>
   </div>
@@ -1378,4 +1762,5 @@
   <!-- Toast Container -->
   <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
 </body>
+
 </html>

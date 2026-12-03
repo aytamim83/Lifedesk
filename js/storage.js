@@ -36,6 +36,26 @@
         history: []
       },
       journal: [],
+      focus: {
+        prayer: {
+          promptAnswered: false,
+          enabled: false,
+          cityKey: 'dhaka',
+          lat: 23.8103,
+          lon: 90.4125,
+          locationLabel: 'Dhaka, BD',
+          asrMethod: 'standard'
+        },
+        pomodoro: {
+          focusMinutes: 25,
+          shortBreakMinutes: 5,
+          longBreakMinutes: 15,
+          completedDate: todayISO(),
+          completedToday: 0
+        },
+        habits: [],
+        countdowns: []
+      },
       activity: []
     };
   }
@@ -71,6 +91,34 @@
     }
 
     base.journal = Array.isArray(raw.journal) ? raw.journal : [];
+
+    if (raw.focus && typeof raw.focus === 'object') {
+      const p = raw.focus.prayer && typeof raw.focus.prayer === 'object' ? raw.focus.prayer : {};
+      base.focus.prayer.promptAnswered = Boolean(p.promptAnswered);
+      base.focus.prayer.enabled = Boolean(p.enabled);
+      base.focus.prayer.cityKey = typeof p.cityKey === 'string' && p.cityKey ? p.cityKey : 'dhaka';
+      base.focus.prayer.lat = typeof p.lat === 'number' && Number.isFinite(p.lat) ? p.lat : 23.8103;
+      base.focus.prayer.lon = typeof p.lon === 'number' && Number.isFinite(p.lon) ? p.lon : 90.4125;
+      base.focus.prayer.locationLabel =
+        typeof p.locationLabel === 'string' && p.locationLabel ? p.locationLabel : 'Dhaka, BD';
+      base.focus.prayer.asrMethod = p.asrMethod === 'hanafi' ? 'hanafi' : 'standard';
+
+      const pom = raw.focus.pomodoro && typeof raw.focus.pomodoro === 'object' ? raw.focus.pomodoro : {};
+      base.focus.pomodoro.focusMinutes =
+        typeof pom.focusMinutes === 'number' && pom.focusMinutes >= 1 ? pom.focusMinutes : 25;
+      base.focus.pomodoro.shortBreakMinutes =
+        typeof pom.shortBreakMinutes === 'number' && pom.shortBreakMinutes >= 1 ? pom.shortBreakMinutes : 5;
+      base.focus.pomodoro.longBreakMinutes =
+        typeof pom.longBreakMinutes === 'number' && pom.longBreakMinutes >= 1 ? pom.longBreakMinutes : 15;
+      base.focus.pomodoro.completedDate =
+        typeof pom.completedDate === 'string' && pom.completedDate ? pom.completedDate : todayISO();
+      base.focus.pomodoro.completedToday =
+        typeof pom.completedToday === 'number' && pom.completedToday >= 0 ? pom.completedToday : 0;
+
+      base.focus.habits = Array.isArray(raw.focus.habits) ? raw.focus.habits : [];
+      base.focus.countdowns = Array.isArray(raw.focus.countdowns) ? raw.focus.countdowns : [];
+    }
+
     base.activity = Array.isArray(raw.activity) ? raw.activity.slice(0, MAX_ACTIVITY) : [];
 
     return base;
@@ -245,7 +293,9 @@
         transactions: state.expenses.transactions.length,
         shoppingItems: state.shopping.items.length,
         shoppingHistory: state.shopping.history.length,
-        journalEntries: state.journal.length
+        journalEntries: state.journal.length,
+        habits: state.focus.habits.length,
+        countdowns: state.focus.countdowns.length
       }
     };
   }
