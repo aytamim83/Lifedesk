@@ -9,6 +9,10 @@
   const { Storage } = LifeDesk;
   const dom = {};
 
+  function t(key) {
+    return LifeDesk.I18n ? LifeDesk.I18n.t(key) : key;
+  }
+
   const MOOD_EMOJI = {
     Happy: '😊',
     Productive: '⚡',
@@ -41,6 +45,11 @@
     dom.moodFilter.addEventListener('change', render);
 
     dom.entriesList.addEventListener('click', (e) => {
+      if (e.target.closest('[data-empty-action="journal"]')) {
+        dom.content.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        dom.content.focus();
+        return;
+      }
       const editBtn = e.target.closest('[data-journal-edit]');
       if (editBtn) {
         startEdit(editBtn.dataset.journalEdit);
@@ -161,11 +170,10 @@
       .sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || '').localeCompare(a.createdAt || ''));
 
     if (filtered.length === 0) {
-      dom.entriesList.innerHTML = `<div class="empty-state">${
+      dom.entriesList.innerHTML =
         entries.length === 0
-          ? 'No journal reflections yet. Write your first entry!'
-          : 'No journal entries match your search or mood filter.'
-      }</div>`;
+          ? `<div class="empty-state"><p>${Storage.escapeHtml(t('journal_empty'))}</p><button type="button" class="btn btn-primary btn-sm" data-empty-action="journal">${Storage.escapeHtml(t('journal_empty_cta'))}</button></div>`
+          : `<div class="empty-state">${Storage.escapeHtml(t('journal_empty_filtered'))}</div>`;
       return;
     }
 

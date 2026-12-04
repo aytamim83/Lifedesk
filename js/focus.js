@@ -29,6 +29,10 @@
 
   const dom = {};
 
+  function t(key) {
+    return LifeDesk.I18n ? LifeDesk.I18n.t(key) : key;
+  }
+
   // Ephemeral Pomodoro runtime state (reset cleanly if needed)
   const pomRuntime = {
     mode: 'focus', // 'focus' | 'short' | 'long' | 'custom'
@@ -623,6 +627,11 @@
     });
 
     dom.habitList.addEventListener('click', (e) => {
+      if (e.target.closest('[data-empty-action="habit"]')) {
+        dom.habitName.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        dom.habitName.focus();
+        return;
+      }
       const toggleBtn = e.target.closest('[data-habit-toggle]');
       if (toggleBtn) {
         toggleHabitToday(toggleBtn.dataset.habitToggle);
@@ -714,7 +723,7 @@
 
     if (!habits.length) {
       dom.habitList.innerHTML =
-        '<div class="empty-state">No habits yet. Add a daily habit to start building streaks!</div>';
+        `<div class="empty-state"><p>${Storage.escapeHtml(t('habit_empty'))}</p><button type="button" class="btn btn-primary btn-sm" data-empty-action="habit">${Storage.escapeHtml(t('habit_empty_cta'))}</button></div>`;
       return;
     }
 
@@ -806,6 +815,11 @@
     });
 
     dom.countdownList.addEventListener('click', (e) => {
+      if (e.target.closest('[data-empty-action="countdown"]')) {
+        dom.countdownTitle.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        dom.countdownTitle.focus();
+        return;
+      }
       const del = e.target.closest('[data-countdown-delete]');
       if (!del) return;
       const id = del.dataset.countdownDelete;
@@ -858,7 +872,7 @@
 
     if (!sorted.length) {
       dom.countdownList.innerHTML =
-        '<div class="empty-state">No important dates yet. Add an exam, bill due date, or milestone!</div>';
+        `<div class="empty-state"><p>${Storage.escapeHtml(t('countdown_empty'))}</p><button type="button" class="btn btn-primary btn-sm" data-empty-action="countdown">${Storage.escapeHtml(t('countdown_empty_cta'))}</button></div>`;
       return;
     }
 
@@ -922,12 +936,12 @@
     if (dom.dashFocusHabits) {
       dom.dashFocusHabits.textContent = habits.length
         ? `${doneToday} / ${habits.length} habits checked in today`
-        : 'No habits added yet';
+        : t('dash_empty_habits');
     }
     if (dom.dashNearestCountdown) {
       const nearest = getNearestCountdown();
       if (!nearest) {
-        dom.dashNearestCountdown.textContent = 'No upcoming dates';
+        dom.dashNearestCountdown.textContent = t('dash_empty_countdowns');
       } else {
         const badge = formatCountdownBadge(nearest.daysLeft);
         dom.dashNearestCountdown.textContent = `${nearest.title} (${badge.text})`;

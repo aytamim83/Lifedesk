@@ -8,6 +8,10 @@
   const { Storage } = LifeDesk;
   const dom = {};
 
+  function t(key) {
+    return LifeDesk.I18n ? LifeDesk.I18n.t(key) : key;
+  }
+
   function init() {
     dom.form = document.getElementById('shopping-form');
     dom.name = document.getElementById('shop-item-name');
@@ -50,6 +54,11 @@
     });
 
     dom.list.addEventListener('click', (e) => {
+      if (e.target.closest('[data-empty-action="shopping"]')) {
+        dom.name.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        dom.name.focus();
+        return;
+      }
       const del = e.target.closest('[data-shop-delete]');
       if (!del) return;
       const state = Storage.getState();
@@ -194,11 +203,10 @@
       .sort((a, b) => Number(a.purchased) - Number(b.purchased));
 
     if (filtered.length === 0) {
-      dom.list.innerHTML = `<li class="empty-state">${
+      dom.list.innerHTML =
         items.length === 0
-          ? 'Your shopping list is empty. Add an item to estimate costs!'
-          : 'No items match your filter.'
-      }</li>`;
+          ? `<li class="empty-state"><p>${Storage.escapeHtml(t('shopping_empty'))}</p><button type="button" class="btn btn-primary btn-sm" data-empty-action="shopping">${Storage.escapeHtml(t('shopping_empty_cta'))}</button></li>`
+          : `<li class="empty-state">${Storage.escapeHtml(t('shopping_empty_filtered'))}</li>`;
       return;
     }
 

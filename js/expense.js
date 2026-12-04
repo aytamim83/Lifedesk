@@ -58,6 +58,31 @@
     dom.summaryCopyBtn = document.getElementById('exp-summary-copy-btn');
     dom.summaryOpenModalBtn = document.getElementById('exp-summary-open-modal-btn');
 
+    dom.debtForm = document.getElementById('debt-form');
+    dom.debtEditId = document.getElementById('debt-edit-id');
+    dom.debtType = document.getElementById('debt-type');
+    dom.debtPerson = document.getElementById('debt-person');
+    dom.debtAmount = document.getElementById('debt-amount');
+    dom.debtDate = document.getElementById('debt-date');
+    dom.debtDueDate = document.getElementById('debt-due-date');
+    dom.debtNote = document.getElementById('debt-note');
+    dom.debtSubmit = document.getElementById('debt-submit');
+    dom.debtCancelEdit = document.getElementById('debt-cancel-edit');
+    dom.debtList = document.getElementById('debt-list');
+    dom.debtTotalLent = document.getElementById('debt-total-lent');
+    dom.debtTotalBorrowed = document.getElementById('debt-total-borrowed');
+
+    dom.billForm = document.getElementById('bill-form');
+    dom.billEditId = document.getElementById('bill-edit-id');
+    dom.billTitle = document.getElementById('bill-title');
+    dom.billAmount = document.getElementById('bill-amount');
+    dom.billDueDay = document.getElementById('bill-due-day');
+    dom.billSubmit = document.getElementById('bill-submit');
+    dom.billCancelEdit = document.getElementById('bill-cancel-edit');
+    dom.billList = document.getElementById('bill-list');
+    dom.billPaidSummary = document.getElementById('bill-paid-summary');
+    dom.billTotalAmount = document.getElementById('bill-total-amount');
+
     // 1st-of-Month / Full Summary Modal
     dom.modal = document.getElementById('monthly-summary-dialog');
     dom.modalBadge = document.getElementById('monthly-summary-badge');
@@ -103,6 +128,15 @@
     dom.filterSearch.addEventListener('input', renderList);
     dom.filterType.addEventListener('change', renderList);
     dom.filterMonth.addEventListener('change', render);
+    dom.debtDate.value = Storage.todayISO();
+    dom.debtForm.addEventListener('submit', handleDebtSubmit);
+    dom.debtCancelEdit.addEventListener('click', resetDebtForm);
+    dom.billForm.addEventListener('submit', handleBillSubmit);
+    dom.billCancelEdit.addEventListener('click', resetBillForm);
+
+    [dom.debtList, dom.billList].forEach((list) => {
+      list.addEventListener('click', handleFinanceAction);
+    });
 
     dom.viewModeBtns.forEach((btn) => {
       btn.addEventListener('click', () => {
@@ -115,6 +149,12 @@
     });
 
     dom.list.addEventListener('click', (e) => {
+      const addFirst = e.target.closest('[data-expense-empty-add]');
+      if (addFirst) {
+        dom.title.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        dom.title.focus();
+        return;
+      }
       const btn = e.target.closest('[data-exp-delete]');
       if (!btn) return;
       const id = btn.dataset.expDelete;
@@ -162,6 +202,172 @@
     }
 
     render();
+  }
+
+  function handleDebtSubmit(e) {
+    e.preventDefault();
+    const person = dom.debtPerson.value.trim();
+    const amount = Number(dom.debtAmount.value);
+    const date = dom.debtDate.value;
+    if (!person || !Number.isFinite(amount) || amount <= 0 || !date) {
+      LifeDesk.toast(t('finance_invalid_amount'), 'warning');
+      return;
+    }
+
+    const state = Storage.getState();
+    const existing = state.expenses.debts.find((entry) => entry.id === dom.debtEditId.value);
+    const values = {
+      type: dom.debtType.value === 'borrowed' ? 'borrowed' : 'lent',
+      person,
+      amount,
+      date,
+      dueDate: dom.debtDueDate.value,
+      note: dom.debtNote.value.trim()
+    };
+    if (existing) {
+      Object.assign(existing, values);
+    } else {
+      state.expenses.debts.unshift({
+        id: Storage.uid('debt'),
+        ...values,
+        status: 'pending',
+        createdAt: new Date().toISOString()
+      });
+    }
+    Storage.logActivity('Expenses', `${existing ? 'Updated' : 'Added'} ${values.type} entry for ${person}`);
+    Storage.save();
+    resetDebtForm();
+    render();
+    LifeDesk.toast(t('debt_saved'), 'success');
+  }
+
+  function resetDebtForm() {
+    dom.debtForm.reset();
+    dom.debtEditId.value = '';
+    dom.debtDate.value = Storage.todayISO();
+    dom.debtSubmit.textContent = t('debt_add');
+    dom.debtCancelEdit.hidden = true;
+  }
+
+  function handleBillSubmit(e) {
+    e.preventDefault();
+    const title = dom.billTitle.value.trim();
+    const amount = Number(dom.billAmount.value);
+    const dueDay = Number(dom.billDueDay.value);
+    if (!title || !Number.isFinite(amount) || amount < 0) {
+      LifeDesk.toast(t('finance_invalid_amount'), 'warning');
+      return;
+    }
+    if (!Number.isInteger(dueDay) || dueDay < 1 || dueDay > 31) {
+      LifeDesk.toast(t('bill_invalid_due_day'), 'warning');
+      return;
+    }
+
+    const state = Storage.getState();
+    const existing = state.expenses.bills.find((bill) => bill.id === dom.billEditId.value);
+    if (existing) {
+      Object.assign(existing, { title, amount, dueDay });
+    } else {
+      state.expenses.bills.unshift({
+        id: Storage.uid('bill'),
+        title,
+        amount,
+        dueDay,
+        paidMonths: [],
+        createdAt: new Date().toISOString()
+      });
+    }
+    Storage.logActivity('Expenses', `${existing ? 'Updated' : 'Added'} monthly bill: ${title}`);
+    Storage.save();
+    resetBillForm();
+    render();
+    LifeDesk.toast(t('bill_saved'), 'success');
+  }
+
+  function resetBillForm() {
+    dom.billForm.reset();
+    dom.billEditId.value = '';
+    dom.billSubmit.textContent = t('bill_add');
+    dom.billCancelEdit.hidden = true;
+  }
+
+  function handleFinanceAction(e) {
+    const button = e.target.closest('[data-finance-action]');
+    if (!button) return;
+    const action = button.dataset.financeAction;
+    const id = button.dataset.id;
+    const state = Storage.getState();
+
+    if (button.dataset.kind === 'debt') {
+      if (action === 'add') {
+        dom.debtPerson.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        dom.debtPerson.focus();
+        return;
+      }
+      const entry = state.expenses.debts.find((item) => item.id === id);
+      if (!entry) return;
+      if (action === 'toggle') {
+        entry.status = entry.status === 'settled' ? 'pending' : 'settled';
+        Storage.logActivity('Expenses', `Updated debt status for ${entry.person}`);
+        Storage.save();
+        render();
+        LifeDesk.toast(t('debt_status_updated'), 'success');
+      } else if (action === 'edit') {
+        dom.debtEditId.value = entry.id;
+        dom.debtType.value = entry.type === 'borrowed' ? 'borrowed' : 'lent';
+        dom.debtPerson.value = entry.person || '';
+        dom.debtAmount.value = Number(entry.amount) || '';
+        dom.debtDate.value = entry.date || Storage.todayISO();
+        dom.debtDueDate.value = entry.dueDate || '';
+        dom.debtNote.value = entry.note || '';
+        dom.debtSubmit.textContent = t('debt_save');
+        dom.debtCancelEdit.hidden = false;
+        dom.debtPerson.focus();
+      } else if (action === 'delete') {
+        state.expenses.debts = state.expenses.debts.filter((item) => item.id !== id);
+        Storage.logActivity('Expenses', `Removed debt entry for ${entry.person}`);
+        Storage.save();
+        if (dom.debtEditId.value === id) resetDebtForm();
+        render();
+        LifeDesk.toast(t('debt_deleted'), 'info');
+      }
+      return;
+    }
+
+    if (action === 'add') {
+      dom.billTitle.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      dom.billTitle.focus();
+      return;
+    }
+
+    const bill = state.expenses.bills.find((item) => item.id === id);
+    if (!bill) return;
+    if (action === 'toggle') {
+      if (!Array.isArray(bill.paidMonths)) bill.paidMonths = [];
+      const month = Storage.currentMonthISO();
+      bill.paidMonths = bill.paidMonths.includes(month)
+        ? bill.paidMonths.filter((paidMonth) => paidMonth !== month)
+        : [...bill.paidMonths, month];
+      Storage.logActivity('Expenses', `Updated monthly bill status: ${bill.title}`);
+      Storage.save();
+      render();
+      LifeDesk.toast(t('bill_status_updated'), 'success');
+    } else if (action === 'edit') {
+      dom.billEditId.value = bill.id;
+      dom.billTitle.value = bill.title || '';
+      dom.billAmount.value = Number(bill.amount) || 0;
+      dom.billDueDay.value = Number(bill.dueDay) || 1;
+      dom.billSubmit.textContent = t('bill_save');
+      dom.billCancelEdit.hidden = false;
+      dom.billTitle.focus();
+    } else if (action === 'delete') {
+      state.expenses.bills = state.expenses.bills.filter((item) => item.id !== id);
+      Storage.logActivity('Expenses', `Removed monthly bill: ${bill.title}`);
+      Storage.save();
+      if (dom.billEditId.value === id) resetBillForm();
+      render();
+      LifeDesk.toast(t('bill_deleted'), 'info');
+    }
   }
 
   function handleAddTransaction(e) {
@@ -615,9 +821,10 @@
       .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
 
     if (filtered.length === 0) {
-      dom.list.innerHTML = `<li class="empty-state">${Storage.escapeHtml(
-        txs.length === 0 ? t('exp_empty') : t('exp_empty_filtered')
-      )}</li>`;
+      dom.list.innerHTML =
+        txs.length === 0
+          ? `<li class="empty-state"><p>${Storage.escapeHtml(t('exp_empty'))}</p><button type="button" class="btn btn-primary btn-sm" data-expense-empty-add>${Storage.escapeHtml(t('expense_empty_cta'))}</button></li>`
+          : `<li class="empty-state">${Storage.escapeHtml(t('exp_empty_filtered'))}</li>`;
       return;
     }
 
@@ -628,11 +835,115 @@
     }
   }
 
+  function renderFinanceExtras() {
+    const state = Storage.getState();
+    const debts = state.expenses.debts;
+    const bills = state.expenses.bills;
+    const currency = state.settings.currency;
+    const currentMonth = Storage.currentMonthISO();
+    dom.debtSubmit.textContent = dom.debtEditId.value ? t('debt_save') : t('debt_add');
+    dom.billSubmit.textContent = dom.billEditId.value ? t('bill_save') : t('bill_add');
+
+    const pendingTotals = debts.reduce(
+      (totals, entry) => {
+        if (entry.status !== 'settled') {
+          if (entry.type === 'borrowed') totals.borrowed += Number(entry.amount) || 0;
+          else totals.lent += Number(entry.amount) || 0;
+        }
+        return totals;
+      },
+      { lent: 0, borrowed: 0 }
+    );
+    dom.debtTotalLent.textContent = Storage.formatCurrency(pendingTotals.lent, currency);
+    dom.debtTotalBorrowed.textContent = Storage.formatCurrency(pendingTotals.borrowed, currency);
+
+    const paidCount = bills.filter(
+      (bill) => Array.isArray(bill.paidMonths) && bill.paidMonths.includes(currentMonth)
+    ).length;
+    dom.billPaidSummary.textContent = `${paidCount} / ${bills.length - paidCount}`;
+    dom.billTotalAmount.textContent = Storage.formatCurrency(
+      bills.reduce((total, bill) => total + (Number(bill.amount) || 0), 0),
+      currency
+    );
+
+    dom.debtList.innerHTML = debts.length
+      ? debts
+          .map((entry) => {
+            const settled = entry.status === 'settled';
+            const typeLabel = entry.type === 'borrowed' ? t('debt_borrowed') : t('debt_lent');
+            const statusLabel = settled ? t('debt_settled') : t('debt_pending');
+            const dateLabel = LifeDesk.I18n
+              ? LifeDesk.I18n.formatFullDate(entry.date, lang())
+              : entry.date;
+            const dueLabel = entry.dueDate
+              ? `${Storage.escapeHtml(t('debt_due_date'))}: ${Storage.escapeHtml(
+                  LifeDesk.I18n ? LifeDesk.I18n.formatFullDate(entry.dueDate, lang()) : entry.dueDate
+                )}`
+              : '';
+            const noteLabel = entry.note
+              ? `<span>${Storage.escapeHtml(entry.note)}</span>`
+              : '';
+            return `
+              <li class="list-row finance-entry-row">
+                <div class="row-main">
+                  <div class="row-content">
+                    <div class="row-title">${Storage.escapeHtml(entry.person || '')}</div>
+                    <div class="row-meta">
+                      <span class="badge">${Storage.escapeHtml(typeLabel)}</span>
+                      <span class="badge ${settled ? 'badge-low' : 'badge-high'}">${Storage.escapeHtml(statusLabel)}</span>
+                      <span>${Storage.escapeHtml(dateLabel || '')}</span>
+                      ${dueLabel ? `<span>${dueLabel}</span>` : ''}
+                      ${noteLabel}
+                    </div>
+                  </div>
+                </div>
+                <div class="row-actions">
+                  <strong class="amount-cell">${Storage.formatCurrency(entry.amount, currency)}</strong>
+                  <button type="button" class="btn btn-secondary btn-sm" data-finance-action="toggle" data-kind="debt" data-id="${Storage.escapeHtml(entry.id)}">${Storage.escapeHtml(settled ? t('debt_mark_pending') : t('debt_mark_settled'))}</button>
+                  <button type="button" class="btn btn-ghost btn-sm" data-finance-action="edit" data-kind="debt" data-id="${Storage.escapeHtml(entry.id)}">${Storage.escapeHtml(t('common_edit'))}</button>
+                  <button type="button" class="btn btn-danger-ghost btn-sm" data-finance-action="delete" data-kind="debt" data-id="${Storage.escapeHtml(entry.id)}">${Storage.escapeHtml(t('common_delete'))}</button>
+                </div>
+              </li>
+            `;
+          })
+          .join('')
+      : `<li class="empty-state"><p>${Storage.escapeHtml(t('debt_empty'))}</p><button type="button" class="btn btn-primary btn-sm" data-finance-action="add" data-kind="debt">${Storage.escapeHtml(t('debt_empty_cta'))}</button></li>`;
+
+    dom.billList.innerHTML = bills.length
+      ? [...bills]
+          .sort((a, b) => (Number(a.dueDay) || 1) - (Number(b.dueDay) || 1))
+          .map((bill) => {
+            const paid = Array.isArray(bill.paidMonths) && bill.paidMonths.includes(currentMonth);
+            return `
+              <li class="list-row finance-entry-row">
+                <div class="row-main">
+                  <div class="row-content">
+                    <div class="row-title">${Storage.escapeHtml(bill.title || '')}</div>
+                    <div class="row-meta">
+                      <span class="badge ${paid ? 'badge-low' : 'badge-high'}">${Storage.escapeHtml(paid ? t('bill_paid') : t('bill_pending'))}</span>
+                      <span>${Storage.escapeHtml(t('bill_due'))} ${Storage.escapeHtml(bill.dueDay)}</span>
+                    </div>
+                  </div>
+                </div>
+                <div class="row-actions">
+                  <strong class="amount-cell">${Storage.formatCurrency(bill.amount, currency)}</strong>
+                  <button type="button" class="btn btn-secondary btn-sm" data-finance-action="toggle" data-kind="bill" data-id="${Storage.escapeHtml(bill.id)}">${Storage.escapeHtml(paid ? t('bill_mark_unpaid') : t('bill_mark_paid'))}</button>
+                  <button type="button" class="btn btn-ghost btn-sm" data-finance-action="edit" data-kind="bill" data-id="${Storage.escapeHtml(bill.id)}">${Storage.escapeHtml(t('common_edit'))}</button>
+                  <button type="button" class="btn btn-danger-ghost btn-sm" data-finance-action="delete" data-kind="bill" data-id="${Storage.escapeHtml(bill.id)}">${Storage.escapeHtml(t('common_delete'))}</button>
+                </div>
+              </li>
+            `;
+          })
+          .join('')
+      : `<li class="empty-state"><p>${Storage.escapeHtml(t('bill_empty'))}</p><button type="button" class="btn btn-primary btn-sm" data-finance-action="add" data-kind="bill">${Storage.escapeHtml(t('bill_empty_cta'))}</button></li>`;
+  }
+
   function render() {
     if (!dom.list) return;
     renderSummary();
     renderList();
     renderPastMonthSummary();
+    renderFinanceExtras();
     if (dom.modal && dom.modal.open) {
       openSummaryModal(activeModalMonthStr, activeModalIsAuto);
     }

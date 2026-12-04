@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LifeDesk — Personal Productivity Workspace</title>
   <meta name="description"
-    content="LifeDesk is an all-in-one personal productivity workspace with tasks, notes, expense tracker, smart calculators, shopping list, daily journal, text & security tools, and client-side image tools." />
+    content="LifeDesk is an all-in-one personal productivity workspace with tasks, notes, an expense and debt ledger, recurring bill checklist, smart calculators, shopping list, daily journal, text & security tools, and client-side image tools." />
   <link rel="icon" type="image/svg+xml"
     href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236366f1'/%3E%3Cpath d='M9 10h6v12H9zm8 0h6v5h-6zm0 7h6v5h-6z' fill='%23fff'/%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -58,6 +58,14 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
             stroke-linecap="round" stroke-linejoin="round">
             <polyline points="15 18 9 12 15 6" />
+          </svg>
+        </button>
+        <button type="button" class="icon-btn mobile-sidebar-close" id="mobile-sidebar-close"
+          aria-label="Close navigation menu" title="Close menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18" />
+            <line x1="6" y1="6" x2="18" y2="18" />
           </svg>
         </button>
       </div>
@@ -295,6 +303,20 @@
               <div class="hero-date" id="dashboard-date">--</div>
             </div>
           </div>
+
+          <section class="backup-reminder card" id="backup-reminder" role="status" aria-live="polite" hidden>
+            <div class="backup-reminder-copy">
+              <span class="backup-reminder-icon" aria-hidden="true">↗</span>
+              <div>
+                <strong data-i18n="backup_reminder_title">Back up your latest changes</strong>
+                <p class="muted" id="backup-reminder-sub" data-i18n="backup_reminder_sub">Your workspace has changed since your last JSON backup.</p>
+              </div>
+            </div>
+            <div class="backup-reminder-actions">
+              <button type="button" class="btn btn-primary btn-sm" id="backup-reminder-export" data-i18n="backup_export_now">Export JSON Now</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="backup-reminder-later" data-i18n="backup_remind_later">Remind Later</button>
+            </div>
+          </section>
 
           <!-- First-Time Welcome Prompt for Optional Prayer Countdown -->
           <div class="card welcome-prompt-card" id="dash-prayer-welcome" hidden>
@@ -611,8 +633,8 @@
                   placeholder="Start writing your note... Changes auto-save automatically."></textarea>
               </div>
               <div class="notes-empty-editor" id="notes-empty-editor" hidden>
-                <p>Select a note from the list or create a new one.</p>
-                <button type="button" class="btn btn-primary" id="notes-empty-create-btn">Create First Note</button>
+                <p data-i18n="notes_empty_editor">Select a note from the list or create a new one.</p>
+                <button type="button" class="btn btn-primary" id="notes-empty-create-btn" data-i18n="notes_empty_cta">Create First Note</button>
               </div>
             </div>
           </div>
@@ -751,6 +773,117 @@
               </div>
             </div>
             <div id="exp-past-summary-box"></div>
+          </section>
+
+          <section class="finance-extra-section mt-md">
+            <div class="section-head">
+              <div>
+                <h2 data-i18n="finance_extra_title">Everyday Finance</h2>
+                <p class="muted" data-i18n="finance_extra_sub">Keep track of money owed and monthly commitments.</p>
+              </div>
+            </div>
+
+            <div class="finance-summary-grid">
+              <article class="card finance-summary-card">
+                <span class="kpi-label" data-i18n="debt_total_lent">Total Lent (Pending)</span>
+                <strong class="text-success" id="debt-total-lent">৳0</strong>
+              </article>
+              <article class="card finance-summary-card">
+                <span class="kpi-label" data-i18n="debt_total_borrowed">Total Borrowed (Pending)</span>
+                <strong class="text-danger" id="debt-total-borrowed">৳0</strong>
+              </article>
+              <article class="card finance-summary-card">
+                <span class="kpi-label" data-i18n="bill_month_status">This Month: Paid / Pending</span>
+                <strong id="bill-paid-summary">0 / 0</strong>
+              </article>
+              <article class="card finance-summary-card">
+                <span class="kpi-label" data-i18n="bill_total_amount">Total Monthly Bill Amount</span>
+                <strong id="bill-total-amount">৳0</strong>
+              </article>
+            </div>
+
+            <div class="finance-feature-grid">
+              <section class="card">
+                <div class="section-head">
+                  <div>
+                    <h2 data-i18n="debt_title">Lent / Borrowed Tracker</h2>
+                    <p class="muted" data-i18n="debt_sub">Record money lent or borrowed and keep its status up to date.</p>
+                  </div>
+                </div>
+                <form id="debt-form">
+                  <input type="hidden" id="debt-edit-id" />
+                  <div class="form-row-2">
+                    <div class="field">
+                      <label for="debt-type" data-i18n="debt_type">Entry Type</label>
+                      <select id="debt-type">
+                        <option value="lent" data-i18n="debt_lent">Lent / পাওনা</option>
+                        <option value="borrowed" data-i18n="debt_borrowed">Borrowed / দেনা</option>
+                      </select>
+                    </div>
+                    <div class="field">
+                      <label for="debt-person"><span data-i18n="debt_person">Person Name</span> <span class="req">*</span></label>
+                      <input type="text" id="debt-person" maxlength="100" required />
+                    </div>
+                  </div>
+                  <div class="form-row-2">
+                    <div class="field">
+                      <label for="debt-amount"><span data-i18n="exp_amount_label">Amount</span> <span class="req">*</span></label>
+                      <input type="number" id="debt-amount" min="0.01" step="0.01" required />
+                    </div>
+                    <div class="field">
+                      <label for="debt-date" data-i18n="exp_date_label">Date</label>
+                      <input type="date" id="debt-date" required />
+                    </div>
+                  </div>
+                  <div class="form-row-2">
+                    <div class="field">
+                      <label for="debt-due-date" data-i18n="debt_due_date">Due Date (Optional)</label>
+                      <input type="date" id="debt-due-date" />
+                    </div>
+                    <div class="field">
+                      <label for="debt-note" data-i18n="debt_note">Note (Optional)</label>
+                      <input type="text" id="debt-note" maxlength="180" />
+                    </div>
+                  </div>
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="debt-submit" data-i18n="debt_add">Add Entry</button>
+                    <button type="button" class="btn btn-ghost" id="debt-cancel-edit" data-i18n="common_cancel" hidden>Cancel</button>
+                  </div>
+                </form>
+                <ul class="item-list finance-entry-list" id="debt-list"></ul>
+              </section>
+
+              <section class="card">
+                <div class="section-head">
+                  <div>
+                    <h2 data-i18n="bill_title">Recurring Bills / Monthly Checklist</h2>
+                    <p class="muted" data-i18n="bill_sub">Mark each recurring commitment paid for the current month.</p>
+                  </div>
+                </div>
+                <form id="bill-form">
+                  <input type="hidden" id="bill-edit-id" />
+                  <div class="field">
+                    <label for="bill-title"><span data-i18n="bill_name">Bill / Commitment</span> <span class="req">*</span></label>
+                    <input type="text" id="bill-title" maxlength="120" required />
+                  </div>
+                  <div class="form-row-2">
+                    <div class="field">
+                      <label for="bill-amount"><span data-i18n="bill_amount">Estimated / Fixed Amount</span> <span class="req">*</span></label>
+                      <input type="number" id="bill-amount" min="0" step="0.01" required />
+                    </div>
+                    <div class="field">
+                      <label for="bill-due-day"><span data-i18n="bill_due_day">Due Day of Month</span> <span class="req">*</span></label>
+                      <input type="number" id="bill-due-day" min="1" max="31" step="1" required />
+                    </div>
+                  </div>
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-primary" id="bill-submit" data-i18n="bill_add">Add Bill</button>
+                    <button type="button" class="btn btn-ghost" id="bill-cancel-edit" data-i18n="common_cancel" hidden>Cancel</button>
+                  </div>
+                </form>
+                <ul class="item-list finance-entry-list" id="bill-list"></ul>
+              </section>
+            </div>
           </section>
         </section>
 

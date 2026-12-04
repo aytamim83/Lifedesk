@@ -9,6 +9,10 @@
 
   const dom = {};
 
+  function t(key) {
+    return LifeDesk.I18n ? LifeDesk.I18n.t(key) : key;
+  }
+
   function init() {
     dom.form = document.getElementById('task-form');
     dom.formTitle = document.getElementById('task-form-title');
@@ -131,6 +135,13 @@
   }
 
   function handleListClick(e) {
+    const emptyAction = e.target.closest('[data-empty-action="task"]');
+    if (emptyAction) {
+      dom.title.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      dom.title.focus();
+      return;
+    }
+
     const editBtn = e.target.closest('[data-task-edit]');
     if (editBtn) {
       startEdit(editBtn.dataset.taskEdit);
@@ -202,11 +213,10 @@
       });
 
     if (filtered.length === 0) {
-      dom.list.innerHTML = `<li class="empty-state">${
+      dom.list.innerHTML =
         total === 0
-          ? 'No tasks yet. Add your first task using the form!'
-          : 'No tasks match your current filters.'
-      }</li>`;
+          ? `<li class="empty-state"><p>${Storage.escapeHtml(t('task_empty'))}</p><button type="button" class="btn btn-primary btn-sm" data-empty-action="task">${Storage.escapeHtml(t('task_empty_cta'))}</button></li>`
+          : `<li class="empty-state">${Storage.escapeHtml(t('task_empty_filtered'))}</li>`;
       return;
     }
 

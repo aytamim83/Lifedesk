@@ -247,6 +247,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   display: none;
 }
 
+.mobile-sidebar-close { flex-shrink: 0; }
+
 .sidebar-nav {
   flex: 1;
   overflow-y: auto;
@@ -514,6 +516,9 @@ html[data-theme="light"] .icon-sun { display: none; }
   }
   .sidebar-collapse-btn {
     display: inline-flex;
+  }
+  .mobile-sidebar-close {
+    display: none;
   }
   .mobile-menu-btn,
   .sidebar-backdrop {
@@ -836,10 +841,30 @@ textarea { resize: vertical; }
   align-items: start;
 }
 
+.finance-summary-grid,
+.finance-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  gap: 12px;
+}
+
+.finance-summary-grid { margin-bottom: 16px; }
+.finance-summary-card { display: flex; flex-direction: column; gap: 8px; }
+.finance-summary-card strong { font-size: 19px; }
+.finance-entry-list { margin-top: 16px; }
+.finance-entry-row { align-items: flex-start; flex-wrap: wrap; }
+.finance-entry-row .row-actions { flex-wrap: wrap; justify-content: flex-start; }
+
+.finance-feature-grid > .card { min-width: 0; }
+
 @media (min-width: 960px) {
   .split-layout {
     grid-template-columns: 340px minmax(0, 1fr);
   }
+}
+
+@media (max-width: 767px) {
+  .finance-entry-row .row-actions { flex: 1 1 100%; }
 }
 
 .toolbar {
@@ -2478,4 +2503,134 @@ input[type="range"] {
   gap: 5px;
   font-size: 13px;
   color: var(--text-secondary);
+}
+
+/* Backup Reminder */
+.backup-reminder {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 18px;
+  border-color: var(--accent);
+  background: linear-gradient(120deg, var(--bg-surface), var(--accent-soft));
+}
+
+.backup-reminder-copy {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.backup-reminder-copy p { margin-top: 2px; }
+.backup-reminder-icon { color: var(--accent); font-size: 22px; font-weight: 700; }
+.backup-reminder-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  overflow-wrap: anywhere;
+}
+
+.empty-state p { max-width: 52ch; }
+
+html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-height) + 12px); }
+.sidebar-nav,
+.notes-list,
+.modal-dialog {
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+}
+
+.modal-dialog {
+  max-height: calc(100vh - 24px);
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+}
+
+.workspace,
+.workspace-view,
+.split-layout,
+.dashboard-columns,
+.list-panel,
+.card,
+.subcard,
+.toolbar,
+.form-row-2,
+.form-row-3 {
+  min-width: 0;
+}
+
+@media (max-width: 767px) {
+  html,
+  body { overflow-x: hidden; }
+
+  .workspace { padding: 14px 12px 32px; }
+  .card { padding: 14px; }
+  .view-header h1 { font-size: 20px; }
+
+  input[type="text"],
+  input[type="number"],
+  input[type="date"],
+  input[type="month"],
+  input[type="search"],
+  select,
+  textarea {
+    min-height: 44px;
+    padding: 10px 11px;
+  }
+
+  .btn,
+  .tab-btn,
+  .icon-btn,
+  .nav-item,
+  .search-result-item {
+    min-height: 44px;
+  }
+
+  .btn-sm { padding: 8px 11px; }
+  .icon-btn { width: 44px; }
+  .toolbar > * { min-width: 0; max-width: 100%; }
+  .toolbar-search { flex-basis: 100%; }
+  .budget-inline-form { flex-wrap: wrap; width: 100%; }
+  .budget-inline-form input { flex: 1 1 130px; }
+  .view-actions,
+  .backup-reminder-actions { width: 100%; flex-wrap: wrap; }
+  .backup-reminder-actions > .btn { flex: 1 1 140px; }
+
+  .list-row,
+  .daily-ledger-head,
+  .ledger-point {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .list-row .row-actions,
+  .ledger-point-actions {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .notes-sidebar { max-height: min(46vh, 360px); }
+  .notes-editor-card { min-height: 320px; }
+  .note-content-input { min-height: 220px; }
+  .modal-dialog { width: calc(100% - 20px); }
+  .modal-card { padding: 16px; }
+  .modal-actions { flex-wrap: wrap; }
+  .modal-actions > .btn { flex: 1 1 120px; }
+  .toast-container {
+    right: 10px;
+    bottom: max(10px, env(safe-area-inset-bottom));
+    left: 10px;
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
 }

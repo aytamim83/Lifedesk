@@ -11,6 +11,10 @@
   let activeNoteId = null;
   let autosaveTimer = null;
 
+  function t(key) {
+    return LifeDesk.I18n ? LifeDesk.I18n.t(key) : key;
+  }
+
   function init() {
     dom.newBtn = document.getElementById('notes-new-btn');
     dom.emptyCreateBtn = document.getElementById('notes-empty-create-btn');
@@ -46,6 +50,10 @@
     });
 
     dom.list.addEventListener('click', (e) => {
+      if (e.target.closest('[data-notes-empty-create]')) {
+        createNote();
+        return;
+      }
       const btn = e.target.closest('[data-note-select]');
       if (!btn) return;
       flushAutosave();
@@ -170,9 +178,10 @@
       });
 
     if (sorted.length === 0) {
-      dom.list.innerHTML = `<div class="empty-state">${
-        notes.length === 0 ? 'No notes yet. Click "+ New Note" to begin.' : 'No notes match your search.'
-      }</div>`;
+      dom.list.innerHTML =
+        notes.length === 0
+          ? `<div class="empty-state"><p>${Storage.escapeHtml(t('notes_empty'))}</p><button type="button" class="btn btn-primary btn-sm" data-notes-empty-create>${Storage.escapeHtml(t('notes_empty_cta'))}</button></div>`
+          : `<div class="empty-state">${Storage.escapeHtml(t('notes_empty_filtered'))}</div>`;
       return;
     }
 

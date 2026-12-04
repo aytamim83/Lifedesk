@@ -59,6 +59,10 @@
   const dom = {};
   let activeView = 'dashboard';
 
+  function t(key) {
+    return LifeDesk.I18n ? LifeDesk.I18n.t(key) : key;
+  }
+
   function toast(message, type = 'info') {
     const container = document.getElementById('toast-container');
     if (!container) return;
@@ -235,6 +239,7 @@
 
   function renderDashboard() {
     const state = Storage.getState();
+    renderBackupReminder();
 
     // Tasks summary
     const totalTasks = state.tasks.length;
@@ -290,6 +295,24 @@
     }
   }
 
+  function renderBackupReminder() {
+    if (!dom.backupReminder) return;
+    const backup = Storage.getState().backup;
+    const lastModified = Date.parse(backup.lastModifiedAt);
+    const lastExported = Date.parse(backup.lastExportedAt);
+    const remindAfter = Date.parse(backup.remindAfter);
+    const hasUnbackedChanges =
+      Number.isFinite(lastModified) &&
+      (!Number.isFinite(lastExported) || lastModified > lastExported);
+    const isSnoozed = Number.isFinite(remindAfter) && Date.now() < remindAfter;
+    dom.backupReminder.hidden = !hasUnbackedChanges || isSnoozed;
+    if (dom.backupReminderSub) {
+      dom.backupReminderSub.textContent = t(
+        backup.lastExportedAt ? 'backup_reminder_sub' : 'backup_reminder_never'
+      );
+    }
+  }
+
   function formatRelativeTime(iso) {
     const diffSec = Math.max(0, Math.floor((Date.now() - new Date(iso).getTime()) / 1000));
     if (diffSec < 60) return 'just now';
@@ -307,7 +330,7 @@
     if (dom.settingsStorageSummary) {
       const c = summary.counts;
       dom.settingsStorageSummary.textContent =
-        `LocalStorage usage: ${summary.formattedSize} · ${c.tasks} tasks, ${c.notes} notes, ${c.transactions} transactions, ${c.shoppingItems} shopping items (${c.shoppingHistory} archived trips), ${c.journalEntries} journal entries, ${c.habits} habits, ${c.countdowns} countdowns.`;
+        `LocalStorage usage: ${summary.formattedSize} · ${c.tasks} tasks, ${c.notes} notes, ${c.transactions} transactions, ${c.debts} lent/borrowed entries, ${c.recurringBills} recurring bills, ${c.shoppingItems} shopping items (${c.shoppingHistory} archived trips), ${c.journalEntries} journal entries, ${c.habits} habits, ${c.countdowns} countdowns.`;
     }
   }
 
@@ -468,7 +491,7 @@
     if (exportBtn) {
       exportBtn.addEventListener('click', () => {
         Storage.exportJSON();
-        toast('JSON backup exported.', 'success');
+        toast(t('backup_exported'), 'success');
       });
     }
 
@@ -499,6 +522,32 @@
         Storage.resetAllData();
         renderAllModules();
         toast('All LifeDesk data has been reset.', 'info');
+      });
+    }
+  }
+
+  function initBackupReminderControls() {
+    dom.backupReminder = document.getElementById('backup-reminder');
+    dom.backupReminderSub = document.getElementById('backup-reminder-sub');
+    const exportBtn = document.getElementById('backup-reminder-export');
+    const laterBtn = document.getElementById('backup-reminder-later');
+
+    if (exportBtn) {
+      exportBtn.addEventListener('click', () => {
+        Storage.exportJSON();
+        toast(t('backup_exported'), 'success');
+      });
+    }
+
+    if (laterBtn) {
+      laterBtn.addEventListener('click', () => {
+        Storage.getState().backup.remindAfter = new Date(
+          Date.now() + 24 * 60 * 60 * 1000
+        ).toISOString();
+        Storage.save();
+        setTimeout(() => {
+          if (activeView === 'dashboard') renderBackupReminder();
+        }, 24 * 60 * 60 * 1000);
       });
     }
   }
@@ -583,6 +632,7 @@
     dom.dashLifeMeta = document.getElementById('dash-life-meta');
     dom.dashActivityList = document.getElementById('dashboard-activity-list');
 
+    initBackupReminderControls();
     applyAppearance();
 
     // Navigation clicks (Sidebar, Dashboard cards, Quick tools)
@@ -605,6 +655,7 @@
     // Sidebar collapse & mobile drawer
     const collapseBtn = document.getElementById('sidebar-collapse-btn');
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileSidebarClose = document.getElementById('mobile-sidebar-close');
     const themeToggleBtn = document.getElementById('theme-toggle-btn');
     const langToggleBtn = document.getElementById('lang-toggle-btn');
 
@@ -618,6 +669,7 @@
     }
 
     if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', openMobileSidebar);
+    if (mobileSidebarClose) mobileSidebarClose.addEventListener('click', closeMobileSidebar);
     if (dom.backdrop) dom.backdrop.addEventListener('click', closeMobileSidebar);
     if (themeToggleBtn) themeToggleBtn.addEventListener('click', toggleTheme);
     if (langToggleBtn) {

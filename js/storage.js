@@ -32,7 +32,9 @@
       notes: [],
       expenses: {
         transactions: [],
-        dismissedMonthSummary: ''
+        dismissedMonthSummary: '',
+        debts: [],
+        bills: []
       },
       shopping: {
         items: [],
@@ -58,6 +60,11 @@
         },
         habits: [],
         countdowns: []
+      },
+      backup: {
+        lastExportedAt: '',
+        lastModifiedAt: '',
+        remindAfter: ''
       },
       activity: []
     };
@@ -90,6 +97,19 @@
         typeof raw.expenses.dismissedMonthSummary === 'string'
           ? raw.expenses.dismissedMonthSummary
           : '';
+      base.expenses.debts = Array.isArray(raw.expenses.debts)
+        ? raw.expenses.debts.filter((entry) => entry && typeof entry === 'object')
+        : [];
+      base.expenses.bills = Array.isArray(raw.expenses.bills)
+        ? raw.expenses.bills.filter((bill) => bill && typeof bill === 'object')
+        : [];
+    } else if (raw.expenses && typeof raw.expenses === 'object' && !Array.isArray(raw.expenses)) {
+      base.expenses.debts = Array.isArray(raw.expenses.debts)
+        ? raw.expenses.debts.filter((entry) => entry && typeof entry === 'object')
+        : [];
+      base.expenses.bills = Array.isArray(raw.expenses.bills)
+        ? raw.expenses.bills.filter((bill) => bill && typeof bill === 'object')
+        : [];
     } else if (Array.isArray(raw.expenses)) {
       base.expenses.transactions = raw.expenses;
     }
@@ -100,6 +120,13 @@
     }
 
     base.journal = Array.isArray(raw.journal) ? raw.journal : [];
+
+    const backup = raw.backup && typeof raw.backup === 'object' ? raw.backup : {};
+    base.backup.lastExportedAt =
+      typeof backup.lastExportedAt === 'string' ? backup.lastExportedAt : '';
+    base.backup.lastModifiedAt =
+      typeof backup.lastModifiedAt === 'string' ? backup.lastModifiedAt : '';
+    base.backup.remindAfter = typeof backup.remindAfter === 'string' ? backup.remindAfter : '';
 
     if (raw.focus && typeof raw.focus === 'object') {
       const p = raw.focus.prayer && typeof raw.focus.prayer === 'object' ? raw.focus.prayer : {};
@@ -128,6 +155,23 @@
       base.focus.countdowns = Array.isArray(raw.focus.countdowns) ? raw.focus.countdowns : [];
     }
 
+    if (!base.backup.lastModifiedAt && !base.backup.lastExportedAt) {
+      const hasWorkspaceData =
+        base.tasks.length ||
+        base.notes.length ||
+        base.expenses.transactions.length ||
+        base.expenses.debts.length ||
+        base.expenses.bills.length ||
+        base.shopping.items.length ||
+        base.shopping.history.length ||
+        base.journal.length ||
+        base.focus.habits.length ||
+        base.focus.countdowns.length;
+      if (hasWorkspaceData) {
+        base.backup.lastModifiedAt = new Date().toISOString();
+      }
+    }
+
     base.activity = Array.isArray(raw.activity) ? raw.activity.slice(0, MAX_ACTIVITY) : [];
 
     return base;
@@ -135,6 +179,24 @@
 
   let state = loadState();
   const listeners = new Set();
+  let lastDataSignature = getDataSignature();
+
+  function getDataSignature() {
+    return JSON.stringify({
+      monthlyBudget: state.settings.monthlyBudget,
+      currency: state.settings.currency,
+      tasks: state.tasks,
+      notes: state.notes,
+      expenses: {
+        transactions: state.expenses.transactions,
+        debts: state.expenses.debts,
+        bills: state.expenses.bills
+      },
+      shopping: state.shopping,
+      journal: state.journal,
+      focus: state.focus
+    });
+  }
 
   function loadState() {
     try {
@@ -147,9 +209,14 @@
     }
   }
 
-  function persistState() {
+  function persistState(trackModified = true) {
     try {
+      const dataSignature = getDataSignature();
+      if (trackModified && dataSignature !== lastDataSignature) {
+        state.backup.lastModifiedAt = new Date().toISOString();
+      }
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      lastDataSignature = dataSignature;
       listeners.forEach((fn) => {
         try {
           fn(state);
@@ -235,9 +302,12 @@
   }
 
   function exportJSON() {
+    const now = new Date().toISOString();
+    state.backup.lastExportedAt = now;
+    state.backup.remindAfter = '';
     const payload = {
       app: 'LifeDesk',
-      exportedAt: new Date().toISOString(),
+      exportedAt: now,
       data: state
     };
     const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
@@ -250,7 +320,7 @@
     a.remove();
     URL.revokeObjectURL(url);
     logActivity('Backup', 'Exported workspace JSON backup');
-    persistState();
+    persistState(false);
   }
 
   function importJSONFile(file) {
@@ -304,6 +374,8 @@
         tasks: state.tasks.length,
         notes: state.notes.length,
         transactions: state.expenses.transactions.length,
+        debts: state.expenses.debts.length,
+        recurringBills: state.expenses.bills.length,
         shoppingItems: state.shopping.items.length,
         shoppingHistory: state.shopping.history.length,
         journalEntries: state.journal.length,

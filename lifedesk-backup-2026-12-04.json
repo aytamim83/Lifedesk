@@ -1,0 +1,72 @@
+{
+  "app": "LifeDesk",
+  "exportedAt": "2026-12-04T09:40:18.291Z",
+  "data": {
+    "version": 1,
+    "settings": {
+      "theme": "dark",
+      "accent": "indigo",
+      "currency": "BDT",
+      "monthlyBudget": 25000,
+      "sidebarCollapsed": false,
+      "language": "en",
+      "languageChosen": true
+    },
+    "tasks": [],
+    "notes": [],
+    "expenses": {
+      "transactions": [
+        {
+          "id": "exp_71f18bfb",
+          "type": "expense",
+          "title": "Backup reminder smoke test",
+          "amount": 10,
+          "category": "Food",
+          "date": "2026-12-04",
+          "createdAt": "2026-12-04T09:40:08.763Z"
+        }
+      ],
+      "dismissedMonthSummary": "",
+      "debts": [],
+      "bills": []
+    },
+    "shopping": {
+      "items": [],
+      "history": []
+    },
+    "journal": [],
+    "focus": {
+      "prayer": {
+        "promptAnswered": false,
+        "enabled": false,
+        "cityKey": "dhaka",
+        "lat": 23.8103,
+        "lon": 90.4125,
+        "locationLabel": "Dhaka, BD",
+        "asrMethod": "standard"
+      },
+      "pomodoro": {
+        "focusMinutes": 25,
+        "shortBreakMinutes": 5,
+        "longBreakMinutes": 15,
+        "completedDate": "2026-12-04",
+        "completedToday": 0
+      },
+      "habits": [],
+      "countdowns": []
+    },
+    "backup": {
+      "lastExportedAt": "2026-12-04T09:40:18.291Z",
+      "lastModifiedAt": "2026-12-04T09:40:08.764Z",
+      "remindAfter": ""
+    },
+    "activity": [
+      {
+        "id": "act_0cf3dc2f",
+        "module": "Expenses",
+        "message": "Added expense: Backup reminder smoke test (৳10)",
+        "timestamp": "2026-12-04T09:40:08.764Z"
+      }
+    ]
+  }
+}
