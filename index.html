@@ -5,10 +5,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LifeDesk — Personal Productivity Workspace</title>
+  <meta name="theme-color" content="#0d1117" />
   <meta name="description"
     content="LifeDesk is an all-in-one personal productivity workspace with tasks, notes, an expense and debt ledger, recurring bill checklist, smart calculators, shopping list, daily journal, text & security tools, and client-side image tools." />
-  <link rel="icon" type="image/svg+xml"
-    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%236366f1'/%3E%3Cpath d='M9 10h6v12H9zm8 0h6v5h-6zm0 7h6v5h-6z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="assets/lifedesk-icon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+Bengali:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" />
@@ -41,11 +42,20 @@
       <div class="sidebar-header">
         <button type="button" class="brand-btn" data-nav="dashboard" title="Go to Dashboard">
           <span class="brand-mark" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
-              stroke-linecap="round" stroke-linejoin="round">
-              <rect x="3" y="3" width="7" height="18" rx="1.5" />
-              <rect x="14" y="3" width="7" height="8" rx="1.5" />
-              <rect x="14" y="15" width="7" height="6" rx="1.5" />
+            <svg width="36" height="36" viewBox="0 0 40 40" role="img" aria-label="LifeDesk">
+              <defs>
+                <linearGradient id="lifedesk-brand-gradient" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#6366f1" />
+                  <stop offset="1" stop-color="#06b6d4" />
+                </linearGradient>
+              </defs>
+              <rect x="1" y="1" width="38" height="38" rx="11" fill="url(#lifedesk-brand-gradient)" />
+              <rect x="9" y="8" width="22" height="24" rx="4" fill="#fff" fill-opacity=".12"
+                stroke="#fff" stroke-opacity=".46" stroke-width="1.2" />
+              <path d="M14 14h12M14 18.5h8" fill="none" stroke="#fff" stroke-opacity=".92"
+                stroke-width="1.8" stroke-linecap="round" />
+              <path d="m14.5 24 3.2 3.2 6.8-7.3" fill="none" stroke="#a5f3fc"
+                stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" />
             </svg>
           </span>
           <span class="brand-text">
@@ -236,7 +246,10 @@
             </svg>
           </button>
           <div class="breadcrumb" aria-label="Current module">
-            <span class="breadcrumb-root">LifeDesk</span>
+            <span class="breadcrumb-root">
+              <img src="assets/lifedesk-icon.svg" alt="" class="breadcrumb-logo" />
+              <span>LifeDesk</span>
+            </span>
             <span class="breadcrumb-sep">/</span>
             <span class="breadcrumb-current" id="topbar-module-title">Dashboard</span>
           </div>
@@ -258,6 +271,7 @@
         </div>
 
         <div class="topbar-right">
+          <button type="button" class="btn btn-secondary btn-sm no-print" id="print-view-btn" data-i18n="print_view">Print / Save PDF</button>
           <div class="live-clock" id="topbar-clock" title="Current date and time">
             <span class="clock-date" id="topbar-date">--</span>
             <span class="clock-time" id="topbar-time">--:--</span>
@@ -304,6 +318,22 @@
             </div>
           </div>
 
+          <section class="card starter-guide-card" id="dashboard-starter-guide" aria-labelledby="starter-guide-title" hidden>
+            <div class="starter-guide-head">
+              <div>
+                <h2 id="starter-guide-title" data-i18n="dash_guide_title">Getting started</h2>
+                <p class="muted" data-i18n="dash_guide_sub">A few quick things to know before you begin.</p>
+              </div>
+              <button type="button" class="btn btn-ghost btn-sm" id="starter-guide-dismiss" data-i18n="dash_guide_dismiss">Dismiss</button>
+            </div>
+            <ul class="starter-guide-list">
+              <li data-i18n="dash_guide_point_login">No account or login is needed.</li>
+              <li data-i18n="dash_guide_point_save">Your data saves automatically in this browser.</li>
+              <li data-i18n="dash_guide_point_backup">Export a backup file now and then so you can restore your data later.</li>
+              <li data-i18n="dash_guide_point_switch">Change the language or prayer countdown whenever you like.</li>
+            </ul>
+          </section>
+
           <section class="backup-reminder card" id="backup-reminder" role="status" aria-live="polite" hidden>
             <div class="backup-reminder-copy">
               <span class="backup-reminder-icon" aria-hidden="true">↗</span>
@@ -313,7 +343,7 @@
               </div>
             </div>
             <div class="backup-reminder-actions">
-              <button type="button" class="btn btn-primary btn-sm" id="backup-reminder-export" data-i18n="backup_export_now">Export JSON Now</button>
+              <button type="button" class="btn btn-primary btn-sm" id="backup-reminder-export" data-i18n="backup_export_now">Export Backup Now</button>
               <button type="button" class="btn btn-ghost btn-sm" id="backup-reminder-later" data-i18n="backup_remind_later">Remind Later</button>
             </div>
           </section>
@@ -714,7 +744,7 @@
               <div class="form-row-2">
                 <div class="field">
                   <label for="exp-amount"><span data-i18n="exp_amount_label">Amount</span> <span class="req">*</span></label>
-                  <input type="number" id="exp-amount" min="0.01" step="0.01" placeholder="0.00" required />
+                  <input type="number" id="exp-amount" min="0.01" step="0.01" placeholder="e.g., 500" data-i18n-placeholder="exp_amount_placeholder" required />
                 </div>
                 <div class="field">
                   <label for="exp-category" data-i18n="exp_category_label">Category</label>
@@ -744,6 +774,7 @@
                 <button type="button" class="tab-btn is-active" data-ledger-mode="daily" data-i18n="exp_view_daily">Daily Ledger (Date-wise)</button>
                 <button type="button" class="tab-btn" data-ledger-mode="flat" data-i18n="exp_view_flat">All Transactions</button>
               </div>
+              <p class="muted helper-line" data-i18n="exp_ledger_helper">See each day's income (+) and expenses (-) as bullet points, grouped by date.</p>
               <div class="toolbar">
                 <input type="search" id="exp-filter-search" class="toolbar-search" placeholder="Search entries..."
                   data-i18n-placeholder="exp_search_placeholder" aria-label="Search transactions" />
@@ -764,6 +795,7 @@
               <div>
                 <h2 data-i18n="summary_section_title">Monthly Summary Inspector</h2>
                 <p class="muted" data-i18n="summary_section_sub">Review any past or current month breakdown and copy a clean report.</p>
+                <p class="muted helper-line" data-i18n="summary_first_helper">On the 1st of each month, see last month's income, expenses, and balance. Your records are not deleted.</p>
               </div>
               <div class="form-actions">
                 <label for="exp-summary-month-picker" class="sr-only" data-i18n="summary_pick_month">Select Month</label>
@@ -822,13 +854,13 @@
                     </div>
                     <div class="field">
                       <label for="debt-person"><span data-i18n="debt_person">Person Name</span> <span class="req">*</span></label>
-                      <input type="text" id="debt-person" maxlength="100" required />
+                      <input type="text" id="debt-person" placeholder="e.g., Rahim" data-i18n-placeholder="debt_person_placeholder" maxlength="100" required />
                     </div>
                   </div>
                   <div class="form-row-2">
                     <div class="field">
                       <label for="debt-amount"><span data-i18n="exp_amount_label">Amount</span> <span class="req">*</span></label>
-                      <input type="number" id="debt-amount" min="0.01" step="0.01" required />
+                      <input type="number" id="debt-amount" min="0.01" step="0.01" placeholder="e.g., 1,000" data-i18n-placeholder="sample_amount_placeholder" required />
                     </div>
                     <div class="field">
                       <label for="debt-date" data-i18n="exp_date_label">Date</label>
@@ -842,7 +874,7 @@
                     </div>
                     <div class="field">
                       <label for="debt-note" data-i18n="debt_note">Note (Optional)</label>
-                      <input type="text" id="debt-note" maxlength="180" />
+                      <input type="text" id="debt-note" placeholder="e.g., Return next Friday" data-i18n-placeholder="debt_note_placeholder" maxlength="180" />
                     </div>
                   </div>
                   <div class="form-actions">
@@ -864,16 +896,16 @@
                   <input type="hidden" id="bill-edit-id" />
                   <div class="field">
                     <label for="bill-title"><span data-i18n="bill_name">Bill / Commitment</span> <span class="req">*</span></label>
-                    <input type="text" id="bill-title" maxlength="120" required />
+                    <input type="text" id="bill-title" placeholder="e.g., Rent, Internet, or Mobile" data-i18n-placeholder="bill_title_placeholder" maxlength="120" required />
                   </div>
                   <div class="form-row-2">
                     <div class="field">
                       <label for="bill-amount"><span data-i18n="bill_amount">Estimated / Fixed Amount</span> <span class="req">*</span></label>
-                      <input type="number" id="bill-amount" min="0" step="0.01" required />
+                      <input type="number" id="bill-amount" min="0" step="0.01" placeholder="e.g., 5,000" data-i18n-placeholder="sample_amount_placeholder" required />
                     </div>
                     <div class="field">
                       <label for="bill-due-day"><span data-i18n="bill_due_day">Due Day of Month</span> <span class="req">*</span></label>
-                      <input type="number" id="bill-due-day" min="1" max="31" step="1" required />
+                      <input type="number" id="bill-due-day" min="1" max="31" step="1" placeholder="e.g., 5" data-i18n-placeholder="bill_day_placeholder" required />
                     </div>
                   </div>
                   <div class="form-actions">
@@ -1243,8 +1275,8 @@
         <section class="workspace-view" id="view-focus" data-view="focus" hidden>
           <div class="view-header">
             <div>
-              <h1>Focus &amp; Habits</h1>
-              <p class="muted">Stay consistent with Pomodoro focus sessions, daily habit streaks, important countdowns, and optional prayer times.</p>
+              <h1 data-i18n="view_focus_title">Focus &amp; Habits</h1>
+              <p class="muted" data-i18n="view_focus_sub">Focus for 25 minutes, then use a short or long break; check in each day to build a streak.</p>
             </div>
           </div>
 
@@ -1253,6 +1285,7 @@
             <div class="prayer-focus-top">
               <div>
                 <span class="qt-badge">Prayer (Namaz) Schedule</span>
+                <p class="muted helper-line" data-i18n="prayer_helper">Counts down to the next prayer. If you don't share your location, it uses the selected city (Dhaka by default).</p>
                 <div class="prayer-arrival-banner mt-sm" id="focus-prayer-banner" hidden>Time for Prayer</div>
                 <div class="prayer-hero-row mt-sm">
                   <div>
@@ -1303,7 +1336,7 @@
           <div class="card prayer-disabled-bar mb-md" id="focus-prayer-disabled-note" hidden>
             <div>
               <strong>Prayer (Namaz) Time Countdown is currently off</strong>
-              <p class="muted">Visual-only daily countdowns using your location or city fallback.</p>
+              <p class="muted" data-i18n="prayer_helper">Counts down to the next prayer. If you don't share your location, it uses the selected city (Dhaka by default).</p>
             </div>
             <button type="button" class="btn btn-secondary btn-sm" id="focus-prayer-enable-btn">Enable Prayer Countdown</button>
           </div>
@@ -1314,7 +1347,8 @@
             <section class="card pomodoro-card">
               <div class="section-head">
                 <div>
-                  <h2>Pomodoro Focus Timer</h2>
+                  <h2 data-i18n="pomodoro_title">Pomodoro Focus Timer</h2>
+                  <p class="muted helper-line" data-i18n="pomodoro_helper">Focus for 25 minutes, then take a 5- or 15-minute break. Check in each day to build a habit streak.</p>
                   <p class="muted" id="pom-mode-label">Focus Session</p>
                 </div>
                 <span class="badge mono">Today: <strong id="pom-today-count">0</strong> done</span>
@@ -1359,7 +1393,7 @@
               <form id="countdown-form" class="countdown-inline-form">
                 <div class="field">
                   <label for="countdown-title">Event / Milestone <span class="req">*</span></label>
-                  <input type="text" id="countdown-title" placeholder="e.g., Final Exam or Rent Due" required maxlength="100" />
+                  <input type="text" id="countdown-title" placeholder="e.g., Exam or Birthday" data-i18n-placeholder="countdown_title_placeholder" required maxlength="100" />
                 </div>
                 <div class="form-row-2">
                   <div class="field">
@@ -1411,7 +1445,7 @@
               </div>
               <div class="field">
                 <label for="habit-name">Habit Name <span class="req">*</span></label>
-                <input type="text" id="habit-name" placeholder="e.g., Drink 2L Water, Read 20 mins" required maxlength="80" />
+                <input type="text" id="habit-name" placeholder="e.g., Drink water, Read 20 minutes" data-i18n-placeholder="habit_name_placeholder" required maxlength="80" />
               </div>
               <div class="field">
                 <label for="habit-frequency">Target Frequency</label>
@@ -1876,29 +1910,55 @@
             </section>
 
             <section class="card">
-              <h2>Backup &amp; Data Management</h2>
+              <h2 data-i18n="set_backup">Backup &amp; Data Management</h2>
+              <p class="muted helper-line" data-i18n="backup_helper">Your data stays in this browser—no login needed. Export a backup file to restore it later if needed.</p>
               <p class="muted mt-sm" id="settings-storage-summary">Inspecting local storage...</p>
 
               <div class="backup-actions mt-md">
-                <button type="button" class="btn btn-primary" id="settings-export-btn">Export All Data (JSON)</button>
+                <button type="button" class="btn btn-primary" id="settings-export-btn" data-i18n="set_export">Export All Data (JSON)</button>
+                <button type="button" class="btn btn-secondary" id="settings-csv-export-btn" data-i18n="csv_export">Export CSV</button>
+                <button type="button" class="btn btn-secondary" id="settings-install-btn" data-i18n="install_app" hidden>Install LifeDesk</button>
                 <label class="btn btn-secondary file-btn">
-                  Import JSON Backup
+                  <span data-i18n="set_import">Import JSON Backup</span>
                   <input type="file" id="settings-import-input" accept="application/json,.json" hidden />
                 </label>
-                <button type="button" class="btn btn-danger" id="settings-reset-btn">Reset All Data</button>
+                <button type="button" class="btn btn-danger" id="settings-reset-btn" data-i18n="set_reset">Reset All Data</button>
               </div>
             </section>
 
+            <section class="card settings-span-2" aria-labelledby="snippets-title">
+              <h2 id="snippets-title" data-i18n="snippets_title">Quick Snippets</h2>
+              <p class="muted helper-line" data-i18n="snippets_helper">Save useful details in this browser and copy them whenever you need.</p>
+              <form id="snippet-form" class="snippet-form mt-md">
+                <div class="field">
+                  <label for="snippet-title" data-i18n="snippet_label">Label</label>
+                  <input id="snippet-title" type="text" maxlength="80" required data-i18n-placeholder="snippet_label_placeholder" placeholder="e.g., Bank account" />
+                </div>
+                <div class="field">
+                  <label for="snippet-content" data-i18n="snippet_content">Snippet</label>
+                  <textarea id="snippet-content" rows="3" maxlength="2000" required data-i18n-placeholder="snippet_content_placeholder" placeholder="Enter an account number, link, address, or note"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" data-i18n="snippet_add">Save Snippet</button>
+              </form>
+              <div id="snippet-list" class="snippet-list mt-md" aria-live="polite"></div>
+            </section>
+
             <section class="card settings-span-2">
-              <h2>Meet the Developer</h2>
+              <h2 data-i18n="developer_title">Meet the Developer</h2>
               <div class="developer-info-row mt-sm">
                 <div>
                   <div class="developer-name">Mohammad Tamim</div>
-                  <p class="muted">Creator &amp; Developer of LifeDesk</p>
+                  <p class="muted" data-i18n="developer_bio">Creator and developer of LifeDesk.</p>
+                  <p class="muted mt-sm" data-i18n="developer_note">I built LifeDesk to make everyday planning, reflection, and personal organization simpler.</p>
                 </div>
-                <a class="btn btn-secondary btn-sm developer-mail-link" href="mailto:abuyousuftamim0@gmail.com">
+                <div class="developer-actions">
+                  <a class="btn btn-secondary btn-sm developer-mail-link" href="mailto:abuyousuftamim0@gmail.com">
                   abuyousuftamim0@gmail.com
-                </a>
+                  </a>
+                  <button type="button" class="btn btn-secondary btn-sm" id="copy-developer-email-btn" data-i18n="copy_email">Copy Email</button>
+                  <a class="btn btn-primary btn-sm developer-feedback-link" id="developer-feedback-link" href="mailto:abuyousuftamim0@gmail.com" data-i18n="send_feedback">Send Feedback</a>
+                  <a class="btn btn-secondary btn-sm developer-issue-link" id="developer-issue-link" href="mailto:abuyousuftamim0@gmail.com" data-i18n="report_issue">Report Issue</a>
+                </div>
               </div>
             </section>
           </div>
@@ -1918,7 +1978,10 @@
   <!-- Startup Language Selection Modal -->
   <dialog class="modal-dialog" id="language-dialog" aria-labelledby="language-dialog-title">
     <div class="modal-card">
-      <span class="hero-pill">Welcome · স্বাগতম</span>
+      <span class="hero-pill language-modal-brand">
+        <img src="assets/lifedesk-icon.svg" alt="" class="welcome-logo" />
+        Welcome · স্বাগতম
+      </span>
       <h3 id="language-dialog-title">Choose Your Language / আপনার ভাষা বেছে নিন</h3>
       <p class="muted mt-sm">
         Would you like to use LifeDesk in <strong>English</strong> or <strong>Bangla (বাংলা)</strong>? You can switch anytime from the top bar or Settings.
@@ -1941,6 +2004,7 @@
       <div class="mt-sm" id="monthly-summary-body"></div>
       <div class="modal-actions">
         <button type="button" class="btn btn-secondary btn-sm" id="monthly-summary-copy-btn" data-i18n="summary_copy_btn">Copy Summary</button>
+        <button type="button" class="btn btn-secondary btn-sm no-print" id="monthly-summary-print-btn" data-i18n="print_view">Print / Save PDF</button>
         <button type="button" class="btn btn-ghost btn-sm" id="monthly-summary-dismiss-btn" data-i18n="summary_dismiss_btn">Dismiss for this month</button>
         <button type="button" class="btn btn-primary btn-sm" id="monthly-summary-close-btn" data-i18n="summary_got_it">Got it</button>
       </div>

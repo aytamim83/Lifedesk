@@ -58,6 +58,20 @@
 
   const dom = {};
   let activeView = 'dashboard';
+  let starterGuideDismissed = false;
+  let deferredInstallPrompt = null;
+  const DEVELOPER_EMAIL = 'abuyousuftamim0@gmail.com';
+
+  window.addEventListener('beforeinstallprompt', (event) => {
+    event.preventDefault();
+    deferredInstallPrompt = event;
+    updateInstallButton();
+  });
+
+  window.addEventListener('appinstalled', () => {
+    deferredInstallPrompt = null;
+    updateInstallButton();
+  });
 
   function t(key) {
     return LifeDesk.I18n ? LifeDesk.I18n.t(key) : key;
@@ -240,6 +254,9 @@
   function renderDashboard() {
     const state = Storage.getState();
     renderBackupReminder();
+    if (dom.dashStarterGuide) {
+      dom.dashStarterGuide.hidden = starterGuideDismissed;
+    }
 
     // Tasks summary
     const totalTasks = state.tasks.length;
@@ -331,6 +348,212 @@
       const c = summary.counts;
       dom.settingsStorageSummary.textContent =
         `LocalStorage usage: ${summary.formattedSize} · ${c.tasks} tasks, ${c.notes} notes, ${c.transactions} transactions, ${c.debts} lent/borrowed entries, ${c.recurringBills} recurring bills, ${c.shoppingItems} shopping items (${c.shoppingHistory} archived trips), ${c.journalEntries} journal entries, ${c.habits} habits, ${c.countdowns} countdowns.`;
+    }
+    renderSnippets();
+    updateDeveloperMailLinks();
+  }
+
+  function renderSnippets() {
+    const list = document.getElementById('snippet-list');
+    if (!list) return;
+    const snippets = Storage.getState().quickSnippets || [];
+    if (!snippets.length) {
+      list.innerHTML = `<p class="muted">${Storage.escapeHtml(t('snippet_empty'))}</p>`;
+      return;
+    }
+    list.innerHTML = snippets.map((snippet) => `
+      <article class="snippet-row">
+        <div class="snippet-copy">
+          <strong>${Storage.escapeHtml(snippet.title)}</strong>
+          <p>${Storage.escapeHtml(snippet.content)}</p>
+        </div>
+        <div class="snippet-actions no-print">
+          <button type="button" class="btn btn-secondary btn-sm" data-snippet-copy="${Storage.escapeHtml(snippet.id)}">${Storage.escapeHtml(t('snippet_copy'))}</button>
+          <button type="button" class="btn btn-ghost btn-sm" data-snippet-delete="${Storage.escapeHtml(snippet.id)}">${Storage.escapeHtml(t('snippet_delete'))}</button>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  function updateDeveloperMailLinks() {
+    const feedbackLink = document.getElementById('developer-feedback-link');
+    const issueLink = document.getElementById('developer-issue-link');
+    const makeMailto = (subjectKey, bodyKey) => {
+      const params = new URLSearchParams({
+        subject: t(subjectKey),
+        body: t(bodyKey)
+      });
+      return `mailto:${DEVELOPER_EMAIL}?${params.toString()}`;
+    };
+    if (feedbackLink) {
+      feedbackLink.href = makeMailto('developer_feedback_subject', 'developer_feedback_body');
+    }
+    if (issueLink) {
+      issueLink.href = makeMailto('developer_issue_subject', 'developer_issue_body');
+    }
+  }
+
+  async function copyText(text) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      await navigator.clipboard.writeText(text);
+      return;
+    }
+    const input = document.createElement('textarea');
+    input.value = text;
+    input.setAttribute('readonly', '');
+    input.style.position = 'fixed';
+    input.style.opacity = '0';
+    document.body.appendChild(input);
+    input.select();
+    const copied = document.execCommand('copy');
+    input.remove();
+    if (!copied) throw new Error('Clipboard copy was not available.');
+  }
+
+  function exportLedgerCSV() {
+    const state = Storage.getState();
+    const quote = (value) => {
+      const text = String(value ?? '');
+      const safeText = typeof value !== 'number' && /^[\t\r ]*[=+\-@]/.test(text)
+        ? `'${text}`
+        : text;
+      return `"${safeText.replace(/"/g, '""')}"`;
+    };
+    const rows = [
+      ['Date', 'Type', 'Description', 'Category', `Amount (${state.settings.currency})`],
+      ...state.expenses.transactions.map((transaction) => [
+        transaction.date,
+        transaction.type,
+        transaction.title,
+        transaction.category || '',
+        transaction.amount
+      ])
+    ];
+    const csv = `\uFEFF${rows.map((row) => row.map(quote).join(',')).join('\r\n')}`;
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const anchor = document.createElement('a');
+    anchor.href = url;
+    anchor.download = `lifedesk-ledger-${Storage.todayISO()}.csv`;
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+    toast(t('csv_exported'), 'success');
+  }
+
+  function updateInstallButton() {
+    const button = document.getElementById('settings-install-btn');
+    if (!button) return;
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches ||
+      window.navigator.standalone === true;
+    button.hidden = !deferredInstallPrompt || isStandalone;
+  }
+
+  function initPwaControls() {
+    const installButton = document.getElementById('settings-install-btn');
+    if (installButton) {
+      installButton.addEventListener('click', async () => {
+        if (!deferredInstallPrompt) return;
+        const promptEvent = deferredInstallPrompt;
+        deferredInstallPrompt = null;
+        await promptEvent.prompt();
+        const result = await promptEvent.userChoice;
+        if (result.outcome === 'accepted') toast(t('install_app'), 'success');
+        updateInstallButton();
+      });
+    }
+    updateInstallButton();
+
+    if ('serviceWorker' in navigator && window.isSecureContext) {
+      navigator.serviceWorker.register('./sw.js').catch((error) => {
+        console.error('LifeDesk service worker registration failed:', error);
+      });
+    }
+  }
+
+  function initAddedFeatures() {
+    const printButton = document.getElementById('print-view-btn');
+    const summaryPrintButton = document.getElementById('monthly-summary-print-btn');
+    const printContent = (summaryOnly) => {
+      document.body.classList.toggle('print-summary-only', summaryOnly);
+      window.print();
+    };
+    window.addEventListener('afterprint', () => {
+      document.body.classList.remove('print-summary-only');
+    });
+    if (printButton) printButton.addEventListener('click', () => printContent(false));
+    if (summaryPrintButton) summaryPrintButton.addEventListener('click', () => printContent(true));
+
+    const csvButton = document.getElementById('settings-csv-export-btn');
+    if (csvButton) csvButton.addEventListener('click', exportLedgerCSV);
+
+    const snippetForm = document.getElementById('snippet-form');
+    const snippetTitle = document.getElementById('snippet-title');
+    const snippetContent = document.getElementById('snippet-content');
+    const snippetList = document.getElementById('snippet-list');
+    if (snippetForm && snippetTitle && snippetContent) {
+      snippetForm.addEventListener('submit', (event) => {
+        event.preventDefault();
+        const title = snippetTitle.value.trim();
+        const content = snippetContent.value.trim();
+        if (!title || !content) return;
+        const state = Storage.getState();
+        state.quickSnippets.unshift({
+          id: Storage.uid('snippet'),
+          title,
+          content
+        });
+        if (!Storage.save()) {
+          state.quickSnippets.shift();
+          renderSnippets();
+          return;
+        }
+        snippetForm.reset();
+        renderSnippets();
+        toast(t('snippet_saved'), 'success');
+      });
+    }
+    if (snippetList) {
+      snippetList.addEventListener('click', async (event) => {
+        const target = event.target.closest('[data-snippet-copy], [data-snippet-delete]');
+        if (!target) return;
+        const state = Storage.getState();
+        if (target.dataset.snippetCopy) {
+          const snippet = state.quickSnippets.find((item) => item.id === target.dataset.snippetCopy);
+          if (!snippet) return;
+          try {
+            await copyText(snippet.content);
+            toast(t('copied'), 'success');
+          } catch (error) {
+            console.error('LifeDesk clipboard copy failed:', error);
+            toast(t('copy_failed'), 'error');
+          }
+        } else if (target.dataset.snippetDelete) {
+          const previousSnippets = state.quickSnippets;
+          state.quickSnippets = previousSnippets.filter((item) => item.id !== target.dataset.snippetDelete);
+          if (!Storage.save()) {
+            state.quickSnippets = previousSnippets;
+            renderSnippets();
+            return;
+          }
+          renderSnippets();
+          toast(t('snippet_deleted'), 'success');
+        }
+      });
+    }
+
+    const copyEmailButton = document.getElementById('copy-developer-email-btn');
+    if (copyEmailButton) {
+      copyEmailButton.addEventListener('click', async () => {
+        try {
+          await copyText(DEVELOPER_EMAIL);
+          toast(t('email_copied'), 'success');
+        } catch (error) {
+          console.error('LifeDesk email copy failed:', error);
+          toast(t('copy_failed'), 'error');
+        }
+      });
     }
   }
 
@@ -631,6 +854,15 @@
     dom.dashLifeSummary = document.getElementById('dash-life-summary');
     dom.dashLifeMeta = document.getElementById('dash-life-meta');
     dom.dashActivityList = document.getElementById('dashboard-activity-list');
+    dom.dashStarterGuide = document.getElementById('dashboard-starter-guide');
+
+    const starterGuideDismiss = document.getElementById('starter-guide-dismiss');
+    if (starterGuideDismiss) {
+      starterGuideDismiss.addEventListener('click', () => {
+        starterGuideDismissed = true;
+        if (dom.dashStarterGuide) dom.dashStarterGuide.hidden = true;
+      });
+    }
 
     initBackupReminderControls();
     applyAppearance();
@@ -694,6 +926,8 @@
 
     initGlobalSearch();
     initSettingsControls();
+    initAddedFeatures();
+    initPwaControls();
 
     // Keep Dashboard & Settings updated whenever any module saves
     Storage.subscribe(() => {

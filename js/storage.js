@@ -30,6 +30,7 @@
       },
       tasks: [],
       notes: [],
+      quickSnippets: [],
       expenses: {
         transactions: [],
         dismissedMonthSummary: '',
@@ -90,6 +91,16 @@
 
     base.tasks = Array.isArray(raw.tasks) ? raw.tasks : [];
     base.notes = Array.isArray(raw.notes) ? raw.notes : [];
+    base.quickSnippets = Array.isArray(raw.quickSnippets)
+      ? raw.quickSnippets.filter((snippet) =>
+        snippet && typeof snippet === 'object' &&
+        typeof snippet.title === 'string' && typeof snippet.content === 'string'
+      ).map((snippet) => ({
+        id: typeof snippet.id === 'string' && snippet.id ? snippet.id : uid('snippet'),
+        title: snippet.title,
+        content: snippet.content
+      }))
+      : [];
 
     if (raw.expenses && Array.isArray(raw.expenses.transactions)) {
       base.expenses.transactions = raw.expenses.transactions;
@@ -187,6 +198,7 @@
       currency: state.settings.currency,
       tasks: state.tasks,
       notes: state.notes,
+      quickSnippets: state.quickSnippets,
       expenses: {
         transactions: state.expenses.transactions,
         debts: state.expenses.debts,

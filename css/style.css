@@ -132,6 +132,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 .muted { color: var(--text-muted); font-size: 0.92em; }
+.helper-line { margin-top: 5px; max-width: 76ch; }
 .req { color: var(--danger); }
 .text-success { color: var(--success); }
 .text-danger { color: var(--danger); }
@@ -210,16 +211,19 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 .brand-mark {
-  width: 32px;
-  height: 32px;
-  border-radius: 8px;
-  background: var(--accent);
+  width: 36px;
+  height: 36px;
   color: var(--accent-contrast);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
   box-shadow: 0 2px 8px var(--accent-soft);
+}
+
+.brand-mark svg {
+  display: block;
+  flex-shrink: 0;
 }
 
 .brand-text {
@@ -375,9 +379,19 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 }
 
 .breadcrumb-root {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   color: var(--text-muted);
   font-family: var(--font-mono);
   font-size: 12px;
+}
+
+.breadcrumb-logo {
+  width: 18px;
+  height: 18px;
+  display: block;
+  flex-shrink: 0;
 }
 
 .breadcrumb-sep { color: var(--text-muted); }
@@ -928,6 +942,47 @@ textarea { resize: vertical; }
     linear-gradient(135deg, var(--bg-surface) 0%, var(--bg-elevated) 100%);
 }
 
+.starter-guide-card {
+  margin-bottom: 18px;
+  border-color: var(--border-strong);
+}
+
+.starter-guide-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.starter-guide-head h2 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.starter-guide-head .muted { margin-top: 2px; }
+
+.starter-guide-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 18px;
+  margin-top: 12px;
+}
+
+.starter-guide-list li {
+  position: relative;
+  min-width: 0;
+  padding-left: 18px;
+  color: var(--text-secondary);
+}
+
+.starter-guide-list li::before {
+  content: "✓";
+  position: absolute;
+  left: 0;
+  color: var(--accent);
+  font-weight: 700;
+}
+
 @media (min-width: 768px) {
   .dashboard-hero {
     flex-direction: row;
@@ -954,6 +1009,28 @@ textarea { resize: vertical; }
   letter-spacing: -0.03em;
   line-height: 1.2;
   margin-bottom: 6px;
+}
+
+#dashboard-greeting::before {
+  content: "";
+  display: inline-block;
+  width: 30px;
+  height: 30px;
+  margin-right: 9px;
+  vertical-align: -0.12em;
+  background: url("../assets/lifedesk-icon.svg") center / contain no-repeat;
+}
+
+.language-modal-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.welcome-logo {
+  width: 14px;
+  height: 14px;
+  display: block;
 }
 
 .hero-copy p {
@@ -1890,6 +1967,44 @@ input[type="range"] {
   font-size: 12.5px;
 }
 
+.developer-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.snippet-form {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
+  align-items: end;
+  gap: 12px;
+}
+
+.snippet-form .field { margin: 0; }
+.snippet-form textarea { min-height: 42px; }
+
+.snippet-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.snippet-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+}
+
+.snippet-copy { min-width: 0; overflow-wrap: anywhere; }
+.snippet-copy p { margin-top: 4px; white-space: pre-wrap; color: var(--text-secondary); }
+.snippet-actions { display: flex; flex-shrink: 0; flex-wrap: wrap; gap: 6px; }
+
 .workspace-footer {
   border-top: 1px solid var(--border);
   background: var(--bg-sidebar);
@@ -2573,6 +2688,8 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-height) + 
   .workspace { padding: 14px 12px 32px; }
   .card { padding: 14px; }
   .view-header h1 { font-size: 20px; }
+  .starter-guide-head { align-items: flex-start; }
+  .starter-guide-list { grid-template-columns: minmax(0, 1fr); gap: 7px; }
 
   input[type="text"],
   input[type="number"],
@@ -2602,6 +2719,11 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-height) + 
   .view-actions,
   .backup-reminder-actions { width: 100%; flex-wrap: wrap; }
   .backup-reminder-actions > .btn { flex: 1 1 140px; }
+  .topbar-right { gap: 5px; }
+  #print-view-btn { padding: 6px 7px; font-size: 11px; }
+  .snippet-row { flex-direction: column; }
+  .snippet-actions { width: 100%; }
+  .developer-actions { width: 100%; }
 
   .list-row,
   .daily-ledger-head,
@@ -2628,6 +2750,107 @@ html { scroll-behavior: smooth; scroll-padding-top: calc(var(--topbar-height) + 
     bottom: max(10px, env(safe-area-inset-bottom));
     left: 10px;
     max-width: none;
+  }
+}
+
+@media print {
+  @page { margin: 14mm; }
+
+  html,
+  body {
+    height: auto !important;
+    overflow: visible !important;
+    background: #fff !important;
+    background-image: none !important;
+    color: #111 !important;
+    font-size: 11pt;
+  }
+
+  .sidebar,
+  .topbar,
+  .workspace-footer,
+  .sidebar-backdrop,
+  .toast-container,
+  .no-print,
+  button,
+  .btn,
+  form,
+  input:not(textarea),
+  select,
+  .toolbar,
+  .tab-bar,
+  .view-actions,
+  .notes-sidebar,
+  .row-actions,
+  .ledger-point-actions {
+    display: none !important;
+  }
+
+  .app-shell,
+  .main-area,
+  .workspace,
+  .workspace-view {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    box-shadow: none !important;
+    animation: none !important;
+  }
+
+  .workspace-view[hidden],
+  dialog:not([open]) {
+    display: none !important;
+  }
+
+  .card,
+  .subcard,
+  .snippet-row,
+  .summary-bullets {
+    color: #111 !important;
+    background: #fff !important;
+    border-color: #bbb !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+  }
+
+  .muted,
+  .snippet-copy p {
+    color: #444 !important;
+  }
+
+  textarea {
+    color: #111 !important;
+    background: #fff !important;
+    border-color: #bbb !important;
+    resize: none;
+  }
+
+  body.print-summary-only .app-shell {
+    display: none !important;
+  }
+
+  body.print-summary-only dialog[open] {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    max-width: none !important;
+    max-height: none !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    color: #111 !important;
+    background: #fff !important;
+  }
+
+  body.print-summary-only .modal-card {
+    color: #111 !important;
+    background: #fff !important;
+    border: 0 !important;
+    box-shadow: none !important;
   }
 }
 
