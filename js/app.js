@@ -444,23 +444,60 @@
 
   function updateInstallButton() {
     const button = document.getElementById('settings-install-btn');
-    if (!button) return;
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches ||
       window.navigator.standalone === true;
-    button.hidden = !deferredInstallPrompt || isStandalone;
+    const userAgent = window.navigator.userAgent || '';
+    const isAppleTouchDevice = /iPhone|iPad|iPod/i.test(userAgent) ||
+      (window.navigator.platform === 'MacIntel' && window.navigator.maxTouchPoints > 1);
+    const isIOSSafari = isAppleTouchDevice &&
+      /Safari/i.test(userAgent) &&
+      !/CriOS|FxiOS|EdgiOS|OPiOS/i.test(userAgent);
+    if (button) button.hidden = !deferredInstallPrompt || isStandalone;
+
+    const banner = document.getElementById('install-banner');
+    if (!banner) return;
+    banner.hidden = isStandalone || (!deferredInstallPrompt && !isIOSSafari);
+    const installNow = document.getElementById('install-banner-now');
+    const iosHelp = document.getElementById('install-ios-help');
+    const iosGuide = document.getElementById('install-ios-guide');
+    if (installNow) installNow.hidden = !deferredInstallPrompt || isStandalone;
+    if (iosHelp) iosHelp.hidden = !isIOSSafari || isStandalone;
+    if (!isIOSSafari && iosGuide) iosGuide.hidden = true;
   }
 
   function initPwaControls() {
     const installButton = document.getElementById('settings-install-btn');
-    if (installButton) {
-      installButton.addEventListener('click', async () => {
-        if (!deferredInstallPrompt) return;
-        const promptEvent = deferredInstallPrompt;
-        deferredInstallPrompt = null;
+    const bannerInstallButton = document.getElementById('install-banner-now');
+    const banner = document.getElementById('install-banner');
+    const iosHelpButton = document.getElementById('install-ios-help');
+    const iosGuide = document.getElementById('install-ios-guide');
+    const dismissBannerButton = document.getElementById('install-banner-dismiss');
+    const promptInstall = async () => {
+      if (!deferredInstallPrompt) return;
+      const promptEvent = deferredInstallPrompt;
+      deferredInstallPrompt = null;
+      updateInstallButton();
+      try {
         await promptEvent.prompt();
         const result = await promptEvent.userChoice;
         if (result.outcome === 'accepted') toast(t('install_app'), 'success');
+      } catch (error) {
+        console.error('LifeDesk install prompt failed:', error);
+        toast(t('install_error'), 'error');
+      } finally {
         updateInstallButton();
+      }
+    };
+    if (installButton) installButton.addEventListener('click', promptInstall);
+    if (bannerInstallButton) bannerInstallButton.addEventListener('click', promptInstall);
+    if (iosHelpButton && iosGuide) {
+      iosHelpButton.addEventListener('click', () => {
+        iosGuide.hidden = !iosGuide.hidden;
+      });
+    }
+    if (dismissBannerButton && banner) {
+      dismissBannerButton.addEventListener('click', () => {
+        banner.hidden = true;
       });
     }
     updateInstallButton();

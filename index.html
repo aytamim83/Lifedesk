@@ -300,6 +300,19 @@
         </div>
       </header>
 
+      <section class="install-banner card" id="install-banner" role="region" aria-labelledby="install-banner-title" hidden>
+        <div class="install-banner-copy">
+          <strong id="install-banner-title" data-i18n="install_banner_title">Install LifeDesk as an App</strong>
+          <p class="muted" data-i18n="install_banner_sub">Keep your workspace close and ready to use offline.</p>
+          <p class="muted install-ios-guide" id="install-ios-guide" data-i18n="install_ios_guide" hidden>In Safari, tap Share, then choose “Add to Home Screen”.</p>
+        </div>
+        <div class="install-banner-actions">
+          <button type="button" class="btn btn-primary btn-sm" id="install-banner-now" data-i18n="install_now" hidden>Install Now</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="install-ios-help" data-i18n="install_ios_help" hidden>How to install</button>
+          <button type="button" class="btn btn-ghost btn-sm" id="install-banner-dismiss" data-i18n="dash_guide_dismiss">Dismiss</button>
+        </div>
+      </section>
+
       <!-- Main Workspace -->
       <main class="workspace" id="workspace">
 
@@ -401,6 +414,23 @@
               <div class="kpi-meta" id="dash-life-meta">0 journal entries</div>
             </article>
           </div>
+
+          <section class="card safe-spend-card dashboard-safe-spend" id="dash-safe-spend-card" aria-live="polite">
+            <div class="safe-spend-heading">
+              <div>
+                <span class="kpi-label" data-i18n="safe_spend_title">Safe-to-Spend Today</span>
+                <p class="muted" id="dash-safe-spend-helper"></p>
+              </div>
+              <strong class="safe-spend-status" id="dash-safe-spend-status"></strong>
+            </div>
+            <div class="safe-spend-values">
+              <strong class="mono" id="dash-safe-spend-value">৳0</strong>
+              <span class="muted" id="dash-safe-spend-limit"></span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="dash-safe-spend-track">
+              <div class="progress-fill is-success" id="dash-safe-spend-fill" style="width: 0%"></div>
+            </div>
+          </section>
 
           <!-- Focus, Habits, Nearest Countdown & Optional Prayer Overview Strip -->
           <div class="overview-strip">
@@ -718,6 +748,29 @@
             <div class="progress-track">
               <div class="progress-fill" id="exp-budget-fill" style="width: 0%"></div>
             </div>
+            <div class="safe-spend-settings">
+              <div>
+                <label for="expense-daily-limit" data-i18n="safe_spend_limit_label">Daily spending limit (optional)</label>
+                <p class="muted" data-i18n="safe_spend_auto_helper">Leave blank to calculate a daily target from your remaining monthly budget and days.</p>
+              </div>
+              <input type="number" id="expense-daily-limit" min="0" step="any" placeholder="Auto from monthly budget" data-i18n-placeholder="safe_spend_auto_placeholder" />
+            </div>
+            <div class="safe-spend-card expense-safe-spend" aria-live="polite">
+              <div class="safe-spend-heading">
+                <div>
+                  <strong data-i18n="safe_spend_title">Safe-to-Spend Today</strong>
+                  <p class="muted" id="exp-safe-spend-helper"></p>
+                </div>
+                <strong class="safe-spend-status" id="exp-safe-spend-status"></strong>
+              </div>
+              <div class="safe-spend-values">
+                <strong class="mono" id="exp-safe-spend-value">৳0</strong>
+                <span class="muted" id="exp-safe-spend-limit"></span>
+              </div>
+              <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="exp-safe-spend-track">
+                <div class="progress-fill is-success" id="exp-safe-spend-fill" style="width: 0%"></div>
+              </div>
+            </div>
           </div>
 
           <div class="split-layout">
@@ -788,6 +841,55 @@
               <ul class="item-list" id="expense-list"></ul>
             </div>
           </div>
+
+          <section class="card split-bill-card mt-md" aria-labelledby="split-bill-title">
+            <div class="section-head">
+              <div>
+                <h2 id="split-bill-title" data-i18n="split_title">Split a Bill</h2>
+                <p class="muted" data-i18n="split_helper">Add the bill and extra fees, then split it evenly or set custom shares.</p>
+              </div>
+            </div>
+            <div class="form-row-3 split-bill-amounts">
+              <div class="field">
+                <label for="split-total" data-i18n="split_total">Bill amount</label>
+                <input type="number" id="split-total" min="0" step="any" value="0" />
+              </div>
+              <div class="field">
+                <label for="split-extra" data-i18n="split_extra">Tip / extra fee</label>
+                <input type="number" id="split-extra" min="0" step="any" value="0" />
+              </div>
+              <div class="field">
+                <label for="split-count" data-i18n="split_people">Number of people</label>
+                <input type="number" id="split-count" min="1" max="30" step="1" value="2" />
+              </div>
+            </div>
+            <div class="split-participant-heading">
+              <strong data-i18n="split_participants">Participants and shares</strong>
+              <button type="button" class="btn btn-secondary btn-sm" id="split-add-person" data-i18n="split_add_person">Add person</button>
+            </div>
+            <div class="split-person-labels" aria-hidden="true">
+              <span data-i18n="split_person_name">Name</span>
+              <span data-i18n="split_custom_share">Custom share</span>
+              <span></span>
+            </div>
+            <div class="split-participants" id="split-participants"></div>
+            <div class="form-row-2 split-selectors">
+              <div class="field">
+                <label for="split-paid-by" data-i18n="split_paid_by">Paid by</label>
+                <select id="split-paid-by"></select>
+              </div>
+              <div class="field">
+                <label for="split-self" data-i18n="split_my_share">My share belongs to</label>
+                <select id="split-self"></select>
+              </div>
+            </div>
+            <p class="muted helper-line" id="split-bill-error" role="status"></p>
+            <div class="split-result" id="split-result" aria-live="polite"></div>
+            <div class="form-actions mt-sm">
+              <button type="button" class="btn btn-secondary" id="split-copy-summary" data-i18n="split_copy">Copy Split Summary</button>
+              <button type="button" class="btn btn-primary" id="split-log-share" data-i18n="split_log_share">Log My Share to Expenses</button>
+            </div>
+          </section>
 
           <!-- Past / Previous Month Summary Inspector -->
           <section class="card mt-md" id="exp-past-summary-section">
