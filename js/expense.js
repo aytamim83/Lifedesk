@@ -13,6 +13,8 @@
   let ledgerViewMode = 'daily'; // 'daily' | 'flat'
   let activeModalMonthStr = '';
   let activeModalIsAuto = false;
+  let splitPeople = [];
+  let splitSummaryText = '';
 
   function t(key) {
     return LifeDesk.I18n ? LifeDesk.I18n.t(key) : key;
@@ -39,6 +41,7 @@
     dom.budgetFill = document.getElementById('exp-budget-fill');
     dom.budgetForm = document.getElementById('expense-budget-form');
     dom.budgetInput = document.getElementById('expense-budget-input');
+    dom.dailyLimitInput = document.getElementById('expense-daily-limit');
 
     dom.form = document.getElementById('expense-form');
     dom.title = document.getElementById('exp-title');
@@ -92,6 +95,8 @@
     dom.modalDismissBtn = document.getElementById('monthly-summary-dismiss-btn');
     dom.modalCloseBtn = document.getElementById('monthly-summary-close-btn');
 
+    initSplitBill();
+
     if (!dom.form) return;
 
     dom.date.value = Storage.todayISO();
@@ -123,6 +128,27 @@
       render();
       LifeDesk.toast('Monthly budget updated.', 'success');
     });
+
+    if (dom.dailyLimitInput) {
+      dom.dailyLimitInput.addEventListener('change', () => {
+        const rawValue = dom.dailyLimitInput.value.trim();
+        const state = Storage.getState();
+        if (!rawValue) {
+          state.settings.dailySpendingLimit = null;
+        } else {
+          const value = Number(rawValue);
+          if (!Number.isFinite(value) || value < 0) {
+            LifeDesk.toast(t('safe_spend_invalid_limit'), 'warning');
+            dom.dailyLimitInput.value = state.settings.dailySpendingLimit ?? '';
+            return;
+          }
+          state.settings.dailySpendingLimit = value;
+        }
+        Storage.save();
+        render();
+        LifeDesk.toast(t('safe_spend_limit_saved'), 'success');
+      });
+    }
 
     dom.form.addEventListener('submit', handleAddTransaction);
     dom.filterSearch.addEventListener('input', renderList);
@@ -202,6 +228,245 @@
     }
 
     render();
+  }
+
+  function initSplitBill() {
+    dom.splitTotal = document.getElementById('split-total');
+    dom.splitExtra = document.getElementById('split-extra');
+    dom.splitCount = document.getElementById('split-count');
+    dom.splitParticipants = document.getElementById('split-participants');
+    dom.splitAddPerson = document.getElementById('split-add-person');
+    dom.splitPaidBy = document.getElementById('split-paid-by');
+    dom.splitSelf = document.getElementById('split-self');
+    dom.splitError = document.getElementById('split-bill-error');
+    dom.splitResult = document.getElementById('split-result');
+    dom.splitCopy = document.getElementById('split-copy-summary');
+    dom.splitLogShare = document.getElementById('split-log-share');
+    if (!dom.splitParticipants) return;
+
+    splitPeople = [
+      { name: t('split_person_default').replace('{n}', '1'), share: '' },
+      { name: t('split_person_default').replace('{n}', '2'), share: '' }
+    ];
+    renderSplitParticipantRows();
+
+    [dom.splitTotal, dom.splitExtra].forEach((input) => {
+      input.addEventListener('input', renderSplitBill);
+    });
+    dom.splitCount.addEventListener('change', () => {
+      resizeSplitPeople(Number(dom.splitCount.value));
+      renderSplitParticipantRows();
+      renderSplitBill();
+    });
+    dom.splitAddPerson.addEventListener('click', () => {
+      if (splitPeople.length >= 30) return;
+      splitPeople.push({ name: t('split_person_default').replace('{n}', String(splitPeople.length + 1)), share: '' });
+      dom.splitCount.value = String(splitPeople.length);
+      renderSplitParticipantRows();
+      renderSplitBill();
+    });
+    dom.splitParticipants.addEventListener('input', (event) => {
+      const row = event.target.closest('[data-split-person]');
+      if (!row) return;
+      const index = Number(row.dataset.splitPerson);
+      if (event.target.matches('[data-split-name]')) {
+        splitPeople[index].name = event.target.value;
+        updateSplitSelectors();
+      } else if (event.target.matches('[data-split-share]')) {
+        splitPeople[index].share = event.target.value;
+      }
+      renderSplitBill();
+    });
+    dom.splitParticipants.addEventListener('click', (event) => {
+      const removeButton = event.target.closest('[data-split-remove]');
+      if (!removeButton || splitPeople.length <= 1) return;
+      splitPeople.splice(Number(removeButton.dataset.splitRemove), 1);
+      dom.splitCount.value = String(splitPeople.length);
+      renderSplitParticipantRows();
+      renderSplitBill();
+    });
+    [dom.splitPaidBy, dom.splitSelf].forEach((select) => {
+      select.addEventListener('change', renderSplitBill);
+    });
+    dom.splitCopy.addEventListener('click', () => {
+      if (!splitSummaryText) {
+        LifeDesk.toast(t('split_invalid_total'), 'warning');
+        return;
+      }
+      if (LifeDesk.TextSecurity && typeof LifeDesk.TextSecurity.copyText === 'function') {
+        LifeDesk.TextSecurity.copyText(splitSummaryText, t('split_copied'));
+      }
+    });
+    dom.splitLogShare.addEventListener('click', logSplitShare);
+  }
+
+  function resizeSplitPeople(requestedCount) {
+    const count = Number.isFinite(requestedCount)
+      ? Math.min(30, Math.max(1, Math.floor(requestedCount)))
+      : splitPeople.length;
+    while (splitPeople.length < count) {
+      splitPeople.push({
+        name: t('split_person_default').replace('{n}', String(splitPeople.length + 1)),
+        share: ''
+      });
+    }
+    splitPeople.length = count;
+    dom.splitCount.value = String(count);
+  }
+
+  function renderSplitParticipantRows() {
+    dom.splitParticipants.innerHTML = splitPeople.map((person, index) => `
+      <div class="split-person-row" data-split-person="${index}">
+        <input type="text" maxlength="60" data-split-name value="${Storage.escapeHtml(person.name)}" aria-label="${Storage.escapeHtml(t('split_person_name'))} ${index + 1}" />
+        <input type="number" min="0" step="any" data-split-share value="${Storage.escapeHtml(person.share)}" placeholder="${Storage.escapeHtml(t('split_share_auto'))}" aria-label="${Storage.escapeHtml(t('split_custom_share'))} ${index + 1}" />
+        <button type="button" class="btn btn-ghost btn-sm" data-split-remove="${index}" aria-label="${Storage.escapeHtml(t('split_remove_person'))}" ${splitPeople.length === 1 ? 'disabled' : ''}>×</button>
+      </div>
+    `).join('');
+    updateSplitSelectors();
+  }
+
+  function updateSplitSelectors() {
+    [dom.splitPaidBy, dom.splitSelf].forEach((select) => {
+      const previous = select.value;
+      select.innerHTML = splitPeople.map((person, index) =>
+        `<option value="${index}">${Storage.escapeHtml(person.name.trim() || t('split_person_default').replace('{n}', String(index + 1)))}</option>`
+      ).join('');
+      select.value = splitPeople[Number(previous)] ? previous : '0';
+    });
+  }
+
+  function renderSplitBill() {
+    if (!dom.splitResult || !dom.splitTotal) return;
+    splitSummaryText = '';
+    dom.splitError.textContent = '';
+    const baseTotal = Number(dom.splitTotal.value);
+    const extra = Number(dom.splitExtra.value) || 0;
+    if (!Number.isFinite(baseTotal) || baseTotal <= 0 || !Number.isFinite(extra) || extra < 0) {
+      dom.splitError.textContent = t('split_enter_total');
+      dom.splitResult.innerHTML = '';
+      return;
+    }
+
+    const totalCents = Math.round((baseTotal + extra) * 100);
+    const customShares = splitPeople.map((person) => {
+      if (!person.share.trim()) return null;
+      const amount = Number(person.share);
+      return Number.isFinite(amount) && amount >= 0 ? Math.round(amount * 100) : NaN;
+    });
+    if (customShares.some((amount) => Number.isNaN(amount))) {
+      dom.splitError.textContent = t('split_invalid_share');
+      dom.splitResult.innerHTML = '';
+      return;
+    }
+    const customTotal = customShares.reduce((sum, amount) => sum + (amount === null ? 0 : amount), 0);
+    const equalIndexes = customShares.reduce((indexes, amount, index) => {
+      if (amount === null) indexes.push(index);
+      return indexes;
+    }, []);
+    const remaining = totalCents - customTotal;
+    if (remaining < 0 || (!equalIndexes.length && remaining !== 0)) {
+      dom.splitError.textContent = t('split_shares_must_match');
+      dom.splitResult.innerHTML = '';
+      return;
+    }
+
+    const shares = customShares.map((amount) => amount === null ? 0 : amount);
+    if (equalIndexes.length) {
+      const baseShare = Math.floor(remaining / equalIndexes.length);
+      let centsLeft = remaining - (baseShare * equalIndexes.length);
+      equalIndexes.forEach((index) => {
+        shares[index] = baseShare + (centsLeft > 0 ? 1 : 0);
+        centsLeft -= centsLeft > 0 ? 1 : 0;
+      });
+    }
+    const paidByIndex = Number(dom.splitPaidBy.value) || 0;
+    const selfIndex = Number(dom.splitSelf.value) || 0;
+    const payerName = splitPeople[paidByIndex].name.trim() || t('split_person_default').replace('{n}', String(paidByIndex + 1));
+    const lines = splitPeople.map((person, index) => {
+      const name = person.name.trim() || t('split_person_default').replace('{n}', String(index + 1));
+      const balance = (index === paidByIndex ? totalCents : 0) - shares[index];
+      return { index, name, share: shares[index], balance };
+    });
+    const settlements = lines.filter((line) => line.balance < 0).map((line) =>
+      `${line.name} ${t('split_owes')} ${payerName} ${Storage.formatCurrency(Math.abs(line.balance) / 100)}`
+    );
+    const settlementText = settlements.length ? settlements.join('\n') : t('split_settled');
+    splitSummaryText = [
+      t('split_summary_title'),
+      `${t('split_total_label')}: ${Storage.formatCurrency(totalCents / 100)}`,
+      ...lines.map((line) => `${line.name}: ${Storage.formatCurrency(line.share / 100)}`),
+      `${t('split_paid_by')}: ${payerName}`,
+      ...settlements
+    ].join('\n');
+    dom.splitResult.innerHTML = `
+      <div class="split-total-result">
+        <span>${Storage.escapeHtml(t('split_total_with_extra'))}</span>
+        <strong class="mono">${Storage.formatCurrency(totalCents / 100)}</strong>
+      </div>
+      <ul class="split-share-list">
+        ${lines.map((line) => `
+          <li><span>${Storage.escapeHtml(line.name)}</span><strong class="mono">${Storage.formatCurrency(line.share / 100)}</strong></li>
+        `).join('')}
+      </ul>
+      <div class="split-settlement">
+        <strong>${Storage.escapeHtml(t('split_who_owes'))}</strong>
+        <p>${Storage.escapeHtml(settlementText).replace(/\n/g, '<br>')}</p>
+      </div>
+      <p class="muted">${Storage.escapeHtml(t('split_my_share_label'))}: ${Storage.formatCurrency(shares[selfIndex] / 100)}</p>
+    `;
+  }
+
+  function logSplitShare() {
+    if (!splitSummaryText) {
+      LifeDesk.toast(t('split_invalid_total'), 'warning');
+      return;
+    }
+    const calculation = getSplitShares();
+    if (!calculation) return;
+    const selfIndex = Number(dom.splitSelf.value) || 0;
+    const amount = calculation[selfIndex] / 100;
+    if (amount <= 0) {
+      LifeDesk.toast(t('split_zero_share'), 'warning');
+      return;
+    }
+    const name = splitPeople[selfIndex].name.trim() || t('split_person_default').replace('{n}', String(selfIndex + 1));
+    const state = Storage.getState();
+    state.expenses.transactions.unshift({
+      id: Storage.uid('exp'),
+      type: 'expense',
+      title: `${t('split_expense_title')} — ${name}`,
+      amount,
+      category: 'Other',
+      date: Storage.todayISO(),
+      createdAt: new Date().toISOString()
+    });
+    Storage.logActivity('Expenses', `Logged split bill share for ${name} (${Storage.formatCurrency(amount)})`);
+    Storage.save();
+    render();
+    LifeDesk.toast(t('split_share_logged'), 'success');
+  }
+
+  function getSplitShares() {
+    const baseTotal = Number(dom.splitTotal.value);
+    const extra = Number(dom.splitExtra.value) || 0;
+    if (!Number.isFinite(baseTotal) || baseTotal <= 0) return null;
+    const totalCents = Math.round((baseTotal + extra) * 100);
+    const shares = splitPeople.map((person) => person.share.trim() ? Math.round(Number(person.share) * 100) : null);
+    const customTotal = shares.reduce((sum, amount) => sum + (amount === null ? 0 : amount), 0);
+    const equalIndexes = shares.reduce((indexes, amount, index) => {
+      if (amount === null) indexes.push(index);
+      return indexes;
+    }, []);
+    const remaining = totalCents - customTotal;
+    if (remaining < 0 || (!equalIndexes.length && remaining !== 0)) return null;
+    const equal = Math.floor(remaining / Math.max(1, equalIndexes.length));
+    let remainder = remaining - (equal * equalIndexes.length);
+    return shares.map((amount) => amount === null ? 0 : amount).map((amount, index) => {
+      if (!equalIndexes.includes(index)) return amount;
+      const splitAmount = equal + (remainder > 0 ? 1 : 0);
+      if (remainder > 0) remainder -= 1;
+      return splitAmount;
+    });
   }
 
   function handleDebtSubmit(e) {
@@ -694,6 +959,74 @@
     }
   }
 
+  function getSafeSpendSnapshot() {
+      const state = Storage.getState();
+      const today = Storage.todayISO();
+      const currentMonth = today.slice(0, 7);
+      const monthlyBudget = Number(state.settings.monthlyBudget) || 0;
+      const spentBeforeToday = state.expenses.transactions.reduce((total, transaction) => {
+        if (
+          transaction.type !== 'income' &&
+          (transaction.date || '').slice(0, 7) === currentMonth &&
+          transaction.date < today
+        ) {
+          return total + (Number(transaction.amount) || 0);
+        }
+        return total;
+      }, 0);
+      const monthLength = new Date(Number(today.slice(0, 4)), Number(today.slice(5, 7)), 0).getDate();
+      const daysRemaining = Math.max(1, monthLength - Number(today.slice(8, 10)) + 1);
+      const storedLimit = state.settings.dailySpendingLimit;
+      const manualLimit = typeof storedLimit === 'number' && Number.isFinite(storedLimit) && storedLimit >= 0;
+      const target = manualLimit
+        ? storedLimit
+        : Math.max(0, monthlyBudget - spentBeforeToday) / daysRemaining;
+      const spent = state.expenses.transactions.reduce((total, transaction) => {
+        if (transaction.type !== 'income' && transaction.date === today) {
+          return total + (Number(transaction.amount) || 0);
+        }
+        return total;
+      }, 0);
+      return { target, spent, manualLimit };
+  }
+
+  function renderSafeSpend() {
+      const { target, spent, manualLimit } = getSafeSpendSnapshot();
+      const state = Storage.getState();
+      const remaining = Math.max(0, target - spent);
+      const ratio = target > 0 ? spent / target : (spent > 0 ? 1 : 0);
+      const status = spent > target ? 'danger' : (ratio >= 0.8 ? 'warning' : 'success');
+      const statusText = t(`safe_spend_status_${status}`);
+      const helperText = t(`safe_spend_helper_${status}`);
+      const limitText = `${Storage.formatCurrency(spent, state.settings.currency)} ${t('safe_spend_of')} ${Storage.formatCurrency(target, state.settings.currency)}${manualLimit ? '' : ` · ${t('safe_spend_auto')}`}`;
+      const progress = Math.min(100, Math.round(ratio * 100));
+
+      ['dash-safe-spend', 'exp-safe-spend'].forEach((idPrefix) => {
+        const value = document.getElementById(`${idPrefix}-value`);
+        const limit = document.getElementById(`${idPrefix}-limit`);
+        const helper = document.getElementById(`${idPrefix}-helper`);
+        const badge = document.getElementById(`${idPrefix}-status`);
+        const track = document.getElementById(`${idPrefix}-track`);
+        const fill = document.getElementById(`${idPrefix}-fill`);
+        if (!value || !limit || !helper || !badge || !track || !fill) return;
+        value.textContent = Storage.formatCurrency(remaining, state.settings.currency);
+        limit.textContent = limitText;
+        helper.textContent = helperText;
+        badge.textContent = statusText;
+        badge.classList.remove('is-success', 'is-warning', 'is-danger');
+        badge.classList.add(`is-${status}`);
+        fill.classList.remove('is-success', 'is-warning', 'is-danger');
+        fill.classList.add(`is-${status}`);
+        fill.style.width = `${progress}%`;
+        track.setAttribute('aria-valuenow', String(progress));
+        track.setAttribute('aria-valuetext', `${progress}%`);
+      });
+
+      if (dom.dailyLimitInput && document.activeElement !== dom.dailyLimitInput) {
+        dom.dailyLimitInput.value = manualLimit ? String(target) : '';
+      }
+  }
+
   function renderDailyLedger(filtered) {
     const groups = new Map();
     filtered.forEach((tx) => {
@@ -941,6 +1274,8 @@
   function render() {
     if (!dom.list) return;
     renderSummary();
+    renderSafeSpend();
+    renderSplitBill();
     renderList();
     renderPastMonthSummary();
     renderFinanceExtras();

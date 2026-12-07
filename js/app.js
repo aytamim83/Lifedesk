@@ -134,6 +134,10 @@
     const { theme, accent, sidebarCollapsed } = Storage.getState().settings;
     document.documentElement.setAttribute('data-theme', theme);
     document.documentElement.setAttribute('data-accent', accent);
+    const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+    if (themeColorMeta) {
+      themeColorMeta.setAttribute('content', theme === 'dark' ? '#0B0F19' : '#FAFAFA');
+    }
     if (dom.shell) {
       dom.shell.classList.toggle('sidebar-collapsed', Boolean(sidebarCollapsed));
     }
@@ -981,6 +985,10 @@
     const showingLangPrompt = initStartupLanguagePrompt();
     if (!showingLangPrompt && LifeDesk.Expense) {
       LifeDesk.Expense.checkFirstOfMonthSummary();
+    }
+    if (window.LifeDeskSplash) {
+      window.LifeDeskSplash.activate();
+      window.LifeDeskSplash.ready();
     }
   }
 

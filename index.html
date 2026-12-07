@@ -5,7 +5,60 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LifeDesk — Personal Productivity Workspace</title>
-  <meta name="theme-color" content="#0d1117" />
+  <meta name="theme-color" content="#0B0F19" />
+  <script>
+    (function () {
+      const isStandalone =
+        (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
+        window.navigator.standalone === true;
+      if (!isStandalone) return;
+
+      try {
+        if (window.sessionStorage.getItem('lifedesk-launch-splash-shown')) return;
+        window.sessionStorage.setItem('lifedesk-launch-splash-shown', '1');
+      } catch (error) {
+        console.warn('LifeDesk launch splash could not access session storage:', error);
+        return;
+      }
+
+      const startedAt = Date.now();
+      let dismissed = false;
+      let readyRequested = false;
+      let readyTimer = null;
+      let hideTimer = null;
+
+      function dismiss() {
+        if (dismissed) return;
+        dismissed = true;
+        window.clearTimeout(readyTimer);
+        window.clearTimeout(hideTimer);
+        document.documentElement.classList.add('launch-splash-leaving');
+        window.setTimeout(function () {
+          const splash = document.getElementById('launch-splash');
+          if (splash && splash.open) splash.close();
+          document.documentElement.classList.remove('launch-splash-active', 'launch-splash-leaving');
+        }, 250);
+      }
+
+      document.documentElement.classList.add('launch-splash-active');
+      window.LifeDeskSplash = {
+        skip: dismiss,
+        activate: function () {
+          if (dismissed) return;
+          const splash = document.getElementById('launch-splash');
+          if (!splash || typeof splash.showModal !== 'function') return;
+          if (splash.open) splash.close();
+          splash.showModal();
+        },
+        ready: function () {
+          if (dismissed || readyRequested) return;
+          readyRequested = true;
+          readyTimer = window.setTimeout(dismiss, Math.max(0, 900 - (Date.now() - startedAt)));
+        }
+      };
+      hideTimer = window.setTimeout(dismiss, 1800);
+    })();
+  </script>
   <meta name="description"
     content="LifeDesk is an all-in-one personal productivity workspace with tasks, notes, an expense and debt ledger, recurring bill checklist, smart calculators, shopping list, daily journal, text & security tools, and client-side image tools." />
   <link rel="manifest" href="manifest.json" />
@@ -33,6 +86,22 @@
 </head>
 
 <body>
+  <dialog class="launch-splash" id="launch-splash" aria-label="LifeDesk loading">
+    <button type="button" class="launch-splash-skip" id="launch-splash-skip">Skip</button>
+    <div class="launch-splash-brand">
+      <img src="assets/lifedesk-icon.svg" alt="" width="76" height="76" />
+      <h1>LifeDesk</h1>
+      <p lang="bn">দৈনন্দিন কাজের বন্ধু</p>
+    </div>
+    <p class="launch-splash-credit">Designed by Mohammad Tamim</p>
+  </dialog>
+  <script>
+    if (window.LifeDeskSplash) {
+      document.getElementById('launch-splash-skip').addEventListener('click', window.LifeDeskSplash.skip);
+      window.LifeDeskSplash.activate();
+    }
+  </script>
+
   <div class="app-shell" id="app-shell">
     <!-- Mobile Sidebar Backdrop -->
     <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>

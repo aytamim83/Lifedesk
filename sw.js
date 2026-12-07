@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'lifedesk-shell-v4';
+const CACHE_NAME = 'lifedesk-shell-v5';
 const RUNTIME_CACHE = 'lifedesk-runtime-v1';
 const SHELL_FILES = [
   './index.html',

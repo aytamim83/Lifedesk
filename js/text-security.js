@@ -191,24 +191,24 @@
       const entropy = Math.round(length * Math.log2(Math.max(poolSize, 2)));
       let label = 'Weak';
       let pct = 25;
-      let color = '#ef4444';
+      let color = 'var(--danger)';
 
       if (entropy >= 95) {
         label = `Very Strong (${entropy} bits)`;
         pct = 100;
-        color = '#10b981';
+        color = 'var(--success)';
       } else if (entropy >= 70) {
         label = `Strong (${entropy} bits)`;
         pct = 80;
-        color = '#22c55e';
+        color = 'var(--success)';
       } else if (entropy >= 50) {
         label = `Good (${entropy} bits)`;
         pct = 55;
-        color = '#f59e0b';
+        color = 'var(--warning)';
       } else {
         label = `Weak (${entropy} bits)`;
         pct = 28;
-        color = '#ef4444';
+        color = 'var(--danger)';
       }
 
       strengthFill.style.width = `${pct}%`;

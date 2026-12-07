@@ -24,6 +24,7 @@
         accent: 'indigo',
         currency: 'BDT',
         monthlyBudget: 25000,
+        dailySpendingLimit: null,
         sidebarCollapsed: false,
         language: 'en',
         languageChosen: false
@@ -85,6 +86,12 @@
       typeof settings.monthlyBudget === 'number' && settings.monthlyBudget >= 0
         ? settings.monthlyBudget
         : 25000;
+    base.settings.dailySpendingLimit =
+      typeof settings.dailySpendingLimit === 'number' &&
+        Number.isFinite(settings.dailySpendingLimit) &&
+        settings.dailySpendingLimit >= 0
+        ? settings.dailySpendingLimit
+        : null;
     base.settings.sidebarCollapsed = Boolean(settings.sidebarCollapsed);
     base.settings.language = settings.language === 'bn' ? 'bn' : 'en';
     base.settings.languageChosen = Boolean(settings.languageChosen);
@@ -195,6 +202,7 @@
   function getDataSignature() {
     return JSON.stringify({
       monthlyBudget: state.settings.monthlyBudget,
+      dailySpendingLimit: state.settings.dailySpendingLimit,
       currency: state.settings.currency,
       tasks: state.tasks,
       notes: state.notes,
