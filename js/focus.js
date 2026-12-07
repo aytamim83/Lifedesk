@@ -227,6 +227,7 @@
     dom.pomCustomWrap = document.getElementById('pom-custom-wrap');
     dom.pomCustomInput = document.getElementById('pom-custom-minutes');
     dom.pomCustomApply = document.getElementById('pom-custom-apply');
+    dom.pomClockStage = document.getElementById('pom-clock-stage');
     dom.pomDisplay = document.getElementById('pom-time-display');
     dom.pomModeLabel = document.getElementById('pom-mode-label');
     dom.pomProgressFill = document.getElementById('pom-progress-fill');
@@ -590,6 +591,9 @@
     dom.pomStartBtn.disabled = pomRuntime.running;
     dom.pomPauseBtn.disabled = !pomRuntime.running;
     dom.pomTodayCount.textContent = String(Storage.getState().focus.pomodoro.completedToday);
+    if (dom.pomClockStage) {
+      dom.pomClockStage.classList.toggle('is-running', pomRuntime.running);
+    }
   }
 
   /* ========================================================================

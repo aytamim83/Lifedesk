@@ -916,9 +916,9 @@
       }
     });
 
-    // Keyboard accessibility for KPI cards acting as buttons
+    // Keyboard accessibility for interactive Dashboard cards acting as buttons
     document.addEventListener('keydown', (e) => {
-      const card = e.target.closest('.kpi-card[data-nav]');
+      const card = e.target.closest('.kpi-card[data-nav], .focus-overview-card[data-nav]');
       if (card && (e.key === 'Enter' || e.key === ' ')) {
         e.preventDefault();
         navigateTo(card.dataset.nav);

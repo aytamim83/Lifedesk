@@ -1129,7 +1129,7 @@
             </div>
             <div class="row-actions">
               <span class="amount-cell ${colorClass}">${sign}${Storage.formatCurrency(tx.amount)}</span>
-              <button type="button" class="btn btn-danger-ghost btn-sm" data-exp-delete="${Storage.escapeHtml(tx.id)}">Delete</button>
+              <button type="button" class="btn btn-danger-ghost btn-sm" data-exp-delete="${Storage.escapeHtml(tx.id)}">${Storage.escapeHtml(t('common_delete'))}</button>
             </div>
           </li>
         `;

@@ -505,9 +505,18 @@
           <div class="overview-strip">
             <article class="card prayer-overview-card" id="dash-prayer-card" hidden>
               <div class="section-head">
-                <div>
-                  <span class="qt-badge">Prayer Countdown</span>
-                  <h2 id="dash-prayer-next-name">Fajr</h2>
+                <div class="sector-title-row">
+                  <span class="sector-icon-badge sector-icon-prayer" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                      <rect x="4" y="5" width="16" height="15" rx="2" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.8" />
+                      <path class="kaaba-gold-band" d="M4 9.5h16" stroke="#fbbf24" stroke-width="2.2" />
+                      <rect x="10.2" y="13" width="3.6" height="7" rx="0.8" fill="#fbbf24" fill-opacity="0.85" />
+                    </svg>
+                  </span>
+                  <div>
+                    <span class="qt-badge">Prayer Countdown</span>
+                    <h2 id="dash-prayer-next-name">Fajr</h2>
+                  </div>
                 </div>
                 <span class="badge mono" id="dash-prayer-location">Dhaka, BD</span>
               </div>
@@ -619,9 +628,17 @@
         <!-- ==================== 2. TASK MANAGER ==================== -->
         <section class="workspace-view" id="view-tasks" data-view="tasks" hidden>
           <div class="view-header">
-            <div>
-              <h1>Task Manager</h1>
-              <p class="muted">Organize tasks with priorities, categories, deadlines, and progress tracking.</p>
+            <div class="sector-title-row">
+              <span class="sector-icon-badge sector-icon-tasks" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="16" rx="3" />
+                  <path class="task-check-stroke" d="M8 12l2.8 2.8L16.5 9" />
+                </svg>
+              </span>
+              <div>
+                <h1 data-i18n="view_tasks_title">Task Manager</h1>
+                <p class="muted" data-i18n="view_tasks_sub">Organize tasks with priorities, categories, deadlines, and progress tracking.</p>
+              </div>
             </div>
             <div class="view-actions">
               <button type="button" class="btn btn-secondary btn-sm" id="tasks-clear-completed-btn">Clear
@@ -710,9 +727,18 @@
         <!-- ==================== 3. NOTES MANAGER ==================== -->
         <section class="workspace-view" id="view-notes" data-view="notes" hidden>
           <div class="view-header">
-            <div>
-              <h1>Notes Manager</h1>
-              <p class="muted">Create, pin, color-tag, and search notes with instant auto-save.</p>
+            <div class="sector-title-row">
+              <span class="sector-icon-badge sector-icon-notes" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                  <polyline points="14 2 14 8 20 8" />
+                  <path class="pen-nib" d="M9.5 14.5l4-4 1.5 1.5-4 4H9.5z" />
+                </svg>
+              </span>
+              <div>
+                <h1 data-i18n="view_notes_title">Notes Manager</h1>
+                <p class="muted" data-i18n="view_notes_sub">Create, pin, color-tag, and search notes with instant auto-save.</p>
+              </div>
             </div>
             <div class="view-actions">
               <button type="button" class="btn btn-primary" id="notes-new-btn">+ New Note</button>
@@ -772,9 +798,18 @@
         <!-- ==================== 4. EXPENSE TRACKER & DAILY LEDGER ==================== -->
         <section class="workspace-view" id="view-expense" data-view="expense" hidden>
           <div class="view-header">
-            <div>
-              <h1 data-i18n="view_expense_title">Expenses &amp; Daily Ledger</h1>
-              <p class="muted" data-i18n="view_expense_sub">Track date-wise income &amp; expense points, monthly budget, and past month summaries.</p>
+            <div class="sector-title-row">
+              <span class="sector-icon-badge sector-icon-expense" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2.5" y="6" width="19" height="13" rx="2.5" />
+                  <path d="M2.5 10.5h19" />
+                  <circle class="coin-bob" cx="16.5" cy="14.5" r="2.2" fill="currentColor" fill-opacity="0.25" />
+                </svg>
+              </span>
+              <div>
+                <h1 data-i18n="view_expense_title">Expenses &amp; Daily Ledger</h1>
+                <p class="muted" data-i18n="view_expense_sub">Track date-wise income &amp; expense points, monthly budget, and past month summaries.</p>
+              </div>
             </div>
             <div class="view-actions expense-controls">
               <label class="inline-label" for="expense-currency-select" data-i18n="exp_currency">Currency</label>
@@ -1093,10 +1128,23 @@
         <!-- ==================== 5. SMART CALCULATORS ==================== -->
         <section class="workspace-view" id="view-calculators" data-view="calculators" hidden>
           <div class="view-header">
-            <div>
-              <h1>Smart Calculators</h1>
-              <p class="muted">Everyday precision calculators for age, percentages, BMI, date differences, and loan
-                EMIs.</p>
+            <div class="sector-title-row">
+              <span class="sector-icon-badge sector-icon-calc" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="2.5" width="16" height="19" rx="2.5" />
+                  <line x1="8" y1="7" x2="16" y2="7" />
+                  <circle class="calc-key-1" cx="8.5" cy="11.5" r="1" fill="currentColor" />
+                  <circle class="calc-key-2" cx="12" cy="11.5" r="1" fill="currentColor" />
+                  <circle class="calc-key-3" cx="15.5" cy="11.5" r="1" fill="currentColor" />
+                  <circle class="calc-key-2" cx="8.5" cy="15.5" r="1" fill="currentColor" />
+                  <circle class="calc-key-3" cx="12" cy="15.5" r="1" fill="currentColor" />
+                  <circle class="calc-key-1" cx="15.5" cy="15.5" r="1" fill="currentColor" />
+                </svg>
+              </span>
+              <div>
+                <h1 data-i18n="view_calculators_title">Smart Calculators</h1>
+                <p class="muted" data-i18n="view_calculators_sub">Everyday precision calculators for age, percentages, BMI, date differences, and loan EMIs.</p>
+              </div>
             </div>
           </div>
 
@@ -1286,9 +1334,18 @@
         <!-- ==================== 6. SHOPPING LIST ==================== -->
         <section class="workspace-view" id="view-shopping" data-view="shopping" hidden>
           <div class="view-header">
-            <div>
-              <h1>Shopping List</h1>
-              <p class="muted">Plan purchases, compare estimated vs purchased costs, and archive shopping trips.</p>
+            <div class="sector-title-row">
+              <span class="sector-icon-badge sector-icon-shopping" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="9" cy="20" r="1.4" />
+                  <circle cx="18.5" cy="20" r="1.4" />
+                  <path class="cart-glide" d="M2 3h3l2.4 11.5a1.8 1.8 0 0 0 1.8 1.4h8.8a1.8 1.8 0 0 0 1.7-1.4L21.5 7H6.2" />
+                </svg>
+              </span>
+              <div>
+                <h1 data-i18n="view_shopping_title">Shopping List</h1>
+                <p class="muted" data-i18n="view_shopping_sub">Plan purchases, compare estimated vs purchased costs, and archive shopping trips.</p>
+              </div>
             </div>
             <div class="view-actions">
               <button type="button" class="btn btn-secondary btn-sm" id="shopping-archive-btn">Archive
@@ -1373,9 +1430,18 @@
         <!-- ==================== 7. DAILY JOURNAL ==================== -->
         <section class="workspace-view" id="view-journal" data-view="journal" hidden>
           <div class="view-header">
-            <div>
-              <h1>Daily Journal</h1>
-              <p class="muted">Capture daily reflections, track moods, and search past entries.</p>
+            <div class="sector-title-row">
+              <span class="sector-icon-badge sector-icon-journal" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v18H6.5A2.5 2.5 0 0 1 4 17.5z" />
+                  <path d="M4 17.5A2.5 2.5 0 0 1 6.5 15H20" />
+                  <path class="pen-nib" d="M9 7.5h6M9 10.5h4" />
+                </svg>
+              </span>
+              <div>
+                <h1 data-i18n="view_journal_title">Daily Journal</h1>
+                <p class="muted" data-i18n="view_journal_sub">Capture daily reflections, track moods, and search past entries.</p>
+              </div>
             </div>
           </div>
 
@@ -1445,9 +1511,17 @@
         <!-- ==================== 7B. FOCUS & HABITS ==================== -->
         <section class="workspace-view" id="view-focus" data-view="focus" hidden>
           <div class="view-header">
-            <div>
-              <h1 data-i18n="view_focus_title">Focus &amp; Habits</h1>
-              <p class="muted" data-i18n="view_focus_sub">Focus for 25 minutes, then use a short or long break; check in each day to build a streak.</p>
+            <div class="sector-title-row">
+              <span class="sector-icon-badge sector-icon-focus" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <polyline points="12 7 12 12 15.5 14" />
+                </svg>
+              </span>
+              <div>
+                <h1 data-i18n="view_focus_title">Focus &amp; Habits</h1>
+                <p class="muted" data-i18n="view_focus_sub">Focus for 25 minutes, then use a short or long break; check in each day to build a streak.</p>
+              </div>
             </div>
           </div>
 
@@ -1455,7 +1529,16 @@
           <div class="card prayer-focus-card mb-md" id="focus-prayer-card" hidden>
             <div class="prayer-focus-top">
               <div>
-                <span class="qt-badge">Prayer (Namaz) Schedule</span>
+                <div class="sector-title-row">
+                  <span class="sector-icon-badge sector-icon-prayer" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+                      <rect x="4" y="5" width="16" height="15" rx="2" fill="currentColor" fill-opacity="0.16" stroke="currentColor" stroke-width="1.8" />
+                      <path class="kaaba-gold-band" d="M4 9.5h16" stroke="#fbbf24" stroke-width="2.2" />
+                      <rect x="10.2" y="13" width="3.6" height="7" rx="0.8" fill="#fbbf24" fill-opacity="0.85" />
+                    </svg>
+                  </span>
+                  <span class="qt-badge">Prayer (Namaz) Schedule</span>
+                </div>
                 <p class="muted helper-line" data-i18n="prayer_helper">Counts down to the next prayer. If you don't share your location, it uses the selected city (Dhaka by default).</p>
                 <div class="prayer-arrival-banner mt-sm" id="focus-prayer-banner" hidden>Time for Prayer</div>
                 <div class="prayer-hero-row mt-sm">
@@ -1538,7 +1621,7 @@
                 <button type="button" class="btn btn-secondary btn-sm" id="pom-custom-apply">Set</button>
               </div>
 
-              <div class="pom-clock-stage">
+              <div class="pom-clock-stage" id="pom-clock-stage">
                 <div class="pom-time mono" id="pom-time-display">25:00</div>
                 <div class="progress-track mt-sm">
                   <div class="progress-fill" id="pom-progress-fill" style="width: 0%"></div>
@@ -1638,10 +1721,18 @@
         <!-- ==================== 8. TEXT & SECURITY TOOLS ==================== -->
         <section class="workspace-view" id="view-text-security" data-view="text-security" hidden>
           <div class="view-header">
-            <div>
-              <h1>Text &amp; Security Tools</h1>
-              <p class="muted">100% client-side text analysis, formatting, password generation, QR codes, and unit
-                conversion.</p>
+            <div class="sector-title-row">
+              <span class="sector-icon-badge sector-icon-security" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="4" y="10.5" width="16" height="10" rx="2.2" />
+                  <path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" />
+                  <line class="scan-beam" x1="7" y1="15.5" x2="17" y2="15.5" />
+                </svg>
+              </span>
+              <div>
+                <h1 data-i18n="view_text_title">Text &amp; Security Tools</h1>
+                <p class="muted" data-i18n="view_text_sub">100% client-side text analysis, formatting, password generation, QR codes, and unit conversion.</p>
+              </div>
             </div>
           </div>
 
@@ -1688,7 +1779,7 @@
           <!-- Password Generator -->
           <div class="ts-panel card" data-ts-panel="password" hidden>
             <h2>Strong Password Generator</h2>
-            <p class="muted">Generated locally using Web Crypto API (`crypto.getRandomValues`).</p>
+            <p class="muted">Generated locally using the browser Web Crypto API (<code>crypto.getRandomValues</code>).</p>
 
             <div class="password-output-row mt-md">
               <input type="text" id="pw-output" class="mono password-display" readonly
@@ -1821,10 +1912,18 @@
         <!-- ==================== 9. IMAGE TOOLS ==================== -->
         <section class="workspace-view" id="view-image-tools" data-view="image-tools" hidden>
           <div class="view-header">
-            <div>
-              <h1>Image Tools</h1>
-              <p class="muted">Process images 100% locally in your browser using the HTML5 Canvas API — nothing is
-                uploaded.</p>
+            <div class="sector-title-row">
+              <span class="sector-icon-badge sector-icon-image" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect class="frame-crop" x="3.5" y="4" width="17" height="16" rx="2.5" />
+                  <circle cx="9" cy="9.5" r="1.4" />
+                  <polyline points="20 15.5 15.5 11 6 19.5" />
+                </svg>
+              </span>
+              <div>
+                <h1 data-i18n="view_image_title">Image Tools</h1>
+                <p class="muted" data-i18n="view_image_sub">Process images 100% locally in your browser using the HTML5 Canvas API — nothing is uploaded.</p>
+              </div>
             </div>
           </div>
 
@@ -1997,9 +2096,17 @@
         <!-- ==================== 10. SETTINGS & BACKUP ==================== -->
         <section class="workspace-view" id="view-settings" data-view="settings" hidden>
           <div class="view-header">
-            <div>
-              <h1>Settings &amp; Backup</h1>
-              <p class="muted">Customize appearance, manage local storage backups, or reset your workspace.</p>
+            <div class="sector-title-row">
+              <span class="sector-icon-badge sector-icon-settings" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="3" />
+                  <path d="M12 3v2M12 19v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M3 12h2M19 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+                </svg>
+              </span>
+              <div>
+                <h1 data-i18n="view_settings_title">Settings &amp; Backup</h1>
+                <p class="muted" data-i18n="view_settings_sub">Customize appearance, language, local storage backups, or reset your workspace.</p>
+              </div>
             </div>
           </div>
 
@@ -2027,8 +2134,8 @@
 
               <div class="setting-row">
                 <div>
-                  <strong>Accent Theme Color</strong>
-                  <p class="muted">Personalize highlight and button accents across LifeDesk.</p>
+                  <strong data-i18n="set_accent">Accent Theme Color</strong>
+                  <p class="muted" data-i18n="set_accent_sub">Personalize highlight and button accents across LifeDesk.</p>
                 </div>
                 <div class="accent-swatches" role="group" aria-label="Accent color selector">
                   <button type="button" class="accent-swatch is-selected" data-accent-pick="indigo" title="Indigo"
@@ -2046,8 +2153,8 @@
 
               <div class="setting-row">
                 <div>
-                  <strong>Default Currency</strong>
-                  <p class="muted">Used across Expense Tracker, Shopping List, and Dashboard.</p>
+                  <strong data-i18n="set_currency">Default Currency</strong>
+                  <p class="muted" data-i18n="set_currency_sub">Used across Expense Tracker, Shopping List, and Dashboard.</p>
                 </div>
                 <select id="settings-currency-select" class="compact-select">
                   <option value="BDT">BDT (৳)</option>
