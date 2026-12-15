@@ -2303,13 +2303,23 @@
 
   <!-- Toast Container -->
   <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
-<script type="module">
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
-  // TODO: Add SDKs for Firebase products that you want to use
-  // https://firebase.google.com/docs/web/setup#available-libraries
+<div id="ldAuthBox" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(10,15,28,0.85);backdrop-filter:blur(6px);font-family:system-ui,sans-serif;">
+  <div style="width:100%;max-width:360px;background:#111827;color:#f9fafb;padding:24px;border-radius:14px;border:1px solid #374151;box-shadow:0 20px 40px rgba(0,0,0,0.4);">
+    <h3 style="margin:0 0 6px;font-size:20px;">LifeDesk Login</h3>
+    <p style="margin:0 0 16px;font-size:13px;color:#9ca3af;">Email & Password diye account banan ba login korun</p>
+    <input id="ldEmail" type="email" placeholder="Email address" style="width:100%;box-sizing:border-box;padding:10px 12px;margin-bottom:10px;border-radius:8px;border:1px solid #4b5563;background:#1f2937;color:#fff;font-size:14px;" />
+    <input id="ldPass" type="password" placeholder="Password (min 6 chars)" style="width:100%;box-sizing:border-box;padding:10px 12px;margin-bottom:14px;border-radius:8px;border:1px solid #4b5563;background:#1f2937;color:#fff;font-size:14px;" />
+    <button id="ldAuthBtn" type="button" style="width:100%;padding:10px;border:none;border-radius:8px;background:#2563eb;color:#fff;font-weight:600;cursor:pointer;font-size:14px;">Sign Up / Login</button>
+    <button id="ldGuestBtn" type="button" style="width:100%;margin-top:8px;padding:8px;border:1px solid #374151;border-radius:8px;background:transparent;color:#d1d5db;cursor:pointer;font-size:13px;">Continue as Guest</button>
+    <p id="ldAuthMsg" style="margin:10px 0 0;font-size:12px;color:#f87171;min-height:16px;"></p>
+  </div>
+</div>
 
-  // Your web app's Firebase configuration
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+  import { getFirestore, doc, setDoc, increment, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
   const firebaseConfig = {
     apiKey: "AIzaSyDefNy6tIe97lRgnDsgNGr2xMNQ5EzracY",
     authDomain: "lifedesk-95ec8.firebaseapp.com",
@@ -2319,8 +2329,62 @@
     appId: "1:233227095140:web:2ba9a70ad82e3c54f2e371"
   };
 
-  // Initialize Firebase
   const app = initializeApp(firebaseConfig);
+  const auth = getAuth(app);
+  const db = getFirestore(app);
+
+  const box = document.getElementById("ldAuthBox");
+  const emailEl = document.getElementById("ldEmail");
+  const passEl = document.getElementById("ldPass");
+  const msgEl = document.getElementById("ldAuthMsg");
+  const btn = document.getElementById("ldAuthBtn");
+
+  document.getElementById("ldGuestBtn").addEventListener("click", () => {
+    box.style.display = "none";
+  });
+
+  async function trackUser(user) {
+    await setDoc(
+      doc(db, "users", user.uid),
+      {
+        email: user.email,
+        lastLogin: serverTimestamp(),
+        loginCount: increment(1)
+      },
+      { merge: true }
+    );
+  }
+
+  btn.addEventListener("click", async () => {
+    const email = emailEl.value.trim();
+    const pass = passEl.value;
+    msgEl.textContent = "";
+    if (!email || pass.length < 6) {
+      msgEl.textContent = "Valid email ar at least 6 character password din.";
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = "Please wait...";
+    try {
+      let cred;
+      try {
+        cred = await signInWithEmailAndPassword(auth, email, pass);
+      } catch (err) {
+        if (err.code === "auth/user-not-found" || err.code === "auth/invalid-credential") {
+          cred = await createUserWithEmailAndPassword(auth, email, pass);
+        } else {
+          throw err;
+        }
+      }
+      await trackUser(cred.user);
+      box.style.display = "none";
+    } catch (err) {
+      msgEl.textContent = err.message;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Sign Up / Login";
+    }
+  });
 </script>
 </body>
 
