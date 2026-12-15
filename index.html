@@ -59,6 +59,19 @@
       hideTimer = window.setTimeout(dismiss, 1800);
     })();
   </script>
+  <script>
+    (function () {
+      document.documentElement.classList.add('auth-checking');
+      window.setTimeout(function () {
+        if (!window.__lifedeskAuthModuleLoaded && document.documentElement.classList.contains('auth-checking')) {
+          document.documentElement.classList.remove('auth-checking');
+          document.documentElement.classList.add('auth-required');
+          var ws = document.getElementById('auth-welcome-screen');
+          if (ws) ws.hidden = false;
+        }
+      }, 4500);
+    })();
+  </script>
   <meta name="description"
     content="LifeDesk is an all-in-one personal productivity workspace with tasks, notes, an expense and debt ledger, recurring bill checklist, smart calculators, shopping list, daily journal, text & security tools, and client-side image tools." />
   <link rel="manifest" href="manifest.json" />
@@ -102,7 +115,304 @@
     }
   </script>
 
-  <div class="app-shell" id="app-shell">
+  <div class="auth-boot-loader" id="auth-boot-loader" aria-live="polite">
+    <div class="auth-boot-card">
+      <img src="assets/lifedesk-icon.svg" alt="" width="48" height="48" />
+      <span>Checking your LifeDesk session...</span>
+    </div>
+  </div>
+
+  <!-- Full-Screen Light Modern Welcome & Authentication Landing Experience -->
+  <section class="auth-welcome-screen" id="auth-welcome-screen" data-active-auth-view="welcome" aria-label="Welcome to LifeDesk" hidden>
+    <div class="auth-bg-canvas" aria-hidden="true">
+      <div class="auth-bg-grid"></div>
+      <div class="auth-orb auth-orb-1"></div>
+      <div class="auth-orb auth-orb-2"></div>
+      <div class="auth-orb auth-orb-3"></div>
+    </div>
+
+    <header class="auth-topbar">
+      <button type="button" class="auth-brand-link" data-auth-nav="welcome">
+        <img src="assets/lifedesk-icon.svg" alt="" class="auth-topbar-logo" width="38" height="38" />
+        <span class="auth-topbar-name">LifeDesk</span>
+      </button>
+      <div class="auth-topbar-actions">
+        <button type="button" class="auth-pill-btn" id="auth-lang-toggle" aria-label="Switch language">বাংলা</button>
+        <button type="button" class="auth-nav-btn" id="welcome-nav-login-btn" data-auth-nav="login" data-i18n="auth_login_btn">Login</button>
+        <button type="button" class="auth-cta-sm" id="welcome-nav-signup-btn" data-auth-nav="signup" data-i18n="auth_get_started">Get Started</button>
+      </div>
+    </header>
+
+    <div class="auth-stage">
+      <!-- 1. Welcome Hero Panel -->
+      <div class="auth-panel is-active" data-auth-panel="welcome">
+        <div class="welcome-hero-grid">
+          <div class="welcome-hero-copy">
+            <div class="welcome-brand-hero">
+              <div class="welcome-logo-frame">
+                <img src="assets/lifedesk-icon.svg" alt="LifeDesk logo" width="72" height="72" />
+              </div>
+              <div class="welcome-brand-meta">
+                <span class="welcome-eyebrow" data-i18n="auth_eyebrow">All-in-One Personal Productivity</span>
+                <div class="welcome-brand-title">LifeDesk</div>
+              </div>
+            </div>
+
+            <h1 class="welcome-headline">
+              <span data-i18n="auth_headline_prefix">Your Life,</span>
+              <span class="welcome-headline-accent" data-i18n="auth_headline_accent">Organized.</span>
+            </h1>
+
+            <p class="welcome-subtitle" data-i18n="auth_subtitle">
+              Plan tasks, capture notes, track daily income &amp; expenses, build habit streaks, and run smart everyday tools — all inside one calm, responsive workspace.
+            </p>
+
+            <div class="welcome-cta-row">
+              <button type="button" class="auth-btn-primary" id="welcome-get-started-btn" data-auth-nav="signup">
+                <span data-i18n="auth_get_started">Get Started</span>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12" />
+                  <polyline points="12 5 19 12 12 19" />
+                </svg>
+              </button>
+              <button type="button" class="auth-btn-secondary" id="welcome-login-btn" data-auth-nav="login" data-i18n="auth_login_btn">
+                Login
+              </button>
+            </div>
+
+            <div class="welcome-feature-pills" aria-label="Included workspace modules">
+              <span class="welcome-feature-pill">✓ Tasks &amp; Notes</span>
+              <span class="welcome-feature-pill">৳ Daily Ledger &amp; Budget</span>
+              <span class="welcome-feature-pill">⏱ Focus &amp; Habits</span>
+              <span class="welcome-feature-pill">🔒 Secure Firebase Auth</span>
+            </div>
+          </div>
+
+          <!-- Modern Productivity Illustration -->
+          <div class="welcome-visual-stage" aria-hidden="true">
+            <div class="welcome-mockup-card welcome-mockup-main">
+              <div class="mockup-head">
+                <div class="mockup-dots"><span></span><span></span><span></span></div>
+                <span class="mockup-pill">LifeDesk Workspace</span>
+              </div>
+              <div class="mockup-metrics">
+                <div class="mockup-metric">
+                  <small>Tasks Done</small>
+                  <strong>8 / 10</strong>
+                  <div class="mockup-bar"><span style="width: 80%"></span></div>
+                </div>
+                <div class="mockup-metric">
+                  <small>Monthly Balance</small>
+                  <strong class="mockup-positive">+৳28,300</strong>
+                  <div class="mockup-spark">
+                    <svg viewBox="0 0 120 28" fill="none">
+                      <path d="M4 22 C24 20, 32 10, 52 14 C72 18, 86 6, 116 4" stroke="#4f46e5" stroke-width="2.6" stroke-linecap="round" />
+                      <circle cx="116" cy="4" r="3.5" fill="#06b6d4" />
+                    </svg>
+                  </div>
+                </div>
+              </div>
+              <div class="mockup-checklist">
+                <div class="mockup-check-row is-done"><span>✓</span> Review daily priorities &amp; schedule</div>
+                <div class="mockup-check-row is-done"><span>✓</span> Log today's expenses &amp; budget</div>
+                <div class="mockup-check-row"><span>○</span> 25m deep focus session</div>
+              </div>
+            </div>
+
+            <div class="welcome-float-chip welcome-chip-focus">
+              <span class="chip-icon">⏱</span>
+              <div>
+                <small>Pomodoro Focus</small>
+                <strong>25:00 · Calm</strong>
+              </div>
+            </div>
+
+            <div class="welcome-float-chip welcome-chip-streak">
+              <span class="chip-icon">🔥</span>
+              <div>
+                <small>Habit Streak</small>
+                <strong>14 Days Active</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Login Panel -->
+      <div class="auth-panel" data-auth-panel="login" hidden>
+        <div class="auth-card">
+          <button type="button" class="auth-back-btn" data-auth-nav="welcome">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12" />
+              <polyline points="12 19 5 12 12 5" />
+            </svg>
+            <span data-i18n="auth_back_welcome">Back to Welcome</span>
+          </button>
+
+          <div class="auth-card-header">
+            <img src="assets/lifedesk-icon.svg" alt="" width="44" height="44" />
+            <h2 data-i18n="auth_login_title">Welcome back</h2>
+            <p data-i18n="auth_login_sub">Sign in to open your LifeDesk workspace.</p>
+          </div>
+
+          <button type="button" class="auth-google-btn" id="login-google-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z" />
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z" />
+              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z" />
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z" />
+            </svg>
+            <span data-i18n="auth_google_btn">Continue with Google</span>
+          </button>
+
+          <div class="auth-divider"><span data-i18n="auth_or_email">or continue with email</span></div>
+
+          <form id="auth-login-form" class="auth-form" novalidate>
+            <div class="auth-field">
+              <label for="login-email" data-i18n="auth_email_label">Email address</label>
+              <input type="email" id="login-email" placeholder="you@example.com" autocomplete="email" required />
+            </div>
+
+            <div class="auth-field">
+              <div class="auth-label-row">
+                <label for="login-password" data-i18n="auth_password_label">Password</label>
+                <button type="button" class="auth-link-btn" data-auth-nav="forgot" data-i18n="auth_forgot_link">Forgot Password?</button>
+              </div>
+              <div class="auth-password-wrap">
+                <input type="password" id="login-password" placeholder="Enter your password" autocomplete="current-password" required />
+                <button type="button" class="auth-eye-btn" data-toggle-password="login-password" aria-label="Show or hide password" aria-pressed="false">
+                  <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  <svg class="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                    <line x1="1" y1="1" x2="23" y2="23" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="auth-feedback" id="login-feedback" role="status" aria-live="polite" hidden></div>
+
+            <button type="submit" class="auth-btn-primary auth-submit-btn" id="login-submit-btn" data-i18n="auth_login_btn">
+              Login
+            </button>
+          </form>
+
+          <p class="auth-switch-copy">
+            <span data-i18n="auth_no_account">Don't have an account?</span>
+            <button type="button" class="auth-link-btn" data-auth-nav="signup" data-i18n="auth_get_started">Get Started</button>
+          </p>
+        </div>
+      </div>
+
+      <!-- 3. Sign Up Panel -->
+      <div class="auth-panel" data-auth-panel="signup" hidden>
+        <div class="auth-card">
+          <button type="button" class="auth-back-btn" data-auth-nav="welcome">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12" />
+              <polyline points="12 19 5 12 12 5" />
+            </svg>
+            <span data-i18n="auth_back_welcome">Back to Welcome</span>
+          </button>
+
+          <div class="auth-card-header">
+            <img src="assets/lifedesk-icon.svg" alt="" width="44" height="44" />
+            <h2 data-i18n="auth_signup_title">Create your LifeDesk account</h2>
+            <p data-i18n="auth_signup_sub">Start organizing your tasks, finances, and habits in seconds.</p>
+          </div>
+
+          <button type="button" class="auth-google-btn" id="signup-google-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
+              <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z" />
+              <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z" />
+              <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z" />
+              <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z" />
+            </svg>
+            <span data-i18n="auth_google_btn">Continue with Google</span>
+          </button>
+
+          <div class="auth-divider"><span data-i18n="auth_or_email_signup">or sign up with email</span></div>
+
+          <form id="auth-signup-form" class="auth-form" novalidate>
+            <div class="auth-field">
+              <label for="signup-email" data-i18n="auth_email_label">Email address</label>
+              <input type="email" id="signup-email" placeholder="you@example.com" autocomplete="email" required />
+            </div>
+
+            <div class="auth-field">
+              <label for="signup-password" data-i18n="auth_password_label">Password</label>
+              <div class="auth-password-wrap">
+                <input type="password" id="signup-password" placeholder="At least 6 characters" autocomplete="new-password" minlength="6" required />
+                <button type="button" class="auth-eye-btn" data-toggle-password="signup-password" aria-label="Show or hide password" aria-pressed="false">
+                  <svg class="eye-open" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
+                    <circle cx="12" cy="12" r="3" />
+                  </svg>
+                  <svg class="eye-closed" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24" />
+                    <line x1="1" y1="1" x2="23" y2="23" />
+                  </svg>
+                </button>
+              </div>
+              <small class="auth-hint" data-i18n="auth_pw_hint">Use at least 6 characters. We will send a verification email.</small>
+            </div>
+
+            <div class="auth-feedback" id="signup-feedback" role="status" aria-live="polite" hidden></div>
+
+            <button type="submit" class="auth-btn-primary auth-submit-btn" id="signup-submit-btn" data-i18n="auth_create_account">
+              Create Account
+            </button>
+          </form>
+
+          <p class="auth-switch-copy">
+            <span data-i18n="auth_has_account">Already have an account?</span>
+            <button type="button" class="auth-link-btn" data-auth-nav="login" data-i18n="auth_login_btn">Login</button>
+          </p>
+        </div>
+      </div>
+
+      <!-- 4. Forgot Password Panel -->
+      <div class="auth-panel" data-auth-panel="forgot" hidden>
+        <div class="auth-card">
+          <button type="button" class="auth-back-btn" data-auth-nav="welcome">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="19" y1="12" x2="5" y2="12" />
+              <polyline points="12 19 5 12 12 5" />
+            </svg>
+            <span data-i18n="auth_back_welcome">Back to Welcome</span>
+          </button>
+
+          <div class="auth-card-header">
+            <img src="assets/lifedesk-icon.svg" alt="" width="44" height="44" />
+            <h2 data-i18n="auth_forgot_title">Reset your password</h2>
+            <p data-i18n="auth_forgot_sub">Enter your email address and we'll send a password reset link.</p>
+          </div>
+
+          <form id="auth-forgot-form" class="auth-form" novalidate>
+            <div class="auth-field">
+              <label for="forgot-email" data-i18n="auth_email_label">Email address</label>
+              <input type="email" id="forgot-email" placeholder="you@example.com" autocomplete="email" required />
+            </div>
+
+            <div class="auth-feedback" id="forgot-feedback" role="status" aria-live="polite" hidden></div>
+
+            <button type="submit" class="auth-btn-primary auth-submit-btn" id="forgot-submit-btn" data-i18n="auth_send_reset">
+              Send Reset Link
+            </button>
+          </form>
+
+          <p class="auth-switch-copy">
+            <button type="button" class="auth-link-btn" data-auth-nav="login" data-i18n="auth_back_login">← Back to Login</button>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="app-shell" id="app-shell" hidden>
     <!-- Mobile Sidebar Backdrop -->
     <div class="sidebar-backdrop" id="sidebar-backdrop" aria-hidden="true"></div>
 
@@ -287,6 +597,21 @@
       </nav>
 
       <div class="sidebar-footer">
+        <div class="sidebar-account-card" id="auth-user-card">
+          <div class="sidebar-account-avatar" id="auth-user-avatar" aria-hidden="true">L</div>
+          <div class="sidebar-account-meta">
+            <strong id="auth-user-name">LifeDesk User</strong>
+            <small id="auth-user-email">Signed in</small>
+          </div>
+          <button type="button" class="icon-btn sidebar-logout-btn" id="btn-logout" title="Sign out" aria-label="Sign out">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+              <polyline points="16 17 21 12 16 7" />
+              <line x1="21" y1="12" x2="9" y2="12" />
+            </svg>
+          </button>
+        </div>
+
         <button type="button" class="nav-item" data-nav="settings" title="Settings & Backup">
           <span class="nav-icon" aria-hidden="true">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
@@ -340,7 +665,6 @@
         </div>
 
         <div class="topbar-right">
-          <button type="button" class="btn btn-secondary btn-sm" id="ldLogoutTopBtn" title="Sign out">Sign out</button>
           <button type="button" class="btn btn-secondary btn-sm no-print" id="print-view-btn" data-i18n="print_view">Print / Save PDF</button>
           <div class="live-clock" id="topbar-clock" title="Current date and time">
             <span class="clock-date" id="topbar-date">--</span>
@@ -2205,6 +2529,22 @@
               </div>
             </section>
 
+            <section class="card settings-span-2" id="settings-account-card">
+              <h2 data-i18n="auth_account_title">Account &amp; Session</h2>
+              <div class="developer-info-row mt-sm">
+                <div>
+                  <div class="developer-name" id="settings-account-email">--</div>
+                  <div class="mt-sm">
+                    <span class="badge" id="settings-account-status">Active session</span>
+                  </div>
+                </div>
+                <div class="form-actions">
+                  <button type="button" class="btn btn-secondary btn-sm" id="settings-resend-verify-btn" data-i18n="auth_resend_verify" hidden>Resend Verification Email</button>
+                  <button type="button" class="btn btn-danger btn-sm" id="settings-logout-btn" data-i18n="auth_logout_btn">Logout</button>
+                </div>
+              </div>
+            </section>
+
             <section class="card settings-span-2" aria-labelledby="snippets-title">
               <h2 id="snippets-title" data-i18n="snippets_title">Quick Snippets</h2>
               <p class="muted helper-line" data-i18n="snippets_helper">Save useful details in this browser and copy them whenever you need.</p>
@@ -2304,73 +2644,8 @@
 
   <!-- Toast Container -->
   <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
-<style>
-  /* LifeDesk light welcome + authentication */
-  #ldAuthBox{position:fixed;inset:0;z-index:999999;display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto;background:radial-gradient(circle at 12% 18%,rgba(99,102,241,.15),transparent 34%),radial-gradient(circle at 88% 82%,rgba(6,182,212,.15),transparent 34%),#f5f7ff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172033}
-  #ldAuthBox[hidden]{display:none!important}
-  .ld-auth-shell{width:min(100%,980px);min-height:590px;display:grid;grid-template-columns:1.05fr .95fr;background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.9);border-radius:30px;overflow:hidden;box-shadow:0 28px 90px rgba(39,54,99,.16);animation:ldEnter .7s cubic-bezier(.2,.8,.2,1) both}
-  .ld-auth-welcome{position:relative;display:flex;flex-direction:column;justify-content:center;padding:56px;background:linear-gradient(145deg,#eef2ff,#ecfeff);overflow:hidden}
-  .ld-auth-welcome:before,.ld-auth-welcome:after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(99,102,241,.16);width:330px;height:330px;right:-140px;top:-120px;animation:ldFloat 9s ease-in-out infinite}
-  .ld-auth-welcome:after{width:220px;height:220px;right:-85px;top:-65px;animation-delay:-3s}
-  .ld-auth-brand{position:relative;z-index:1;display:flex;align-items:center;gap:17px;margin-bottom:34px}
-  .ld-auth-brand img{width:86px;height:86px;object-fit:contain;filter:drop-shadow(0 12px 18px rgba(79,70,229,.2));animation:ldBob 4s ease-in-out infinite}
-  .ld-auth-brand strong{display:block;font-size:36px;letter-spacing:-1.8px;font-weight:850;color:#172554}
-  .ld-auth-brand span{font-size:12px;letter-spacing:2.4px;text-transform:uppercase;color:#64748b;font-weight:700}
-  .ld-auth-welcome h1{position:relative;z-index:1;font-size:clamp(30px,4vw,45px);line-height:1.12;letter-spacing:-1.7px;margin:0 0 16px;color:#172554}
-  .ld-auth-welcome p{position:relative;z-index:1;max-width:390px;color:#64748b;font-size:15px;line-height:1.8;margin:0}
-  .ld-auth-pills{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:9px;margin-top:30px}
-  .ld-auth-pills span{background:#fff;border:1px solid #e2e8f0;border-radius:30px;padding:8px 12px;font-size:12px;color:#475569;font-weight:650;box-shadow:0 4px 12px rgba(15,23,42,.04)}
-  .ld-auth-form-side{display:flex;align-items:center;justify-content:center;padding:46px 42px;background:#fff}
-  .ld-auth-form{width:100%;max-width:350px}
-  .ld-auth-form h2{font-size:27px;letter-spacing:-.8px;margin:0 0 7px;color:#172033}
-  .ld-auth-sub{margin:0 0 25px;color:#8490a3;font-size:13px;line-height:1.6}
-  .ld-auth-tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;background:#f1f5f9;border-radius:12px;margin-bottom:22px}
-  .ld-auth-tabs button{border:0;background:transparent;padding:10px;border-radius:9px;color:#64748b;font-weight:700;cursor:pointer}
-  .ld-auth-tabs button.active{background:#fff;color:#4338ca;box-shadow:0 2px 8px rgba(15,23,42,.08)}
-  .ld-auth-field{display:block;margin:0 0 15px;color:#475569;font-size:12px;font-weight:700}
-  .ld-auth-field input{display:block;width:100%;box-sizing:border-box;margin-top:7px;padding:13px 14px;border:1px solid #dbe2ee;border-radius:11px;background:#fbfcff;color:#172033;font:inherit;font-size:14px;outline:none;transition:.2s}
-  .ld-auth-field input:focus{border-color:#818cf8;box-shadow:0 0 0 4px rgba(99,102,241,.12);background:#fff}
-  .ld-auth-primary,.ld-auth-google{width:100%;border:0;border-radius:11px;padding:13px 15px;font-size:14px;font-weight:750;cursor:pointer;transition:transform .2s,box-shadow .2s,opacity .2s}
-  .ld-auth-primary{margin-top:4px;color:#fff;background:linear-gradient(110deg,#4f46e5,#0891b2);box-shadow:0 9px 20px rgba(79,70,229,.2)}
-  .ld-auth-primary:hover,.ld-auth-google:hover{transform:translateY(-2px)}
-  .ld-auth-google{margin-top:12px;color:#334155;background:#fff;border:1px solid #dbe2ee}
-  .ld-auth-google b{font-size:16px;margin-right:8px;color:#4285f4}
-  .ld-auth-forgot{display:block;margin:1px 0 17px auto;padding:0;border:0;background:none;color:#4f46e5;font-size:12px;font-weight:700;cursor:pointer}
-  .ld-auth-message{min-height:19px;margin:13px 0 0;color:#dc2626;font-size:12px;line-height:1.5}
-  .ld-auth-note{margin-top:23px;text-align:center;color:#94a3b8;font-size:11px}
-  #ldLogoutBtn{margin-left:8px}
-  @keyframes ldEnter{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
-  @keyframes ldBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-  @keyframes ldFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(-12px,18px)}}
-  @media(max-width:720px){#ldAuthBox{padding:14px}.ld-auth-shell{grid-template-columns:1fr;min-height:0;max-width:460px}.ld-auth-welcome{padding:28px 28px 24px}.ld-auth-brand{margin-bottom:18px}.ld-auth-brand img{width:60px;height:60px}.ld-auth-brand strong{font-size:29px}.ld-auth-welcome h1{font-size:28px}.ld-auth-welcome p{font-size:13px}.ld-auth-pills{margin-top:17px}.ld-auth-form-side{padding:30px 26px 34px}}
-  @media(prefers-reduced-motion:reduce){.ld-auth-shell,.ld-auth-brand img,.ld-auth-welcome:before,.ld-auth-welcome:after{animation:none}}
-</style>
-<div id="ldAuthBox" role="dialog" aria-modal="true" aria-labelledby="ldAuthHeading">
-  <div class="ld-auth-shell">
-    <section class="ld-auth-welcome">
-      <div class="ld-auth-brand"><img src="assets/lifedesk-icon.svg" alt="LifeDesk logo"><div><strong>LifeDesk</strong><span>Your everyday workspace</span></div></div>
-      <h1 id="ldAuthHeading">Make every day<br>feel more organized.</h1>
-      <p>One calm space for your tasks, notes, expenses, focus sessions and everyday plans. Sign in and pick up right where you left off.</p>
-      <div class="ld-auth-pills"><span>✦ Tasks & Notes</span><span>◷ Focus & Goals</span><span>▤ Daily Finance</span></div>
-    </section>
-    <section class="ld-auth-form-side">
-      <div class="ld-auth-form">
-        <h2 id="ldFormTitle">Welcome back</h2>
-        <p class="ld-auth-sub" id="ldFormSub">Sign in to continue to your LifeDesk.</p>
-        <div class="ld-auth-tabs"><button type="button" class="active" id="ldLoginTab">Log in</button><button type="button" id="ldSignupTab">Sign up</button></div>
-        <label class="ld-auth-field">Email address<input id="ldEmail" type="email" placeholder="you@example.com" autocomplete="email"></label>
-        <label class="ld-auth-field">Password<input id="ldPass" type="password" placeholder="At least 6 characters" autocomplete="current-password"></label>
-        <button type="button" class="ld-auth-forgot" id="ldForgotBtn">Forgot password?</button>
-        <button type="button" class="ld-auth-primary" id="ldAuthBtn">Log in to LifeDesk</button>
-        <button type="button" class="ld-auth-google" id="ldGoogleBtn"><b>G</b> Continue with Google</button>
-        <p class="ld-auth-message" id="ldAuthMsg" role="status" aria-live="polite"></p>
-        <p class="ld-auth-note">Your personal workspace, all in one place.</p>
-      </div>
-    </section>
-  </div>
-</div>
-<button type="button" class="btn btn-secondary btn-sm" id="ldLogoutBtn" hidden>Log out</button>
-<script type="module" src="js/js/auth.js"></script>
+
+  <script type="module" src="js/auth.js"></script>
 </body>
 
 </html>

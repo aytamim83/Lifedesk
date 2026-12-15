@@ -198,7 +198,7 @@
 
     if (viewName === 'dashboard') renderDashboard();
     if (viewName === 'settings') renderSettings();
-    if ((viewName === 'dashboard' || viewName === 'expense') && LifeDesk.Expense) {
+    if ((viewName === 'dashboard' || viewName === 'expense') && LifeDesk.Expense && LifeDesk.currentUser) {
       LifeDesk.Expense.checkFirstOfMonthSummary();
     }
   }
@@ -835,6 +835,28 @@
     }
   }
 
+  function toggleLanguage() {
+    const curr = Storage.getState().settings.language;
+    setLanguage(curr === 'bn' ? 'en' : 'bn');
+  }
+
+  LifeDesk.toggleLanguage = toggleLanguage;
+
+  function onAuthenticatedEnter() {
+    if (!dom.shell) return;
+    renderDashboard();
+    const showingLangPrompt = initStartupLanguagePrompt();
+    if (!showingLangPrompt && LifeDesk.Expense) {
+      LifeDesk.Expense.checkFirstOfMonthSummary();
+    }
+    if (window.LifeDeskSplash) {
+      window.LifeDeskSplash.activate();
+      window.LifeDeskSplash.ready();
+    }
+  }
+
+  LifeDesk.onAuthenticatedEnter = onAuthenticatedEnter;
+
   function initStartupLanguagePrompt() {
     const state = Storage.getState();
     const dialog = document.getElementById('language-dialog');
@@ -946,10 +968,7 @@
     if (dom.backdrop) dom.backdrop.addEventListener('click', closeMobileSidebar);
     if (themeToggleBtn) themeToggleBtn.addEventListener('click', toggleTheme);
     if (langToggleBtn) {
-      langToggleBtn.addEventListener('click', () => {
-        const curr = Storage.getState().settings.language;
-        setLanguage(curr === 'bn' ? 'en' : 'bn');
-      });
+      langToggleBtn.addEventListener('click', toggleLanguage);
     }
 
     if (LifeDesk.I18n) LifeDesk.I18n.applyTranslations();
@@ -982,13 +1001,9 @@
     const initialHash = window.location.hash.replace('#', '');
     navigateTo(VIEW_TITLES[initialHash] ? initialHash : 'dashboard');
 
-    const showingLangPrompt = initStartupLanguagePrompt();
-    if (!showingLangPrompt && LifeDesk.Expense) {
-      LifeDesk.Expense.checkFirstOfMonthSummary();
-    }
-    if (window.LifeDeskSplash) {
-      window.LifeDeskSplash.activate();
-      window.LifeDeskSplash.ready();
+    if (LifeDesk.__pendingAuthenticatedUser || LifeDesk.currentUser) {
+      onAuthenticatedEnter(LifeDesk.__pendingAuthenticatedUser || LifeDesk.currentUser);
+      LifeDesk.__pendingAuthenticatedUser = null;
     }
   }
 

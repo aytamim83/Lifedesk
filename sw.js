@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'lifedesk-shell-v6';
+const CACHE_NAME = 'lifedesk-shell-v7';
 const RUNTIME_CACHE = 'lifedesk-runtime-v1';
 const SHELL_FILES = [
   './index.html',
@@ -76,7 +76,8 @@ self.addEventListener('fetch', (event) => {
     host.endsWith('firebaseapp.com') ||
     host === 'identitytoolkit.googleapis.com' ||
     host === 'securetoken.googleapis.com' ||
-    host === 'apis.google.com'
+    host === 'apis.google.com' ||
+    host === 'accounts.google.com'
   ) return;
 
   if (request.mode === 'navigate') {

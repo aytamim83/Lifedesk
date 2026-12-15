@@ -43,7 +43,7 @@
       dash_empty_countdowns: 'No upcoming dates',
       dash_guide_title: 'Getting started',
       dash_guide_sub: 'A few quick things to know before you begin.',
-      dash_guide_point_login: 'No account or login is needed.',
+      dash_guide_point_login: 'Signed in securely with your LifeDesk Firebase account.',
       dash_guide_point_save: 'Your data saves automatically in this browser.',
       dash_guide_point_backup: 'Export a backup file now and then so you can restore your data later.',
       dash_guide_point_switch: 'Change the language or prayer countdown whenever you like.',
@@ -54,7 +54,7 @@
       backup_export_now: 'Export Backup Now',
       backup_remind_later: 'Remind Later',
       backup_exported: 'JSON backup exported.',
-      backup_helper: 'Your data stays in this browser—no login needed. Export a JSON backup file to your device and import it later to restore your data.',
+      backup_helper: 'Your workspace data saves locally in this browser. Export a JSON backup file to your device and import it later to restore your data.',
       print_view: 'Print / Save PDF',
       csv_export: 'Export CSV',
       csv_exported: 'Ledger CSV exported.',
@@ -306,7 +306,37 @@
       set_backup: 'Backup & Data Management',
       set_export: 'Export All Data (JSON)',
       set_import: 'Import JSON Backup',
-      set_reset: 'Reset All Data'
+      set_reset: 'Reset All Data',
+
+      // Welcome & Authentication
+      auth_eyebrow: 'All-in-One Personal Productivity',
+      auth_headline_prefix: 'Your Life,',
+      auth_headline_accent: 'Organized.',
+      auth_subtitle: 'Plan tasks, capture notes, track daily income & expenses, build habit streaks, and run smart everyday tools — all inside one calm, responsive workspace.',
+      auth_get_started: 'Get Started',
+      auth_login_btn: 'Login',
+      auth_back_welcome: 'Back to Welcome',
+      auth_login_title: 'Welcome back',
+      auth_login_sub: 'Sign in to open your LifeDesk workspace.',
+      auth_signup_title: 'Create your LifeDesk account',
+      auth_signup_sub: 'Start organizing your tasks, finances, and habits in seconds.',
+      auth_forgot_title: 'Reset your password',
+      auth_forgot_sub: "Enter your email address and we'll send a password reset link.",
+      auth_google_btn: 'Continue with Google',
+      auth_or_email: 'or continue with email',
+      auth_or_email_signup: 'or sign up with email',
+      auth_email_label: 'Email address',
+      auth_password_label: 'Password',
+      auth_forgot_link: 'Forgot Password?',
+      auth_pw_hint: 'Use at least 6 characters. We will send a verification email.',
+      auth_create_account: 'Create Account',
+      auth_send_reset: 'Send Reset Link',
+      auth_no_account: "Don't have an account?",
+      auth_has_account: 'Already have an account?',
+      auth_back_login: '← Back to Login',
+      auth_account_title: 'Account & Session',
+      auth_resend_verify: 'Resend Verification Email',
+      auth_logout_btn: 'Logout'
     },
     bn: {
       // Navigation & Topbar
@@ -345,7 +375,7 @@
       dash_empty_countdowns: 'কাছাকাছি কোনো তারিখ নেই',
       dash_guide_title: 'শুরু করার আগে',
       dash_guide_sub: 'শুরু করার আগে কয়েকটি সহজ বিষয় জেনে নিন।',
-      dash_guide_point_login: 'কোনো অ্যাকাউন্ট বা লগইন প্রয়োজন নেই।',
+      dash_guide_point_login: 'আপনার LifeDesk অ্যাকাউন্টে নিরাপদে সাইন-ইন করা হয়েছে।',
       dash_guide_point_save: 'আপনার ডাটা এই ব্রাউজারেই স্বয়ংক্রিয়ভাবে সংরক্ষিত হয়।',
       dash_guide_point_backup: 'মাঝে মাঝে ব্যাকআপ ফাইল এক্সপোর্ট করুন, যাতে পরে ডাটা ফিরিয়ে আনতে পারেন।',
       dash_guide_point_switch: 'যেকোনো সময় ভাষা বা নামাজের কাউন্টডাউন পরিবর্তন করতে পারেন।',
@@ -356,7 +386,7 @@
       backup_export_now: 'এখনই ব্যাকআপ এক্সপোর্ট',
       backup_remind_later: 'পরে মনে করিয়ে দিন',
       backup_exported: 'JSON ব্যাকআপ এক্সপোর্ট হয়েছে।',
-      backup_helper: 'আপনার ডাটা এই ব্রাউজারেই থাকে—লগইন প্রয়োজন নেই। JSON ব্যাকআপ ফাইল ডিভাইসে এক্সপোর্ট করে পরে ইমপোর্ট করলে ডাটা ফিরিয়ে আনতে পারবেন।',
+      backup_helper: 'আপনার ওয়ার্কস্পেসের ডাটা এই ব্রাউজারেই সংরক্ষিত থাকে। JSON ব্যাকআপ ফাইল ডিভাইসে এক্সপোর্ট করে পরে ইমপোর্ট করলে ডাটা ফিরিয়ে আনতে পারবেন।',
       print_view: 'প্রিন্ট / PDF হিসেবে সংরক্ষণ',
       csv_export: 'CSV এক্সপোর্ট',
       csv_exported: 'খাতার CSV এক্সপোর্ট হয়েছে।',
@@ -608,7 +638,37 @@
       set_backup: 'ব্যাকআপ ও ডাটা ম্যানেজমেন্ট',
       set_export: 'সব ডাটা এক্সপোর্ট (JSON)',
       set_import: 'JSON ব্যাকআপ ইমপোর্ট',
-      set_reset: 'সব ডাটা রিসেট করুন'
+      set_reset: 'সব ডাটা রিসেট করুন',
+
+      // Welcome & Authentication
+      auth_eyebrow: 'অল-ইন-ওয়ান পার্সোনাল ওয়ার্কস্পেস',
+      auth_headline_prefix: 'আপনার জীবন,',
+      auth_headline_accent: 'সুসংগঠিত।',
+      auth_subtitle: 'প্রতিদিনের কাজ, নোটস, আয়-ব্যয়ের দৈনিক খাতা, ফোকাস টাইমার, অভ্যাসের স্ট্রিক ও প্রয়োজনীয় টুলস সব একসাথে — এক জায়গায়।',
+      auth_get_started: 'শুরু করুন',
+      auth_login_btn: 'লগইন',
+      auth_back_welcome: 'স্বাগতম পাতায় ফিরুন',
+      auth_login_title: 'আবার স্বাগতম',
+      auth_login_sub: 'আপনার LifeDesk ওয়ার্কস্পেসে প্রবেশ করতে সাইন ইন করুন।',
+      auth_signup_title: 'নতুন LifeDesk অ্যাকাউন্ট খুলুন',
+      auth_signup_sub: 'কয়েক সেকেন্ডেই আপনার কাজ, হিসাব ও অভ্যাস গোছানো শুরু করুন।',
+      auth_forgot_title: 'পাসওয়ার্ড রিসেট করুন',
+      auth_forgot_sub: 'আপনার অ্যাকাউন্টের ইমেইল দিন, আমরা পাসওয়ার্ড রিসেট লিংক পাঠাব।',
+      auth_google_btn: 'Google দিয়ে চালিয়ে যান',
+      auth_or_email: 'অথবা ইমেইল দিয়ে লগইন করুন',
+      auth_or_email_signup: 'অথবা ইমেইল দিয়ে সাইন আপ করুন',
+      auth_email_label: 'ইমেইল ঠিকানা',
+      auth_password_label: 'পাসওয়ার্ড',
+      auth_forgot_link: 'পাসওয়ার্ড ভুলে গেছেন?',
+      auth_pw_hint: 'কমপক্ষে ৬ অক্ষরের পাসওয়ার্ড দিন। ইমেইল যাচাইয়ের লিংক পাঠানো হবে।',
+      auth_create_account: 'অ্যাকাউন্ট তৈরি করুন',
+      auth_send_reset: 'রিসেট লিংক পাঠান',
+      auth_no_account: 'অ্যাকাউন্ট নেই?',
+      auth_has_account: 'আগে থেকেই অ্যাকাউন্ট আছে?',
+      auth_back_login: '← লগইনে ফিরুন',
+      auth_account_title: 'অ্যাকাউন্ট ও সেশন',
+      auth_resend_verify: 'ভেরিফিকেশন ইমেইল আবার পাঠান',
+      auth_logout_btn: 'লগআউট'
     }
   };
 
@@ -666,6 +726,12 @@
     if (langToggleBtn) {
       langToggleBtn.textContent = lang === 'bn' ? 'EN' : 'বাংলা';
       langToggleBtn.title = lang === 'bn' ? 'Switch to English' : 'বাংলায় পরিবর্তন করুন';
+    }
+
+    const authLangToggle = document.getElementById('auth-lang-toggle');
+    if (authLangToggle) {
+      authLangToggle.textContent = lang === 'bn' ? 'EN' : 'বাংলা';
+      authLangToggle.title = lang === 'bn' ? 'Switch to English' : 'বাংলায় পরিবর্তন করুন';
     }
 
     const settingsLangSel = document.getElementById('settings-lang-select');
