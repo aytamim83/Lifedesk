@@ -3769,6 +3769,321 @@ html.auth-checking .auth-boot-loader {
   animation: authPanelIn 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
+.auth-side-decorations {
+  display: none;
+}
+
+@media (min-width: 1000px) {
+  .auth-welcome-screen:not([data-active-auth-view="welcome"]) .auth-side-decorations {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: block;
+    pointer-events: none;
+  }
+
+  .auth-side-column {
+    position: absolute;
+    top: 50%;
+    display: flex;
+    width: 224px;
+    flex-direction: column;
+    gap: 16px;
+    transform: translateY(-50%);
+  }
+
+  .auth-side-left { left: 24px; }
+  .auth-side-right { right: 24px; }
+
+  .auth-float-card {
+    padding: 14px;
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.72);
+    box-shadow: 0 14px 34px -20px rgba(51, 65, 85, 0.28);
+    backdrop-filter: blur(14px);
+    color: #334155;
+    pointer-events: auto;
+    transition: box-shadow 220ms ease, border-color 220ms ease, transform 220ms ease;
+    animation: authWidgetFloat 7s ease-in-out infinite;
+  }
+
+  .auth-float-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(165, 180, 252, 0.8);
+    box-shadow: 0 18px 38px -20px rgba(79, 70, 229, 0.28);
+    animation-play-state: paused;
+  }
+
+  .auth-task-widget { animation-delay: -1.4s; }
+  .auth-calendar-widget { animation-delay: -4s; }
+  .auth-finance-widget { animation-delay: -3s; }
+  .auth-habit-widget { animation-delay: -5s; }
+  .auth-chart-widget { animation-delay: -2s; }
+
+  .auth-widget-heading {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: #475569;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.01em;
+  }
+
+  .auth-widget-heading small {
+    margin-left: auto;
+    color: #94a3b8;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .auth-widget-icon {
+    display: inline-flex;
+    width: 24px;
+    height: 24px;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+
+  .auth-widget-icon-blue { background: #eff6ff; color: #4f46e5; }
+  .auth-widget-icon-purple { background: #f3e8ff; color: #7c3aed; }
+  .auth-widget-icon-cyan { background: #ecfeff; color: #0891b2; }
+
+  .auth-task-row {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 11px;
+    color: #64748b;
+    font-size: 10px;
+    white-space: nowrap;
+  }
+
+  .auth-task-check {
+    display: inline-flex;
+    width: 15px;
+    height: 15px;
+    flex: 0 0 15px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid #cbd5e1;
+    border-radius: 5px;
+    color: #ffffff;
+    font-size: 10px;
+  }
+
+  .auth-task-row:not(.auth-task-pending) .auth-task-check {
+    border-color: #a5b4fc;
+    background: #818cf8;
+    animation: authCheckPop 4.8s ease-in-out infinite;
+  }
+
+  .auth-task-row:nth-child(3) .auth-task-check { animation-delay: 1.2s; }
+  .auth-task-pending { color: #94a3b8; }
+
+  .auth-calendar-widget {
+    padding: 13px 15px 12px;
+    animation-delay: -4s;
+  }
+
+  .auth-calendar-top {
+    display: flex;
+    justify-content: space-between;
+    color: #94a3b8;
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+
+  .auth-calendar-date {
+    position: relative;
+    width: fit-content;
+    margin: 8px auto 9px;
+    color: #334155;
+    font-size: 23px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .auth-calendar-date span {
+    position: absolute;
+    top: -3px;
+    right: -7px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #8b5cf6;
+    box-shadow: 0 0 0 4px rgba(139, 92, 246, 0.12);
+    animation: authDatePulse 3.8s ease-in-out infinite;
+  }
+
+  .auth-calendar-days,
+  .auth-chart-days {
+    display: flex;
+    justify-content: space-between;
+    color: #a1a1aa;
+    font-size: 8px;
+    font-weight: 600;
+  }
+
+  .auth-finance-total {
+    margin: 12px 0 9px;
+    color: #1e293b;
+    font-size: 19px;
+    font-weight: 750;
+    letter-spacing: -0.04em;
+  }
+
+  .auth-finance-total small {
+    color: #94a3b8;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0;
+  }
+
+  .auth-progress-track {
+    height: 6px;
+    overflow: hidden;
+    border-radius: 99px;
+    background: #eef2ff;
+  }
+
+  .auth-progress-track span {
+    display: block;
+    width: 76%;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, #818cf8, #22d3ee);
+    transform-origin: left;
+    animation: authProgressIn 1.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .auth-finance-foot {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 8px;
+    color: #94a3b8;
+    font-size: 9px;
+  }
+
+  .auth-finance-foot span:last-child { color: #059669; }
+
+  .auth-habit-content {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 10px;
+    color: #334155;
+    font-size: 12px;
+  }
+
+  .auth-habit-content strong { font-weight: 700; }
+  .auth-habit-content strong small { color: #94a3b8; font-size: 9px; font-weight: 500; }
+
+  .auth-habit-ring {
+    width: 34px;
+    height: 34px;
+    overflow: visible;
+    transform: rotate(-90deg);
+  }
+
+  .auth-habit-ring circle {
+    fill: none;
+    stroke-width: 4;
+  }
+
+  .auth-habit-ring-track { stroke: #ede9fe; }
+  .auth-habit-ring-progress {
+    stroke: #8b5cf6;
+    stroke-dasharray: 100.53;
+    stroke-dashoffset: 20.1;
+    stroke-linecap: round;
+    animation: authRingIn 1.4s ease-out both;
+  }
+
+  .auth-chart-widget { padding-bottom: 12px; }
+
+  .auth-chart-bars {
+    display: flex;
+    height: 45px;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+    margin: 12px 3px 6px;
+  }
+
+  .auth-chart-bars span {
+    width: 13px;
+    height: var(--bar-height);
+    border-radius: 4px 4px 2px 2px;
+    background: linear-gradient(180deg, #a5b4fc, #c4b5fd);
+    transform-origin: bottom;
+    animation: authBarRise 900ms cubic-bezier(0.22, 1, 0.36, 1) both, authBarBreathe 5s ease-in-out 900ms infinite;
+  }
+
+  .auth-chart-bars span:nth-child(1) { --bar-height: 42%; animation-delay: 80ms, 1s; }
+  .auth-chart-bars span:nth-child(2) { --bar-height: 66%; animation-delay: 150ms, 1.1s; }
+  .auth-chart-bars span:nth-child(3) { --bar-height: 52%; animation-delay: 220ms, 1.2s; }
+  .auth-chart-bars span:nth-child(4) { --bar-height: 82%; animation-delay: 290ms, 1.3s; }
+  .auth-chart-bars span:nth-child(5) { --bar-height: 60%; animation-delay: 360ms, 1.4s; }
+  .auth-chart-bars span:nth-child(6) { --bar-height: 92%; animation-delay: 430ms, 1.5s; }
+  .auth-chart-bars span:nth-child(7) { --bar-height: 72%; animation-delay: 500ms, 1.6s; }
+
+  .auth-chart-days { margin: 0 2px; font-size: 7px; }
+
+  .auth-float-spark {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #818cf8;
+    filter: drop-shadow(0 4px 9px rgba(99, 102, 241, 0.16));
+    animation: authSparkFloat 5.2s ease-in-out infinite;
+  }
+
+  .auth-spark-check {
+    top: 20%;
+    right: -12px;
+    width: 23px;
+    height: 23px;
+    border: 1px solid rgba(199, 210, 254, 0.8);
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.85);
+    color: #6366f1;
+    font-size: 13px;
+  }
+
+  .auth-spark-dot {
+    bottom: 17%;
+    left: -9px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #67e8f9;
+    box-shadow: 0 0 0 5px rgba(103, 232, 249, 0.16);
+    animation-delay: -2.2s;
+  }
+
+  .auth-spark-calendar,
+  .auth-spark-bell {
+    right: -10px;
+    width: 26px;
+    height: 26px;
+    border: 1px solid rgba(224, 231, 255, 0.9);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, 0.9);
+    color: #6366f1;
+  }
+
+  .auth-spark-calendar { top: 17%; }
+  .auth-spark-bell { bottom: 10%; color: #0891b2; animation-delay: -3s; }
+  .auth-spark-calendar svg, .auth-spark-bell svg { width: 15px; height: 15px; }
+}
+
 /* Welcome Hero Layout */
 .welcome-hero-grid {
   display: grid;
@@ -4442,6 +4757,47 @@ html.auth-checking .auth-boot-loader {
 @keyframes authChipFloat {
   0%, 100% { transform: translateY(0); }
   50% { transform: translateY(-6px); }
+}
+
+@keyframes authWidgetFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+@keyframes authCheckPop {
+  0%, 72%, 100% { transform: scale(1); }
+  78% { transform: scale(0.82); }
+  86% { transform: scale(1.08); }
+}
+
+@keyframes authDatePulse {
+  0%, 100% { opacity: 0.65; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.15); }
+}
+
+@keyframes authProgressIn {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes authRingIn {
+  from { stroke-dashoffset: 100.53; }
+  to { stroke-dashoffset: 20.1; }
+}
+
+@keyframes authBarRise {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes authBarBreathe {
+  0%, 100% { filter: saturate(1); }
+  50% { filter: saturate(1.25); }
+}
+
+@keyframes authSparkFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-7px) rotate(5deg); }
 }
 
 @keyframes authOrbFloatA {
