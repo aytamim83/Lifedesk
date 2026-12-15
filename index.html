@@ -340,6 +340,7 @@
         </div>
 
         <div class="topbar-right">
+          <button type="button" class="btn btn-secondary btn-sm" id="ldLogoutTopBtn" title="Sign out">Sign out</button>
           <button type="button" class="btn btn-secondary btn-sm no-print" id="print-view-btn" data-i18n="print_view">Print / Save PDF</button>
           <div class="live-clock" id="topbar-clock" title="Current date and time">
             <span class="clock-date" id="topbar-date">--</span>
@@ -2303,27 +2304,73 @@
 
   <!-- Toast Container -->
   <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
-<div id="ldAuthBox" style="position:fixed;inset:0;z-index:99999;display:flex;align-items:center;justify-content:center;background:rgba(10,15,28,0.85);backdrop-filter:blur(6px);font-family:system-ui,sans-serif;">
-  <div style="width:100%;max-width:360px;background:#111827;color:#f9fafb;padding:24px;border-radius:14px;border:1px solid #374151;box-shadow:0 20px 40px rgba(0,0,0,0.4);">
-    <h3 style="margin:0 0 6px;font-size:20px;">LifeDesk Login</h3>
-    <p style="margin:0 0 16px;font-size:13px;color:#9ca3af;">Email & Password diye account banan ba login korun</p>
-    <input id="ldEmail" type="email" placeholder="Email address" style="width:100%;box-sizing:border-box;padding:10px 12px;margin-bottom:10px;border-radius:8px;border:1px solid #4b5563;background:#1f2937;color:#fff;font-size:14px;" />
-    <input id="ldPass" type="password" placeholder="Password (min 6 chars)" style="width:100%;box-sizing:border-box;padding:10px 12px;margin-bottom:14px;border-radius:8px;border:1px solid #4b5563;background:#1f2937;color:#fff;font-size:14px;" />
-    <button id="ldAuthBtn" type="button" style="width:100%;padding:10px;border:none;border-radius:8px;background:#2563eb;color:#fff;font-weight:600;cursor:pointer;font-size:14px;">Sign Up / Login</button>
-    <button id="ldGuestBtn" type="button" style="width:100%;margin-top:8px;padding:8px;border:1px solid #374151;border-radius:8px;background:transparent;color:#d1d5db;cursor:pointer;font-size:13px;">Continue as Guest</button>
-    <p id="ldAuthMsg" style="margin:10px 0 0;font-size:12px;color:#f87171;min-height:16px;"></p>
+<style>
+  /* LifeDesk light welcome + authentication */
+  #ldAuthBox{position:fixed;inset:0;z-index:999999;display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto;background:radial-gradient(circle at 12% 18%,rgba(99,102,241,.15),transparent 34%),radial-gradient(circle at 88% 82%,rgba(6,182,212,.15),transparent 34%),#f5f7ff;font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172033}
+  #ldAuthBox[hidden]{display:none!important}
+  .ld-auth-shell{width:min(100%,980px);min-height:590px;display:grid;grid-template-columns:1.05fr .95fr;background:rgba(255,255,255,.88);border:1px solid rgba(255,255,255,.9);border-radius:30px;overflow:hidden;box-shadow:0 28px 90px rgba(39,54,99,.16);animation:ldEnter .7s cubic-bezier(.2,.8,.2,1) both}
+  .ld-auth-welcome{position:relative;display:flex;flex-direction:column;justify-content:center;padding:56px;background:linear-gradient(145deg,#eef2ff,#ecfeff);overflow:hidden}
+  .ld-auth-welcome:before,.ld-auth-welcome:after{content:"";position:absolute;border-radius:50%;border:1px solid rgba(99,102,241,.16);width:330px;height:330px;right:-140px;top:-120px;animation:ldFloat 9s ease-in-out infinite}
+  .ld-auth-welcome:after{width:220px;height:220px;right:-85px;top:-65px;animation-delay:-3s}
+  .ld-auth-brand{position:relative;z-index:1;display:flex;align-items:center;gap:17px;margin-bottom:34px}
+  .ld-auth-brand img{width:86px;height:86px;object-fit:contain;filter:drop-shadow(0 12px 18px rgba(79,70,229,.2));animation:ldBob 4s ease-in-out infinite}
+  .ld-auth-brand strong{display:block;font-size:36px;letter-spacing:-1.8px;font-weight:850;color:#172554}
+  .ld-auth-brand span{font-size:12px;letter-spacing:2.4px;text-transform:uppercase;color:#64748b;font-weight:700}
+  .ld-auth-welcome h1{position:relative;z-index:1;font-size:clamp(30px,4vw,45px);line-height:1.12;letter-spacing:-1.7px;margin:0 0 16px;color:#172554}
+  .ld-auth-welcome p{position:relative;z-index:1;max-width:390px;color:#64748b;font-size:15px;line-height:1.8;margin:0}
+  .ld-auth-pills{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:9px;margin-top:30px}
+  .ld-auth-pills span{background:#fff;border:1px solid #e2e8f0;border-radius:30px;padding:8px 12px;font-size:12px;color:#475569;font-weight:650;box-shadow:0 4px 12px rgba(15,23,42,.04)}
+  .ld-auth-form-side{display:flex;align-items:center;justify-content:center;padding:46px 42px;background:#fff}
+  .ld-auth-form{width:100%;max-width:350px}
+  .ld-auth-form h2{font-size:27px;letter-spacing:-.8px;margin:0 0 7px;color:#172033}
+  .ld-auth-sub{margin:0 0 25px;color:#8490a3;font-size:13px;line-height:1.6}
+  .ld-auth-tabs{display:grid;grid-template-columns:1fr 1fr;padding:4px;background:#f1f5f9;border-radius:12px;margin-bottom:22px}
+  .ld-auth-tabs button{border:0;background:transparent;padding:10px;border-radius:9px;color:#64748b;font-weight:700;cursor:pointer}
+  .ld-auth-tabs button.active{background:#fff;color:#4338ca;box-shadow:0 2px 8px rgba(15,23,42,.08)}
+  .ld-auth-field{display:block;margin:0 0 15px;color:#475569;font-size:12px;font-weight:700}
+  .ld-auth-field input{display:block;width:100%;box-sizing:border-box;margin-top:7px;padding:13px 14px;border:1px solid #dbe2ee;border-radius:11px;background:#fbfcff;color:#172033;font:inherit;font-size:14px;outline:none;transition:.2s}
+  .ld-auth-field input:focus{border-color:#818cf8;box-shadow:0 0 0 4px rgba(99,102,241,.12);background:#fff}
+  .ld-auth-primary,.ld-auth-google{width:100%;border:0;border-radius:11px;padding:13px 15px;font-size:14px;font-weight:750;cursor:pointer;transition:transform .2s,box-shadow .2s,opacity .2s}
+  .ld-auth-primary{margin-top:4px;color:#fff;background:linear-gradient(110deg,#4f46e5,#0891b2);box-shadow:0 9px 20px rgba(79,70,229,.2)}
+  .ld-auth-primary:hover,.ld-auth-google:hover{transform:translateY(-2px)}
+  .ld-auth-google{margin-top:12px;color:#334155;background:#fff;border:1px solid #dbe2ee}
+  .ld-auth-google b{font-size:16px;margin-right:8px;color:#4285f4}
+  .ld-auth-forgot{display:block;margin:1px 0 17px auto;padding:0;border:0;background:none;color:#4f46e5;font-size:12px;font-weight:700;cursor:pointer}
+  .ld-auth-message{min-height:19px;margin:13px 0 0;color:#dc2626;font-size:12px;line-height:1.5}
+  .ld-auth-note{margin-top:23px;text-align:center;color:#94a3b8;font-size:11px}
+  #ldLogoutBtn{margin-left:8px}
+  @keyframes ldEnter{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:none}}
+  @keyframes ldBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+  @keyframes ldFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(-12px,18px)}}
+  @media(max-width:720px){#ldAuthBox{padding:14px}.ld-auth-shell{grid-template-columns:1fr;min-height:0;max-width:460px}.ld-auth-welcome{padding:28px 28px 24px}.ld-auth-brand{margin-bottom:18px}.ld-auth-brand img{width:60px;height:60px}.ld-auth-brand strong{font-size:29px}.ld-auth-welcome h1{font-size:28px}.ld-auth-welcome p{font-size:13px}.ld-auth-pills{margin-top:17px}.ld-auth-form-side{padding:30px 26px 34px}}
+  @media(prefers-reduced-motion:reduce){.ld-auth-shell,.ld-auth-brand img,.ld-auth-welcome:before,.ld-auth-welcome:after{animation:none}}
+</style>
+<div id="ldAuthBox" role="dialog" aria-modal="true" aria-labelledby="ldAuthHeading">
+  <div class="ld-auth-shell">
+    <section class="ld-auth-welcome">
+      <div class="ld-auth-brand"><img src="assets/lifedesk-icon.svg" alt="LifeDesk logo"><div><strong>LifeDesk</strong><span>Your everyday workspace</span></div></div>
+      <h1 id="ldAuthHeading">Make every day<br>feel more organized.</h1>
+      <p>One calm space for your tasks, notes, expenses, focus sessions and everyday plans. Sign in and pick up right where you left off.</p>
+      <div class="ld-auth-pills"><span>✦ Tasks & Notes</span><span>◷ Focus & Goals</span><span>▤ Daily Finance</span></div>
+    </section>
+    <section class="ld-auth-form-side">
+      <div class="ld-auth-form">
+        <h2 id="ldFormTitle">Welcome back</h2>
+        <p class="ld-auth-sub" id="ldFormSub">Sign in to continue to your LifeDesk.</p>
+        <div class="ld-auth-tabs"><button type="button" class="active" id="ldLoginTab">Log in</button><button type="button" id="ldSignupTab">Sign up</button></div>
+        <label class="ld-auth-field">Email address<input id="ldEmail" type="email" placeholder="you@example.com" autocomplete="email"></label>
+        <label class="ld-auth-field">Password<input id="ldPass" type="password" placeholder="At least 6 characters" autocomplete="current-password"></label>
+        <button type="button" class="ld-auth-forgot" id="ldForgotBtn">Forgot password?</button>
+        <button type="button" class="ld-auth-primary" id="ldAuthBtn">Log in to LifeDesk</button>
+        <button type="button" class="ld-auth-google" id="ldGoogleBtn"><b>G</b> Continue with Google</button>
+        <p class="ld-auth-message" id="ldAuthMsg" role="status" aria-live="polite"></p>
+        <p class="ld-auth-note">Your personal workspace, all in one place.</p>
+      </div>
+    </section>
   </div>
 </div>
-<div id="auth-box">
-  <input type="email" id="auth-email" placeholder="Email">
-  <input type="password" id="auth-password" placeholder="Password (কমপক্ষে ৬ অক্ষর)">
-  <button id="btn-signup">Sign up</button>
-  <button id="btn-login">Login</button>
-  <button id="btn-logout">Logout</button>
-  <p id="auth-msg"></p>
-</div>
-
-<script type="module" src="js/auth.js"></script>
+<button type="button" class="btn btn-secondary btn-sm" id="ldLogoutBtn" hidden>Log out</button>
+<script type="module" src="js/js/auth.js"></script>
 </body>
 
 </html>
