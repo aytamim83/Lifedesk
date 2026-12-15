@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'lifedesk-shell-v5';
+const CACHE_NAME = 'lifedesk-shell-v6';
 const RUNTIME_CACHE = 'lifedesk-runtime-v1';
 const SHELL_FILES = [
   './index.html',
@@ -18,6 +18,8 @@ const SHELL_FILES = [
   './js/text-security.js',
   './js/image-tools.js',
   './js/app.js',
+  './js/firebase-init.js',
+  './js/auth.js',
   './assets/lifedesk-icon.svg',
   './assets/lifedesk-192.png',
   './assets/lifedesk-512.png'
@@ -68,6 +70,14 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const request = event.request;
   if (request.method !== 'GET') return;
+
+  const host = new URL(request.url).hostname;
+  if (
+    host.endsWith('firebaseapp.com') ||
+    host === 'identitytoolkit.googleapis.com' ||
+    host === 'securetoken.googleapis.com' ||
+    host === 'apis.google.com'
+  ) return;
 
   if (request.mode === 'navigate') {
     event.respondWith(
