@@ -1,0 +1,122 @@
+/* ===== BugNex welcome / login gate ===== */
+body.gate-open { overflow: hidden; }
+.gate { position: fixed; inset: 0; z-index: 1000; overflow-x: hidden; overflow-y: auto; background: #070b15; color: var(--text); transition: opacity .5s ease, visibility 0s; }
+.gate[data-state="hidden"] { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .5s ease, visibility 0s .5s; }
+
+/* animated background */
+.gate-bg { position: fixed; inset: 0; overflow: hidden; pointer-events: none; }
+.gate-bg .orb { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .55; will-change: transform; }
+.gate-bg .o1 { width: 520px; height: 520px; left: -120px; top: -140px; background: radial-gradient(circle, #3b6cff, transparent 70%); animation: orb1 20s ease-in-out infinite alternate; }
+.gate-bg .o2 { width: 460px; height: 460px; right: -100px; top: 18%; background: radial-gradient(circle, #8a4dff, transparent 70%); animation: orb2 24s ease-in-out infinite alternate; }
+.gate-bg .o3 { width: 420px; height: 420px; left: 30%; bottom: -180px; background: radial-gradient(circle, #1fc8e3, transparent 70%); opacity: .38; animation: orb3 22s ease-in-out infinite alternate; }
+.gate-bg .grid { position: absolute; inset: 0; background-image: linear-gradient(rgba(149,166,199,.07) 1px, transparent 1px), linear-gradient(90deg, rgba(149,166,199,.07) 1px, transparent 1px); background-size: 48px 48px; -webkit-mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%); mask-image: radial-gradient(ellipse at 50% 40%, #000 20%, transparent 75%); animation: gridmove 30s linear infinite; }
+.gate-bg canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+@keyframes orb1 { to { transform: translate(140px, 90px) scale(1.15); } }
+@keyframes orb2 { to { transform: translate(-120px, 110px) scale(.9); } }
+@keyframes orb3 { to { transform: translate(110px, -70px) scale(1.2); } }
+@keyframes gridmove { to { background-position: 48px 48px, 48px 48px; } }
+
+/* splash while auth state loads */
+.gate-splash { position: fixed; inset: 0; display: grid; place-items: center; align-content: center; gap: 18px; transition: opacity .35s ease; }
+.gate-splash .mark { position: relative; width: 74px; height: 74px; display: grid; place-items: center; }
+.gate-splash .mark svg { width: 54px; height: 54px; position: relative; z-index: 1; }
+.gate-splash .mark::before, .gate-splash .mark::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 1.5px solid rgba(81,217,237,.5); animation: ring 2s ease-out infinite; }
+.gate-splash .mark::after { animation-delay: 1s; }
+.gate-splash small { color: var(--muted); letter-spacing: 3px; font-size: 10px; }
+@keyframes ring { from { transform: scale(.6); opacity: .9; } to { transform: scale(1.5); opacity: 0; } }
+.gate:not([data-state="loading"]) .gate-splash { opacity: 0; pointer-events: none; }
+.gate[data-state="loading"] .gate-shell { opacity: 0; }
+
+/* layout */
+.gate-shell { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, .9fr); gap: 56px; align-items: center; width: min(1180px, 100%); min-height: 100%; margin: 0 auto; padding: 48px 36px; }
+.gate .rise { opacity: 0; }
+.gate[data-state="ready"] .rise { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0s); }
+@keyframes rise { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: none; } }
+
+/* hero */
+.gate-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 30px; }
+.gate-brand .brand-mark svg { width: 40px; height: 40px; }
+.gate-brand strong { display: block; font-family: var(--font-display); font-size: 20px; letter-spacing: .5px; }
+.gate-brand small { color: var(--muted); font-size: 9px; letter-spacing: 2.4px; }
+.gate-hero h1 { margin: 0 0 14px; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.06; letter-spacing: -1px; }
+.gate-hero h1 .grad { background: linear-gradient(90deg, #51d9ed, #7488ff, #b184ff, #51d9ed); background-size: 250% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shimmer 6s linear infinite; }
+@keyframes shimmer { to { background-position: -250% 0; } }
+.gate-lead { max-width: 520px; margin: 0 0 26px; color: #aab6c9; font-size: 14px; line-height: 1.7; }
+
+/* animated code window */
+.code-window { max-width: 540px; border: 1px solid var(--border-strong); border-radius: 14px; background: rgba(10,15,28,.78); box-shadow: 0 30px 70px rgba(0,0,0,.45), 0 0 0 1px rgba(81,217,237,.04); backdrop-filter: blur(8px); overflow: hidden; animation: bob 7s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-7px); } }
+.cw-bar { display: flex; align-items: center; gap: 7px; padding: 11px 14px; border-bottom: 1px solid var(--border); background: rgba(255,255,255,.025); }
+.cw-bar i { width: 10px; height: 10px; border-radius: 50%; background: #ff6b81; }
+.cw-bar i:nth-child(2) { background: #ffcf5c; }
+.cw-bar i:nth-child(3) { background: #67d9a2; }
+.cw-bar span { margin-left: 8px; color: var(--muted); font: 11px var(--font-mono); }
+.cw-body { margin: 0; padding: 16px 0; min-height: 146px; font: 12.5px/1.85 var(--font-mono); color: #d3dcec; white-space: pre; overflow-x: auto; }
+.code-window .cl { display: flex; padding: 0 16px 0 0; transition: background .3s; }
+.code-window .cl .ln { flex: none; width: 38px; padding-right: 14px; text-align: right; color: #4d5b73; user-select: none; }
+.code-window .cl .tx { min-height: 1em; }
+.code-window .cl.bug { background: rgba(255,123,145,.1); box-shadow: inset 2px 0 #ff7b91; }
+.code-window .cl.bug .tx { text-decoration: underline wavy #ff7b91; text-underline-offset: 4px; }
+.code-window .cl.fixed { background: rgba(103,217,162,.1); box-shadow: inset 2px 0 #67d9a2; animation: flash .9s ease; }
+@keyframes flash { from { background: rgba(103,217,162,.35); } }
+.code-window .t-k { color: #b184ff; } .code-window .t-s { color: #67d9a2; } .code-window .t-n { color: #ffb86b; } .code-window .t-c { color: #66748c; font-style: italic; }
+.code-window .caret { display: inline-block; width: 7px; height: 1.05em; margin-left: 1px; vertical-align: text-bottom; background: var(--cyan); animation: blink 1s steps(1) infinite; }
+@keyframes blink { 50% { opacity: 0; } }
+.cw-status { display: flex; align-items: center; gap: 8px; min-height: 38px; padding: 9px 16px; border-top: 1px solid var(--border); color: var(--muted); font-size: 11px; transition: color .3s, background .3s; }
+.cw-status::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.cw-status.warn { color: #ffb3c0; background: rgba(255,123,145,.06); }
+.cw-status.ok { color: #9ee9c6; background: rgba(103,217,162,.06); }
+
+.gate-chips { display: flex; flex-wrap: wrap; gap: 9px; max-width: 540px; margin: 22px 0 0; padding: 0; list-style: none; }
+.gate-chips li { padding: 7px 12px; border: 1px solid var(--border); border-radius: 999px; background: rgba(255,255,255,.035); color: #b7c3d8; font-size: 11px; transition: transform .25s, border-color .25s, color .25s; }
+.gate-chips li:hover { transform: translateY(-2px); border-color: rgba(81,217,237,.5); color: #fff; }
+
+/* login card */
+.gate-panel { display: flex; justify-content: center; }
+.gate-card { --a: 0deg; position: relative; width: min(420px, 100%); padding: 32px 30px 26px; border-radius: 20px; background: linear-gradient(160deg, rgba(26,37,57,.88), rgba(15,22,38,.88)); backdrop-filter: blur(20px); box-shadow: 0 40px 90px rgba(0,0,0,.5); }
+.gate-card::before { content: ""; position: absolute; inset: 0; padding: 1.2px; border-radius: inherit; background: conic-gradient(from var(--a), rgba(149,166,199,.16) 0%, #51d9ed 12%, #b184ff 24%, rgba(149,166,199,.16) 38%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); animation: spin 7s linear infinite; pointer-events: none; }
+@property --a { syntax: "<angle>"; initial-value: 0deg; inherits: false; }
+@keyframes spin { to { --a: 360deg; } }
+.gate-card h2 { margin: 0 0 5px; font-size: 26px; letter-spacing: -.4px; }
+.gate-sub { margin: 0 0 20px; color: var(--muted); font-size: 12px; line-height: 1.55; }
+.gate-card .auth-message { font-size: 11px; }
+.gate-google { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 44px; border: 1px solid var(--border-strong); border-radius: 10px; background: rgba(255,255,255,.05); color: var(--text); font-size: 13px; cursor: pointer; transition: background .2s, transform .2s, border-color .2s; }
+.gate-google:hover { background: rgba(255,255,255,.1); border-color: rgba(255,255,255,.3); transform: translateY(-1px); }
+.gate-divider { display: flex; align-items: center; gap: 12px; margin: 16px 0; color: var(--subtle); font-size: 11px; }
+.gate-divider::before, .gate-divider::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+.gate-form { display: grid; gap: 14px; }
+.gate-form label { display: grid; gap: 7px; color: #b4c0d3; font-size: 11px; }
+.gate-field { position: relative; }
+.gate-form input { width: 100%; min-height: 44px; padding: 10px 14px; border: 1px solid var(--border-strong); border-radius: 10px; outline: none; color: var(--text); background: rgba(7,12,22,.6); font-size: 13px; transition: border-color .2s, box-shadow .2s; }
+.gate-form input::placeholder { color: #55637b; }
+.gate-form input:focus { border-color: rgba(81,217,237,.7); box-shadow: 0 0 0 4px rgba(81,217,237,.12); }
+.gate-field input[type="password"], .gate-field input[type="text"] { padding-right: 62px; }
+.gate-eye { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); padding: 6px 8px; border: 0; border-radius: 6px; background: none; color: var(--muted); font-size: 11px; cursor: pointer; }
+.gate-eye:hover { color: var(--text); }
+.gate-submit { position: relative; width: 100%; min-height: 46px; margin-top: 2px; border: 0; border-radius: 10px; color: #04101c; font-size: 14px; font-weight: 700; cursor: pointer; background: linear-gradient(90deg, #51d9ed, #7488ff 55%, #b184ff); background-size: 160% 100%; transition: background-position .5s, transform .2s, box-shadow .2s; box-shadow: 0 10px 28px rgba(116,136,255,.32); overflow: hidden; }
+.gate-submit:hover { background-position: 100% 0; transform: translateY(-1px); box-shadow: 0 14px 34px rgba(116,136,255,.45); }
+.gate-submit:disabled, .gate-google:disabled { opacity: .65; cursor: wait; transform: none; }
+.gate-links { display: flex; justify-content: space-between; gap: 12px; margin-top: 16px; }
+.gate-link { padding: 0; border: 0; background: none; color: var(--cyan); font-size: 12px; cursor: pointer; }
+.gate-link:hover { text-decoration: underline; }
+.gate-guest { display: block; width: 100%; margin-top: 18px; padding: 11px; border: 0; border-top: 1px solid var(--border); background: none; color: var(--muted); font-size: 12px; cursor: pointer; transition: color .2s; }
+.gate-guest:hover { color: var(--text); }
+
+@media (max-width: 920px) {
+  .gate-shell { grid-template-columns: 1fr; gap: 26px; padding: 28px 18px 36px; }
+  .gate-panel { order: -1; }
+  .gate-brand { margin-bottom: 16px; justify-content: center; }
+  .gate-hero { text-align: center; }
+  .gate-hero h1 { font-size: 30px; }
+  .gate-lead { margin-left: auto; margin-right: auto; font-size: 13px; }
+  .code-window, .gate-chips { display: none; }
+  .gate-hero .gate-brand { display: none; }
+  .gate-card { padding: 26px 20px 20px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gate *, .gate *::before, .gate *::after { animation: none !important; transition: none !important; }
+  .gate .rise { opacity: 1; }
+}
+
+/* Keep the site's custom cursor visible above the login gate (gate is z-index 1000) */
+.bugnex-custom-cursor { z-index: 1100 !important; }
